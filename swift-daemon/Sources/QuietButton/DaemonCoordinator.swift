@@ -169,8 +169,10 @@ final class DaemonCoordinator {
                 try? await Task.sleep(nanoseconds: 40_000_000)
             }
             if measured == nil { measured = zoom.measureMuted() }
+            if let measured { zoom.confirmIfMatching(measured) }
         } else {
             measured = zoom.measureMuted()
+            if let measured { zoom.confirmIfMatching(measured) }
         }
         dbg("Zoom measured muted=%@", measured.map { $0.description } ?? "nil")
         let effects: [Effect]

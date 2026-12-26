@@ -73,7 +73,7 @@ final class ZoomService {
 
     /// Current measured state. Re-resolves elements whenever needed.
     func readState() -> ZoomObservation {
-        guard resolveElements(lineagePID: ProcessInfo.processInfo.processIdentifier) else {
+        guard resolveElements() else {
             return .outsideMeeting
         }
         guard let tabDesc = stringAttribute(tabGroupElement, kAXDescriptionAttribute) else {
@@ -95,12 +95,15 @@ final class ZoomService {
             return .outsideMeeting
         }
 
-        // A measured read that matches the pending command confirms it.
+        return .inMeeting(muted: muted)
+    }
+
+    /// Explicit confirmation step: a measured read matching the pending
+    /// command target clears it. Kept separate so reads stay pure.
+    func confirmIfMatching(_ muted: Bool) {
         if let pending = unconfirmedTargetMuted, pending == muted {
             unconfirmedTargetMuted = nil
         }
-
-        return .inMeeting(muted: muted)
     }
 
     /// One measured read-back used after commanding a toggle.
@@ -133,9 +136,7 @@ final class ZoomService {
                 pending.description, current.description)
             return false
         }
-        unconfirmedTargetMuted = nil // reached here: confirmed above or none pending
-
-        _ = resolveElements(lineagePID: ProcessInfo.processInfo.processIdentifier)
+        unconfirmedTargetMuted = nil // reached here: confirmed by measureMuted or none pending
 
         // Shortcut delivery (the only mechanism): fresh authoritative
         // tab-group re-measure immediately before posting. If the fresh
@@ -173,7 +174,7 @@ final class ZoomService {
 
     // MARK: - Element resolution (retained refs)
 
-    private func resolveElements(lineagePID: pid_t) -> Bool {
+    private func resolveElements() -> Bool {
         if let appElement {
             // Cached path: AXUIElementGetPid success alone is NOT proof the
             // pid still belongs to Zoom (pid reuse after Zoom exit). Revalidate
