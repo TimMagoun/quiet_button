@@ -45,8 +45,6 @@ final class DebugLog: ObservableObject, @unchecked Sendable {
         if entries.count > maxEntries {
             entries.removeFirst(entries.count - maxEntries)
         }
-        let snapshotCount = entries.count
-        _ = snapshotCount
         lock.unlock()
 
         NSLog("[QuietButton] %@", message)

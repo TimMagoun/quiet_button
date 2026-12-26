@@ -63,7 +63,11 @@ public struct DaemonConfig: Codable, Equatable, Sendable {
         interactionMode = try c.decode(InteractionMode.self, forKey: .interactionMode)
         launchAtLogin = try c.decode(Bool.self, forKey: .launchAtLogin)
         let recorded = try c.decodeIfPresent(KeyShortcut.self, forKey: .zoomMuteShortcut)
-        zoomMuteShortcut = (recorded?.isValid ?? false) ? recorded! : .zoomMuteDefault
+        if let recorded, recorded.isValid {
+            zoomMuteShortcut = recorded
+        } else {
+            zoomMuteShortcut = .zoomMuteDefault
+        }
     }
 
     /// Defaults per Q2/Q4/Q27: outside off, muted red/bright, unmuted green/bright,
