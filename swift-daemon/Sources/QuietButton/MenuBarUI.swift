@@ -336,7 +336,6 @@ final class MenuBarController: ObservableObject {
 
     func setLaunchAtLogin(_ enabled: Bool) {
         config.launchAtLogin = enabled
-        persistConfigAfterUserEdit()
     }
 
     func quit() {
@@ -358,7 +357,6 @@ final class MenuBarController: ObservableObject {
         isRecordingShortcut = false
         guard let shortcut, shortcut.isValid else { return }
         config.zoomMuteShortcut = shortcut
-        persistConfigAfterUserEdit()
     }
 
     private func refreshStatusIcon() {
