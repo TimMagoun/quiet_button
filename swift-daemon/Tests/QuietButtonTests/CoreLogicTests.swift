@@ -87,52 +87,6 @@ import Testing
         #expect(ZoomSignals.tabGroupMuted(nil) == nil)
     }
 
-    @Test func buttonNamingIsAction() {
-        // Action naming (live evidence 2026-12-26T00:02:19Z, probe-e1
-        // cell A manual toggles + AXHelp): while UNMUTED the button reads
-        // "Mute my audio" (tab=unmuted -> "Mute my audio", AXHelp "Noise
-        // removal is on. Mute my audio (⇧⌘A)"); while MUTED it reads
-        // "Unmute my audio" (tab=muted -> "Unmute my audio", AXHelp
-        // "Press (⇧⌘A) to unmute…").
-        #expect(ZoomSignals.buttonMuted("Mute my audio") == false)
-        #expect(ZoomSignals.buttonMuted("Unmute my audio") == true)
-        #expect(ZoomSignals.buttonMuted("Mute") == nil)
-        #expect(ZoomSignals.buttonMuted("") == nil)
-        #expect(ZoomSignals.buttonMuted(nil) == nil)
-    }
-
-    @Test func pressGateRequiresTripleAgreement() {
-        // Legitimate toggles in both directions.
-        #expect(ZoomSignals.pressAllowed(tabMuted: false, buttonMuted: false, wantMuted: true))
-        #expect(ZoomSignals.pressAllowed(tabMuted: true, buttonMuted: true, wantMuted: false))
-        // String-level (action naming, 2026-12-26 evidence): unmuted tab +
-        // "Mute my audio" button -> muted=false, may press to mute;
-        // muted tab + "Unmute my audio" button -> muted=true, may press to
-        // go live. Under the old inverted mapping both refused (freeze).
-        #expect(ZoomSignals.pressAllowed(tabMuted: false,
-            buttonMuted: ZoomSignals.buttonMuted("Mute my audio"), wantMuted: true))
-        #expect(ZoomSignals.pressAllowed(tabMuted: true,
-            buttonMuted: ZoomSignals.buttonMuted("Unmute my audio"), wantMuted: false))
-        // Already at target: refuse (never blind-toggle).
-        #expect(!ZoomSignals.pressAllowed(tabMuted: true, buttonMuted: true, wantMuted: true))
-        #expect(!ZoomSignals.pressAllowed(tabMuted: false, buttonMuted: false, wantMuted: false))
-        // Divergence between signals: refuse under either semantics.
-        #expect(!ZoomSignals.pressAllowed(tabMuted: false, buttonMuted: true, wantMuted: true))
-        #expect(!ZoomSignals.pressAllowed(tabMuted: true, buttonMuted: false, wantMuted: false))
-        // Unreadable signal: refuse.
-        #expect(!ZoomSignals.pressAllowed(tabMuted: nil, buttonMuted: false, wantMuted: true))
-        #expect(!ZoomSignals.pressAllowed(tabMuted: false, buttonMuted: nil, wantMuted: true))
-        #expect(!ZoomSignals.pressAllowed(tabMuted: nil, buttonMuted: nil, wantMuted: true))
-    }
-
-    @Test func expectedAfterPressFlipsCurrentState() {
-        // Action naming (2026-12-26 evidence): "Unmute my audio" button
-        // means currently MUTED, so a press yields UNMUTED (false);
-        // "Mute my audio" means currently UNMUTED, press yields MUTED (true).
-        #expect(ZoomSignals.expectedMutedAfterPress(buttonDesc: "Unmute my audio") == false)
-        #expect(ZoomSignals.expectedMutedAfterPress(buttonDesc: "Mute my audio") == true)
-        #expect(ZoomSignals.expectedMutedAfterPress(buttonDesc: nil) == nil)
-    }
 }
 
 @Suite struct ConfigTests {

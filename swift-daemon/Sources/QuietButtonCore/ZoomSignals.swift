@@ -14,13 +14,6 @@ import Foundation
 ///   audio segment + following segment "Video off"). The parser therefore
 ///   accepts the phrase as any exactly-matching comma segment (see
 ///   `tabGroupMuted`), not only as the final tail.
-/// - Audio-button AXDescription names the ACTION, not current state
-///   (live evidence superseding the earlier daemon-log reading: probe-e1
-///   cell A, 2026-12-26T00:02:19Z manual Zoom toggles —
-///   tab=unmuted -> desc "Mute my audio", AXHelp "Noise removal is on.
-///   Mute my audio (⇧⌘A)"; tab=muted -> desc "Unmute my audio", AXHelp
-///   "Press (⇧⌘A) to unmute…". Tab flips ~1.0 s before button desc catches
-///   up in both directions — real lag, secondary.).
 public enum ZoomSignals {
     /// Tab-group description -> muted? nil = unparsable (treated as
     /// outside-meeting by the caller; never logged verbatim — it embeds
@@ -54,32 +47,5 @@ public enum ZoomSignals {
             found = value
         }
         return found
-    }
-
-    /// Audio-button description -> muted? Action naming (live evidence
-    /// 2026-12-26T00:02:19Z, probe-e1 cell A manual toggles + AXHelp):
-    /// "Mute my audio" shown while UNMUTED (it offers muting),
-    /// "Unmute my audio" shown while MUTED (it offers unmuting).
-    public static func buttonMuted(_ desc: String?) -> Bool? {
-        switch desc {
-        case "Mute my audio": return false
-        case "Unmute my audio": return true
-        default: return nil
-        }
-    }
-
-    /// Post-toggle state a press would produce, per the button's OWN
-    /// reading: pressing flips whatever state the button currently names.
-    /// Used to cross-check the commanded direction at press time.
-    public static func expectedMutedAfterPress(buttonDesc: String?) -> Bool? {
-        buttonMuted(buttonDesc).map { !$0 }
-    }
-
-    /// The press gate. AXPress may proceed only when ALL THREE agree:
-    /// tab-group measurement == button measurement == !wantMuted.
-    /// Any disagreement or unreadable signal refuses (fail-closed).
-    public static func pressAllowed(tabMuted: Bool?, buttonMuted: Bool?, wantMuted: Bool) -> Bool {
-        guard let tabMuted, let buttonMuted else { return false }
-        return tabMuted == buttonMuted && buttonMuted != wantMuted
     }
 }
