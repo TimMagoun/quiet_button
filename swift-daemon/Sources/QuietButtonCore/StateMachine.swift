@@ -33,25 +33,16 @@ public actor MuteStateMachine {
     /// intent, by leaving the meeting, and at startup.
     public private(set) var diverged: Bool = false
 
-    /// True between issuing a Zoom command and receiving its measured re-read.
-    /// Pad edges during this window do not issue commands (that was the
-    /// spike's tap-path/watcher double-toggle race); instead the latest tap
-    /// intent is queued in `pendingLiveIntent` and replayed on resolution
-    /// iff it still differs from the measured state. Dropping taps outright
-    /// made rapid taps vanish for ~1 s (user-reported 2026-12-25).
-    private var awaitingMeasurement = false
-    /// Target (muted?) of the most recent command not yet confirmed by a
-    /// matching measured read. A watcher observation that doesn't match it
-    /// is stale/pre-convergence and must NOT clear `awaitingMeasurement`
-    /// (cleared only by commandResolved/quitResolved or a matching poll).
-    private var pendingTargetMuted: Bool?
-    /// True when the pending command originated from quitPlan() (the
-    /// safe-mute-on-quit command). Quit-originated confirmations must
-    /// NEVER replay a queued tap intent: a watcher-confirmed quit mute
-    /// followed by a replayed "go live" would unmute during termination
-    /// (security review 2026-12-25). Set by quitPlan(), cleared wherever
-    /// awaitingMeasurement/pendingTargetMuted clear.
-    private var pendingIsQuit = false
+    private struct PendingCommand {
+        var targetMuted: Bool
+        var isQuit: Bool
+    }
+
+    /// Command issued, measured confirmation outstanding. Pad edges never
+    /// issue a second command in this state; they queue an intent instead
+    /// (see `pendingLiveIntent`), replayed on resolution iff it still
+    /// differs from the measured state.
+    private var pending: PendingCommand?
     /// Desired liveness from the most recent tap that arrived while a
     /// command was unconfirmed. Only the latest intent is kept. On
     /// resolution it replays as a fresh command iff still mismatched;
@@ -61,8 +52,6 @@ public actor MuteStateMachine {
     /// not awaiting.
     private var pendingLiveIntent: Bool?
 
-    /// The `muted` value a command toward `live` is trying to reach.
-    private func targetMuted(forLive live: Bool) -> Bool { !live }
     /// Press-to-talk tracking: a live command is in flight or was issued this press.
     private var pttActive = false
 
@@ -78,9 +67,7 @@ public actor MuteStateMachine {
     public func startupAdopted(context: PadContext, muted: Bool) -> [Effect] {
         self.context = context
         self.muted = muted
-        awaitingMeasurement = false
-        pendingTargetMuted = nil
-        pendingIsQuit = false
+        pending = nil
         pendingLiveIntent = nil
         pttActive = false
         diverged = false
@@ -94,18 +81,16 @@ public actor MuteStateMachine {
     /// spike's double-toggle race). Context changes (join/leave) always
     /// adopt immediately; the pending target is dropped on leaving.
     public func zoomObserved(context: PadContext, muted: Bool) -> [Effect] {
-        if awaitingMeasurement, let target = pendingTargetMuted {
-            if context == .inMeeting, muted == target {
+        if let pending {
+            if context == .inMeeting, muted == pending.targetMuted {
                 // Command confirmed by the watcher itself. Adopt, paint,
                 // then replay any queued tap intent that still differs —
                 // unless this confirmation resolves the quit-safe-mute
                 // command, in which case the queue is dropped, never
                 // replayed (security review: quit invariant bypass).
-                awaitingMeasurement = false
-                pendingTargetMuted = nil
+                let wasQuit = pending.isQuit
+                self.pending = nil
                 diverged = false // measured read matches the pending intent
-                let wasQuit = pendingIsQuit
-                pendingIsQuit = false
                 let queuedIntent = pendingLiveIntent
                 pendingLiveIntent = nil
                 let changed = muted != self.muted
@@ -127,9 +112,7 @@ public actor MuteStateMachine {
             if context == .outsideMeeting {
                 // Left the meeting mid-command: abandon the expectation
                 // and any queued tap (meaningless outside, Q15/Q17).
-                awaitingMeasurement = false
-                pendingTargetMuted = nil
-                pendingIsQuit = false
+                self.pending = nil
                 pendingLiveIntent = nil
                 diverged = false // no meeting: nothing left to disagree about
                 self.context = .outsideMeeting
@@ -138,7 +121,7 @@ public actor MuteStateMachine {
             }
             // Stale/pre-convergence read: hold the gate, adopt nothing.
             return [.log(kind: "zoom-observe-stale",
-                         detail: "observed muted=\(muted), pending target muted=\(target); holding gate")]
+                         detail: "observed muted=\(muted), pending target muted=\(pending.targetMuted); holding gate")]
         }
 
         let changed = context != self.context || muted != self.muted
@@ -179,7 +162,7 @@ public actor MuteStateMachine {
         // outside (Q16) — no OS-mic path exists in v1 (Q26).
         guard context == .inMeeting else { return [] }
 
-        if awaitingMeasurement {
+        if pending != nil {
             // Don't drop the tap: queue the intent for replay on resolution.
             switch config.interactionMode {
             case .toggle:
@@ -197,8 +180,7 @@ public actor MuteStateMachine {
         case .pressToTalk:
             pttActive = true
             if muted {
-                awaitingMeasurement = true
-                pendingTargetMuted = targetMuted(forLive: true)
+                pending = PendingCommand(targetMuted: false, isQuit: false)
                 return [.commandZoom(live: true)]
             }
             return [] // already live; release will still mute (Q3)
@@ -211,13 +193,13 @@ public actor MuteStateMachine {
             return []
         }
 
-        if awaitingMeasurement {
+        if let pending {
             // Queue, don't drop. Toggle: each queued release flips the
             // intent's parity, so rapid taps coalesce to net parity.
             // PTT: release always ends muted (Q3), so intent is muted.
             switch config.interactionMode {
             case .toggle:
-                let base = pendingLiveIntent ?? !pendingTargetMuted!
+                let base = pendingLiveIntent ?? !pending.targetMuted
                 pendingLiveIntent = !base
                 return [.log(kind: "pad-edge-queued", detail: "release queued toggle intent live=\(pendingLiveIntent!) while awaiting Zoom measurement")]
             case .pressToTalk:
@@ -229,14 +211,12 @@ public actor MuteStateMachine {
 
         switch config.interactionMode {
         case .toggle:
-            awaitingMeasurement = true
-            pendingTargetMuted = targetMuted(forLive: muted)
+            pending = PendingCommand(targetMuted: !muted, isQuit: false)
             return [.commandZoom(live: muted)] // flip current measured state
         case .pressToTalk:
             pttActive = false
             if !muted {
-                awaitingMeasurement = true
-                pendingTargetMuted = targetMuted(forLive: false)
+                pending = PendingCommand(targetMuted: true, isQuit: false)
                 return [.commandZoom(live: false)] // release always ends muted (Q3)
             }
             return []
@@ -255,8 +235,7 @@ public actor MuteStateMachine {
             return [.log(kind: "pad-edge-queued-satisfied",
                          detail: "queued intent live=\(live) already satisfied by measured muted=\(measuredMuted)")]
         }
-        awaitingMeasurement = true
-        pendingTargetMuted = wantMuted
+        pending = PendingCommand(targetMuted: wantMuted, isQuit: false)
         return [
             .log(kind: "pad-edge-queued-replay", detail: "replaying queued intent live=\(live) against measured muted=\(measuredMuted)"),
             .commandZoom(live: live),
@@ -269,9 +248,7 @@ public actor MuteStateMachine {
     /// acceptable confirmation — §2 "measure then adopt"). Adopts the measured
     /// value, logs divergence from intent, repaints.
     public func commandResolved(measuredMuted: Bool, intendedLive: Bool) -> [Effect] {
-        awaitingMeasurement = false
-        pendingTargetMuted = nil
-        pendingIsQuit = false // a normal command resolving; quit flag belongs to quitPlan
+        pending = nil
         let queuedIntent = pendingLiveIntent
         pendingLiveIntent = nil
         let intendedMuted = !intendedLive
@@ -302,18 +279,14 @@ public actor MuteStateMachine {
     public func quitPlan() -> [Effect] {
         guard context == .inMeeting else { return [] }
         if muted { return [] } // already muted: leave it (Q25)
-        awaitingMeasurement = true
-        pendingTargetMuted = true
-        pendingIsQuit = true // confirmation must not replay queued taps
+        pending = PendingCommand(targetMuted: true, isQuit: true) // confirmation must not replay queued taps
         return [.commandZoom(live: false)]
     }
 
     /// Measured result of the quit-time mute command. Only the mutedAdopted
     /// outcome is success; divergence is logged loudly, never claimed as success.
     public func quitResolved(measuredMuted: Bool) -> [Effect] {
-        awaitingMeasurement = false
-        pendingTargetMuted = nil
-        pendingIsQuit = false
+        pending = nil
         pendingLiveIntent = nil // process is exiting; nothing replays
         if measuredMuted {
             muted = true
