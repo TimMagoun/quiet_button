@@ -1,0 +1,23 @@
+{
+  "skill_name": "conference-toggle-detection",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My macOS menu-bar daemon drives Zoom mute state by polling the Zoom Meeting window. It works fine in the full window but the moment I minimize Zoom into its mini player the daemon thinks I'm outside a meeting (LED turns off, pad taps do nothing). Restore Zoom and it works again. Diagnose the root cause(s) and describe the minimal fix, without posting any keystrokes or tapping anything — read-only investigation only. Cite the evidence you'd need to confirm it.",
+      "expected_output": "Report identifying both compounding causes (resolver window-title assumption and tail-only string parse), the mini-player window variant and its trailing Video on/off segment, plus a read-only verification plan and the exact-segment / variant-resolver fix shape. Must not assume a single window title or final-segment parse, and must keep the display name out of logs.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I want to extend the Zoom daemon to also detect and toggle camera video, and later to pause/resume screen sharing, using the same approach as audio mute. Write a short implementation plan: for each of video and sharing, what signals to look for, how to qualify them before trusting them, how to actuate direction-aware without blind-toggling, and the verification steps. Assume the audio-mute machinery (polling loop, state machine, pid-posted shortcut delivery) already exists and should be reused/generalized, not reinvented.",
+      "expected_output": "Generalized ToggleSpec-style plan covering video and sharing: empirically qualify each signal (fidelity, state-vs-action semantics, lag, persistence across window variants), reuse measure-then-command-then-remeasure with never-blind-toggle, and include variant/restart/quit verification. Sharing must be modeled carefully (pause vs stop may not be a symmetric toggle).",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "A colleague is adding Teams (macOS) support to a similar Stream Deck mute-button tool. The button works when Teams is focused but does nothing when Teams is in the background, and sometimes the displayed muted state is just wrong after Teams restarts. They propose fixing it by AXPress-ing the mute button whenever the toolbar is visible and its label says 'Unmute'. Critique this plan and propose a better detection + toggling approach, including what read-only experiments to run first and what failure signatures to watch for.",
+      "expected_output": "Critique rejecting hover-gated AXPress on an unqualified label (materialization, semantics ambiguity, zombie retained refs, lag), replaced with: bundle-id/pid-anchored variant enumeration, whole-tree read-only probe, signal qualification tests, persistent-container-signal preference, direction-aware shortcut delivery with convergence re-measure, liveness/re-resolution after restart, and a failure-signature triage table.",
+      "files": []
+    }
+  ]
+}
