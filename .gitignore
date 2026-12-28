@@ -23,3 +23,33 @@ capture/**/stop-probe2
 /capture/zoom-toolbar-focus-freeze-2026-12-25/probe-e1.jsonl
 /capture/zoom-toolbar-focus-freeze-2026-12-25/probe-e1b.jsonl
 /capture/zoom-toolbar-focus-freeze-2026-12-25/probe-smoke2.jsonl
+
+# --- MVP packaging: heavy/regenerable data kept out of git (see docs/09-capture-audit.md) ---
+/.claude/worktrees/
+/swift-daemon/.build/
+/swift-daemon/build/
+/capture/zoom-toolbar-focus-freeze-2026-12-25/probe-e1.jsonl
+/capture/zoom-toolbar-focus-freeze-2026-12-25/probe-e1b.jsonl
+/capture/zoom-toolbar-focus-freeze-2026-12-25/probe-smoke2.jsonl
+/capture/webex-discovery-2026-12-25/probe-e1e3.jsonl
+/docs/samples/app-package/muteme-muteme-client_0.29.6_amd64.deb
+/docs/raw/files/*.zip
+/docs/raw/files/*.exe
+/docs/raw/files/MuteMeDrivers-extracted/
+/docs/raw/files/legacy-flashing/micronucleus
+/docs/raw/pages/*.html
+/docs/raw/blogs/*.html
+/docs/raw/products/*.html
+/docs/raw/collections-*.html
+/docs/raw/scripts/custom-js/jquery-*.min.js
+/capture/**/probe-*.log
+/capture/**/*.log
+/captures/**/*.log
+*.pcap
+/conference-toggle-detection-workspace/
+__pycache__/
+
+# Live probe FIFO (ephemeral)
+*.fifo
+
+/capture/mini-usb-c-122822/ioreg-iohid.txt
