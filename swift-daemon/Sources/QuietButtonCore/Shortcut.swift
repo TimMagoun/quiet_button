@@ -27,6 +27,9 @@ public struct KeyShortcut: Codable, Equatable, Sendable {
     /// Fallback for missing or invalid recorded values.
     public static let zoomMuteDefault = KeyShortcut(keyCode: 0, shift: true, command: true)
 
+    /// Webex's factory mute shortcut: Cmd+Shift+M (keyCode 46 = ANSI M).
+    public static let webexMuteDefault = KeyShortcut(keyCode: 46, shift: true, command: true)
+
     /// A postable shortcut must carry ⌘/⌃/⌥; a bare key could post stray
     /// keystrokes into a meeting if mis-captured.
     public var isValid: Bool {

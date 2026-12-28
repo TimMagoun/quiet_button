@@ -147,13 +147,15 @@ private extension NSImage {
 /// NSButton recorder: Esc cancels, any other valid combo is recorded.
 private struct ShortcutRecorderButton: NSViewRepresentable {
     @ObservedObject var controller: MenuBarController
+    var appID: String
 
     func makeNSView(context: Context) -> ShortcutRecorderNSButton {
         let button = ShortcutRecorderNSButton()
         button.controller = controller
+        button.appID = appID
         button.bezelStyle = .rounded
         button.setButtonType(.momentaryPushIn)
-        button.title = controller.config.shortcut(for: "zoom").displayName
+        button.title = controller.config.shortcut(for: appID).displayName
         button.target = button
         button.action = #selector(ShortcutRecorderNSButton.beginRecording)
         return button
@@ -167,6 +169,7 @@ private struct ShortcutRecorderButton: NSViewRepresentable {
 
 private final class ShortcutRecorderNSButton: NSButton {
     weak var controller: MenuBarController?
+    var appID: String = "zoom"
 
     override var acceptsFirstResponder: Bool { true }
     override var canBecomeKeyView: Bool { true }
@@ -182,7 +185,7 @@ private final class ShortcutRecorderNSButton: NSButton {
         guard let controller else { return }
         title = controller.isRecordingShortcut
             ? "Press shortcut… (Esc to cancel)"
-            : controller.config.shortcut(for: "zoom").displayName
+            : controller.config.shortcut(for: appID).displayName
     }
 
     override func keyDown(with event: NSEvent) {
@@ -191,7 +194,7 @@ private final class ShortcutRecorderNSButton: NSButton {
             return
         }
         if event.keyCode == 53 { // Escape (virtual key code 53)
-            controller.finishRecordingShortcut(with: nil)
+            controller.finishRecordingShortcut(with: nil, for: appID)
             syncTitle()
             return
         }
@@ -201,7 +204,7 @@ private final class ShortcutRecorderNSButton: NSButton {
             || flags.contains(.control)
             || flags.contains(.option)
         guard hasRequiredModifier else {
-            controller.finishRecordingShortcut(with: nil)
+            controller.finishRecordingShortcut(with: nil, for: appID)
             syncTitle()
             return
         }
@@ -212,13 +215,13 @@ private final class ShortcutRecorderNSButton: NSButton {
             shift: flags.contains(.shift),
             command: flags.contains(.command)
         )
-        controller.finishRecordingShortcut(with: shortcut)
+        controller.finishRecordingShortcut(with: shortcut, for: appID)
         syncTitle()
     }
 
     override func resignFirstResponder() -> Bool {
         if let controller, controller.isRecordingShortcut {
-            controller.finishRecordingShortcut(with: nil)
+            controller.finishRecordingShortcut(with: nil, for: appID)
             syncTitle()
         }
         return super.resignFirstResponder()
@@ -326,12 +329,12 @@ final class MenuBarController: ObservableObject {
         refreshStatusIcon()
     }
 
-    /// A valid combo becomes the new Zoom mute shortcut (persisted via
-    /// `.onChange`); Esc or a modifier-less key cancels.
-    func finishRecordingShortcut(with shortcut: KeyShortcut?) {
+    /// A valid combo becomes the new mute shortcut for `appID` (persisted
+    /// via `.onChange`); Esc or a modifier-less key cancels.
+    func finishRecordingShortcut(with shortcut: KeyShortcut?, for appID: String) {
         isRecordingShortcut = false
         guard let shortcut, shortcut.isValid else { return }
-        config.setShortcut(shortcut, for: "zoom")
+        config.setShortcut(shortcut, for: appID)
     }
 
     private func refreshStatusIcon() {
@@ -456,7 +459,7 @@ private struct MenuBarPopoverView: View {
             }
 
             if controller.displayState?.diverged == true {
-                Label("State mismatch — the last toggle didn't land. The conference app's measured state is shown; tap again or toggle in the app.",
+                Label("State mismatch — the last toggle didn't land. \(controller.displayState?.conferenceAppName ?? "The conference app")'s measured state is shown; tap again or toggle in the app.",
                       systemImage: "exclamationmark.triangle.fill")
                     .font(.caption)
                     .foregroundStyle(.orange)
@@ -510,7 +513,7 @@ private struct MenuBarPopoverView: View {
         if controller.isAccessibilityTrusted {
             return controller.daemonStatus
         }
-        return "Accessibility needed for Zoom state"
+        return "Accessibility needed for meeting state"
     }
 }
 
@@ -539,10 +542,27 @@ private struct SettingsTabView: View {
                 GridRow {
                     Text("Zoom mute shortcut")
                         .frame(width: 132, alignment: .leading)
-                    ShortcutRecorderButton(controller: controller)
+                    ShortcutRecorderButton(controller: controller, appID: "zoom")
+                        .frame(width: 180, alignment: .leading)
+                }
+                GridRow {
+                    Text("Webex mute shortcut")
+                        .frame(width: 132, alignment: .leading)
+                    ShortcutRecorderButton(controller: controller, appID: "webex")
                         .frame(width: 180, alignment: .leading)
                 }
             }
+            .font(.caption)
+
+            Toggle("Enable Webex detection", isOn: Binding(
+                get: { controller.config.isConferenceEnabled("webex") },
+                set: { enabled in
+                    var entry = controller.config.conferences["webex"]
+                        ?? ConferenceConfig.factoryDefault(for: "webex")
+                    entry.enabled = enabled
+                    controller.config.conferences["webex"] = entry
+                }
+            ))
             .font(.caption)
 
             Toggle("Launch at login", isOn: Binding(

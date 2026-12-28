@@ -18,6 +18,21 @@ public struct ConferenceConfig: Codable, Equatable, Sendable {
     public static func zoomDefault() -> ConferenceConfig {
         ConferenceConfig(muteShortcut: .zoomMuteDefault)
     }
+
+    public static func webexDefault() -> ConferenceConfig {
+        ConferenceConfig(muteShortcut: .webexMuteDefault)
+    }
+
+    /// Factory config for a conference app id. Unknown ids fall back to
+    /// the legacy global `muteShortcut` mirror — only the Zoom entry is
+    /// seeded from it, so a missing Webex entry gets its own binding.
+    public static func factoryDefault(for appID: String, legacyMirror: KeyShortcut = .zoomMuteDefault) -> ConferenceConfig {
+        switch appID {
+        case "zoom": return ConferenceConfig(muteShortcut: legacyMirror)
+        case "webex": return .webexDefault()
+        default: return ConferenceConfig(muteShortcut: legacyMirror)
+        }
+    }
 }
 
 /// Persisted configuration: 3 MuteMe LED presets + interaction mode +
@@ -44,7 +59,7 @@ public struct DaemonConfig: Codable, Equatable, Sendable {
         interactionMode: InteractionMode = .toggle,
         launchAtLogin: Bool = false,
         muteShortcut: KeyShortcut = .zoomMuteDefault,
-        conferences: [String: ConferenceConfig] = ["zoom": .zoomDefault()]
+        conferences: [String: ConferenceConfig] = ["zoom": .zoomDefault(), "webex": .webexDefault()]
     ) {
         self.schemaVersion = schemaVersion
         self.outside = outside
@@ -77,10 +92,15 @@ public struct DaemonConfig: Codable, Equatable, Sendable {
             muteShortcut = .zoomMuteDefault
         }
         var decodedConferences = try c.decodeIfPresent([String: ConferenceConfig].self, forKey: .conferences) ?? [:]
-        if decodedConferences["zoom"] == nil {
-            decodedConferences["zoom"] = ConferenceConfig(muteShortcut: muteShortcut)
-        } else if let zoom = decodedConferences["zoom"], !zoom.muteShortcut.isValid {
-            decodedConferences["zoom"] = ConferenceConfig(muteShortcut: muteShortcut, enabled: zoom.enabled)
+        for appID in ["zoom", "webex"] {
+            let fallback = ConferenceConfig.factoryDefault(for: appID, legacyMirror: muteShortcut)
+            if let entry = decodedConferences[appID] {
+                if !entry.muteShortcut.isValid {
+                    decodedConferences[appID] = ConferenceConfig(muteShortcut: fallback.muteShortcut, enabled: entry.enabled)
+                }
+            } else {
+                decodedConferences[appID] = fallback
+            }
         }
         conferences = decodedConferences
     }
@@ -112,7 +132,7 @@ public struct DaemonConfig: Codable, Equatable, Sendable {
     }
 
     public func conferenceConfig(for appID: String) -> ConferenceConfig {
-        conferences[appID] ?? ConferenceConfig(muteShortcut: muteShortcut)
+        conferences[appID] ?? ConferenceConfig.factoryDefault(for: appID, legacyMirror: muteShortcut)
     }
 
     public func shortcut(for appID: String) -> KeyShortcut {
@@ -120,7 +140,7 @@ public struct DaemonConfig: Codable, Equatable, Sendable {
     }
 
     public func isConferenceEnabled(_ appID: String) -> Bool {
-        conferences[appID]?.enabled ?? (appID == "zoom")
+        conferences[appID]?.enabled ?? true
     }
 
     /// Record a shortcut for an app; keeps the legacy `muteShortcut` mirror

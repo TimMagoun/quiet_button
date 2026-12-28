@@ -3,10 +3,22 @@ import ApplicationServices
 import Foundation
 import QuietButtonCore
 
-/// App-agnostic AX machinery shared by every conference adapter:
-/// identity revalidation, retained-ref cache with liveness probe,
-/// adaptive polling, and the direction-aware fail-closed command gate.
-/// Enabled apps report `disabled` instead of polling.
+/// What one measurement found. `.noMeetingWindow` parses nothing because
+/// no meeting window was resolved; `.unparsable` means a meeting window
+/// exists but its signal did not parse — the caller keeps the window
+/// (unverified) instead of adopting outside-meeting.
+enum SignalReading {
+    case noMeetingWindow
+    case parsed(muted: Bool)
+    case unparsable
+}
+
+/// App-agnostic AX machinery shared by every conference adapter: identity
+/// revalidation, adaptive polling, and the direction-aware fail-closed
+/// command gate. An adapter supplies only `measureSignal()` (its window
+/// resolution + parse) and `actuateMute(currentMuted:)` (its delivery);
+/// element caching strategy stays adapter-owned. Enabled apps report
+/// `.outsideMeeting` instead of polling.
 @MainActor
 class AXConferenceEngine: ConferenceApp {
     let id: String
@@ -16,35 +28,29 @@ class AXConferenceEngine: ConferenceApp {
     var isEnabled: () -> Bool
 
     private let bundleIDs: [String]
-    private let resolveMeeting: (AXConferenceEngine, AXUIElement, pid_t) -> Bool
-    private let parseSignal: (String) -> Bool?
-    private let onUnparsable: (String, Int, Int) -> Void
 
     private(set) var lastObservation: MeetingObservation = .outsideMeeting
     private var unconfirmedTargetMuted: Bool?
     private var pollTask: Task<Void, Never>?
+
     var appElement: AXUIElement?
-    var windowElement: AXUIElement?
-    var tabGroupElement: AXUIElement?
     var appPID: pid_t = 0
 
     init(
         id: String,
         bundleIDs: [String],
-        muteShortcut: KeyShortcut = .zoomMuteDefault,
-        isEnabled: @escaping () -> Bool = { true },
-        resolveMeeting: @escaping (AXConferenceEngine, AXUIElement, pid_t) -> Bool,
-        parseSignal: @escaping (String) -> Bool?,
-        onUnparsable: @escaping (String, Int, Int) -> Void = { _, _, _ in }
+        muteShortcut: KeyShortcut,
+        isEnabled: @escaping () -> Bool = { true }
     ) {
         self.id = id
         self.bundleIDs = bundleIDs
         self.muteShortcut = muteShortcut
         self.isEnabled = isEnabled
-        self.resolveMeeting = resolveMeeting
-        self.parseSignal = parseSignal
-        self.onUnparsable = onUnparsable
     }
+
+    /// Fresh measurement of this adapter's meeting signal. Pure read —
+    /// no confirmation side effect (see `confirmIfMatching`).
+    func measureSignal() -> SignalReading { .noMeetingWindow }
 
     func start() {
         guard pollTask == nil else { return }
@@ -70,16 +76,11 @@ class AXConferenceEngine: ConferenceApp {
     /// Pure read: no confirmation side effect (see `confirmIfMatching`).
     func measure() -> MeetingObservation {
         guard isEnabled() else { return .outsideMeeting }
-        guard resolveElements() else { return .outsideMeeting }
-        guard let desc = stringAttribute(tabGroupElement, kAXDescriptionAttribute) else {
-            return .outsideMeeting
+        switch measureSignal() {
+        case .noMeetingWindow: return .outsideMeeting
+        case .parsed(let muted): return .inMeeting(muted: muted)
+        case .unparsable: return .unverified
         }
-        guard let muted = parseSignal(desc) else {
-            let segCount = desc.split(separator: ",", omittingEmptySubsequences: false).count
-            onUnparsable(desc, desc.count, segCount)
-            return .unverified
-        }
-        return .inMeeting(muted: muted)
     }
 
     func readState() -> MeetingObservation { measure() }
@@ -106,25 +107,39 @@ class AXConferenceEngine: ConferenceApp {
         unconfirmedTargetMuted = nil
         guard let fresh = measureMuted(), fresh != wantMuted else { return false }
         guard appPID != 0 else { return false }
-        let posted = postMuteShortcut(to: appPID)
-        if posted { unconfirmedTargetMuted = wantMuted }
-        return posted
+        let acted = actuateMute(currentMuted: fresh)
+        if acted { unconfirmedTargetMuted = wantMuted }
+        return acted
     }
-
-    @discardableResult
-    func commandToggle(live: Bool) -> Bool { commandMute(live: live) }
 
     func resolveUnconfirmed(expectedTargetMuted: Bool?) {
         guard unconfirmedTargetMuted == expectedTargetMuted else { return }
         unconfirmedTargetMuted = nil
     }
 
-    private func postMuteShortcut(to pid: pid_t) -> Bool {
+    /// Deliver one toggle toward the opposite of `currentMuted`, which the
+    /// caller just measured fresh. Returns true when an actuation was
+    /// delivered; the coordinator re-measures to adopt the result. The
+    /// adapter must re-verify its signal at actuation time — `currentMuted`
+    /// can be stale by the time a multi-step actuation runs.
+    @discardableResult
+    func actuateMute(currentMuted: Bool) -> Bool {
+        postMuteShortcut(to: appPID)
+    }
+
+    /// Post the configured mute shortcut to the app pid: nil-source
+    /// events, back-to-back — the Zoom recipe. Webex ignores this form
+    /// unfocused and overrides `actuateMute` instead.
+    @discardableResult
+    func postMuteShortcut(to pid: pid_t) -> Bool {
         let shortcut = muteShortcut
-        guard shortcut.isValid,
-              let down = CGEvent(keyboardEventSource: nil, virtualKey: CGKeyCode(shortcut.keyCode), keyDown: true),
-              let up = CGEvent(keyboardEventSource: nil, virtualKey: CGKeyCode(shortcut.keyCode), keyDown: false) else {
+        guard shortcut.isValid else {
             dbg("refusing to post invalid %@ mute shortcut %@", id, shortcut.displayName)
+            return false
+        }
+        guard let down = CGEvent(keyboardEventSource: nil, virtualKey: CGKeyCode(shortcut.keyCode), keyDown: true),
+              let up = CGEvent(keyboardEventSource: nil, virtualKey: CGKeyCode(shortcut.keyCode), keyDown: false) else {
+            dbg("%@ mute shortcut %@ could not be created", id, shortcut.displayName)
             return false
         }
         var flags: CGEventFlags = []
@@ -140,53 +155,34 @@ class AXConferenceEngine: ConferenceApp {
         return true
     }
 
-    // MARK: - Element resolution (retained refs)
+    // MARK: - Identity (revalidated on every use; pid reuse must not pass)
 
-    func resolveElements() -> Bool {
+    /// Resolve (once, then revalidate) the app element for this adapter's
+    /// bundle IDs. Returns nil when the app is not running or the cached
+    /// pid no longer belongs to the app.
+    func resolveAppElement() -> AXUIElement? {
         if let appElement {
             var pidValue: pid_t = 0
             let pidOK = AXUIElementGetPid(appElement, &pidValue) == .success
                 && pidValue == appPID && appPID != 0
                 && cachedPIDIsApp(appPID)
-            if pidOK, windowElement != nil, tabGroupElement != nil {
-                if stringAttribute(tabGroupElement, kAXDescriptionAttribute) != nil {
-                    return true
-                }
-                dbg("%@ element cache stale (tab unreadable); re-resolving subtree", id)
-                windowElement = nil
-                tabGroupElement = nil
-            } else {
-                windowElement = nil
-                tabGroupElement = nil
-                if !pidOK {
-                    clearElements()
-                }
-            }
+            if pidOK { return appElement }
+            clearIdentity()
         }
-
-        let pid: pid_t
-        if appPID != 0, appElement != nil {
-            pid = appPID
-        } else {
-            guard let found = findAppPID() else {
-                appPID = 0
-                return false
-            }
-            pid = found
-            appPID = pid
-            appElement = AXUIElementCreateApplication(pid)
-            if let appElement {
-                _ = AXUIElementSetMessagingTimeout(appElement, 1.0)
-            }
+        guard let found = findAppPID() else {
+            appPID = 0
+            return nil
         }
-        guard let app = appElement else { return false }
-        return resolveMeeting(self, app, pid)
+        appPID = found
+        appElement = AXUIElementCreateApplication(found)
+        if let appElement {
+            _ = AXUIElementSetMessagingTimeout(appElement, 1.0)
+        }
+        return appElement
     }
 
-    func clearElements() {
+    func clearIdentity() {
         appElement = nil
-        windowElement = nil
-        tabGroupElement = nil
         appPID = 0
     }
 
@@ -233,5 +229,25 @@ class AXConferenceEngine: ConferenceApp {
             result.append(el)
         }
         return result
+    }
+
+    /// Bounded DFS collecting elements whose `AXIdentifier` matches, in
+    /// walk order. Re-finding by identifier each call is the expected use
+    /// for apps whose elements churn between polls.
+    func elementsWithIdentifier(_ root: AXUIElement, _ identifier: String, maxNodes: Int = 6000) -> [AXUIElement] {
+        var found: [AXUIElement] = []
+        var budget = maxNodes
+        func rec(_ el: AXUIElement) {
+            guard budget > 0 else { return }
+            budget -= 1
+            if stringAttribute(el, kAXIdentifierAttribute) == identifier {
+                found.append(el)
+            }
+            for kid in arrayAttribute(el, kAXChildrenAttribute) ?? [] {
+                rec(kid)
+            }
+        }
+        rec(root)
+        return found
     }
 }
