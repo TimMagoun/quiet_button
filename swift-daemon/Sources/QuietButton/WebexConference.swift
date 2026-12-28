@@ -6,8 +6,14 @@ import QuietButtonCore
 /// button title (action-naming: `Unmute` ⇔ muted), measured 14/14 flips,
 /// persistent across stage/floating/share windows, no ~1 s lag. Element
 /// pointers churn every poll, so the button is re-found by identifier on
-/// every measurement — no retained refs, no zombie class. Delivery needs
-/// the HID-source recipe (nil-source posts do not land in Webex).
+/// every measurement — no retained refs, no zombie class.
+///
+/// Actuation is `AXPress` on that button (E6 PASS 2026-12-28: landed both
+/// directions unfocused, ~25 ms convergence). Pid-posting ⌘⇧M does not
+/// land while Webex is unfocused — its global shortcut fires for real
+/// key events, but synthetic pid-posted events reach only the window-local
+/// handler and are ignored. A failed press fails closed: the coordinator
+/// re-measures and adopts the measured state.
 @MainActor
 final class WebexConference: AXConferenceEngine {
     static let bundleID = "Cisco-Systems.Spark"
@@ -45,10 +51,35 @@ final class WebexConference: AXConferenceEngine {
         return .parsed(muted: muted)
     }
 
-    /// HID-sourced events with a ~60 ms down→up gap — the only post form
-    /// proven to land in Webex (both directions, ~115 ms convergence).
-    override func postShortcut(to pid: pid_t) -> Bool {
-        postKeyShortcut(to: pid, useHIDSource: true, downUpGapNanoseconds: 60_000_000)
+    /// AXPress the audio button only when every surface's title still
+    /// fuses to `currentMuted` — the same agreement `measureSignal`
+    /// requires — so a stale surface can't be pressed past a state
+    /// change that already reached the target.
+    override func actuateMute(currentMuted: Bool) -> Bool {
+        pressAudioButton(expectingMuted: currentMuted)
+    }
+
+    private func pressAudioButton(expectingMuted: Bool) -> Bool {
+        guard case .parsed(let muted) = measureSignal(), muted == expectingMuted else { return false }
+        guard let app = resolveAppElement() else { return false }
+        guard let children = arrayAttribute(app, kAXChildrenAttribute) else { return false }
+        for windowIdent in ["PopOutWindow", "FloatingMediaWindow"] {
+            for window in children
+            where stringAttribute(window, kAXRoleAttribute) == kAXWindowRole
+                && stringAttribute(window, kAXIdentifierAttribute) == windowIdent {
+                for button in elementsWithIdentifier(window, Self.audioButtonIdentifier) {
+                    guard WebexSignals.audioButtonTitleMuted(stringAttribute(button, kAXTitleAttribute)) == expectingMuted else { continue }
+                    let err = AXUIElementPerformAction(button, kAXPressAction as CFString)
+                    dbg("webex AXPress callControl_audio in %@ err=%d", windowIdent, err.rawValue)
+                    if err == .success { return true }
+                    // A churned-away element proves non-delivery; any other
+                    // error may still have landed, so fail closed.
+                    if err != .invalidUIElement { return false }
+                }
+            }
+        }
+        dbg("webex no callControl_audio verified at muted=%@", expectingMuted.description)
+        return false
     }
 
     private func mutedTitles(_ titles: [String?]) -> [Bool?] {

@@ -16,7 +16,7 @@ enum SignalReading {
 /// App-agnostic AX machinery shared by every conference adapter: identity
 /// revalidation, adaptive polling, and the direction-aware fail-closed
 /// command gate. An adapter supplies only `measureSignal()` (its window
-/// resolution + parse) and `postShortcut(to:)` (its delivery recipe);
+/// resolution + parse) and `actuateMute(currentMuted:)` (its delivery);
 /// element caching strategy stays adapter-owned. Enabled apps report
 /// `.outsideMeeting` instead of polling.
 @MainActor
@@ -107,42 +107,38 @@ class AXConferenceEngine: ConferenceApp {
         unconfirmedTargetMuted = nil
         guard let fresh = measureMuted(), fresh != wantMuted else { return false }
         guard appPID != 0 else { return false }
-        let posted = postShortcut(to: appPID)
-        if posted { unconfirmedTargetMuted = wantMuted }
-        return posted
+        let acted = actuateMute(currentMuted: fresh)
+        if acted { unconfirmedTargetMuted = wantMuted }
+        return acted
     }
-
-    @discardableResult
-    func commandToggle(live: Bool) -> Bool { commandMute(live: live) }
 
     func resolveUnconfirmed(expectedTargetMuted: Bool?) {
         guard unconfirmedTargetMuted == expectedTargetMuted else { return }
         unconfirmedTargetMuted = nil
     }
 
-    /// Post the configured mute shortcut to the app pid. Default recipe:
-    /// nil-source events, back-to-back — works for Zoom. Adapters whose
-    /// app ignores that form (Webex) override `postShortcut(to:)`.
+    /// Deliver one toggle toward the opposite of `currentMuted`, which the
+    /// caller just measured fresh. Returns true when an actuation was
+    /// delivered; the coordinator re-measures to adopt the result. The
+    /// adapter must re-verify its signal at actuation time — `currentMuted`
+    /// can be stale by the time a multi-step actuation runs.
     @discardableResult
-    func postShortcut(to pid: pid_t) -> Bool {
-        postKeyShortcut(to: pid, useHIDSource: false, downUpGapNanoseconds: 0)
+    func actuateMute(currentMuted: Bool) -> Bool {
+        postMuteShortcut(to: appPID)
     }
 
-    /// Shared posting primitive. `useHIDSource` selects a
-    /// `kCGEventSourceStateHIDSystemState` source; `downUpGapNanoseconds`
-    /// delays the key-up event after the key-down delivery begins.
+    /// Post the configured mute shortcut to the app pid: nil-source
+    /// events, back-to-back — the Zoom recipe. Webex ignores this form
+    /// unfocused and overrides `actuateMute` instead.
     @discardableResult
-    func postKeyShortcut(to pid: pid_t, useHIDSource: Bool, downUpGapNanoseconds: UInt64) -> Bool {
+    func postMuteShortcut(to pid: pid_t) -> Bool {
         let shortcut = muteShortcut
         guard shortcut.isValid else {
             dbg("refusing to post invalid %@ mute shortcut %@", id, shortcut.displayName)
             return false
         }
-        let source: CGEventSource? = useHIDSource
-            ? CGEventSource(stateID: .hidSystemState)
-            : nil
-        guard let down = CGEvent(keyboardEventSource: source, virtualKey: CGKeyCode(shortcut.keyCode), keyDown: true),
-              let up = CGEvent(keyboardEventSource: source, virtualKey: CGKeyCode(shortcut.keyCode), keyDown: false) else {
+        guard let down = CGEvent(keyboardEventSource: nil, virtualKey: CGKeyCode(shortcut.keyCode), keyDown: true),
+              let up = CGEvent(keyboardEventSource: nil, virtualKey: CGKeyCode(shortcut.keyCode), keyDown: false) else {
             dbg("%@ mute shortcut %@ could not be created", id, shortcut.displayName)
             return false
         }
@@ -155,9 +151,6 @@ class AXConferenceEngine: ConferenceApp {
         up.flags = flags
         dbg("posting %@ mute shortcut %@ to pid %d", id, shortcut.displayName, pid)
         down.postToPid(pid)
-        if downUpGapNanoseconds > 0 {
-            Thread.sleep(forTimeInterval: Double(downUpGapNanoseconds) / 1_000_000_000)
-        }
         up.postToPid(pid)
         return true
     }
