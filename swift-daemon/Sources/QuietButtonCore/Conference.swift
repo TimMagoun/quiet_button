@@ -27,6 +27,9 @@ public final class ConferenceRegistry {
     public private(set) var observations: [String: MeetingObservation] = [:]
     public var onActiveObservation: ((String, MeetingObservation) -> Void)?
     public var onConflictChange: ((_ conflict: Bool, _ inMeetingAppIDs: [String]) -> Void)?
+    /// Fired whenever the single active app changes (join/leave), even
+    /// when the forwarded observation value is unchanged.
+    public var onActiveAppChange: ((String) -> Void)?
 
     private var conflictRaised = false
     private var forwarded: MeetingObservation?
@@ -91,9 +94,11 @@ public final class ConferenceRegistry {
             id = forwardedAppID ?? registeredApps.first?.id ?? ""
             observation = .outsideMeeting
         }
-        guard observation != forwarded || id != forwardedAppID else { return }
+        let appChanged = id != forwardedAppID
+        guard observation != forwarded || appChanged else { return }
         forwarded = observation
         forwardedAppID = id
+        if appChanged { onActiveAppChange?(id) }
         onActiveObservation?(id, observation)
     }
 }

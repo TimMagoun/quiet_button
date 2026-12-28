@@ -1,9 +1,10 @@
 # QuietButton daemon
 
 Native macOS menu-bar daemon for the MuteMe USB-C mute button. It reads
-Zoom meeting/mute state via Accessibility, posts the configured mute
-shortcut to the Zoom pid (never blind-toggling), and mirrors state on
-the button's LED. Outside a meeting, pad taps are a complete no-op.
+Zoom or Webex meeting/mute state via Accessibility, posts the configured
+mute shortcut to the active app's pid (never blind-toggling), and mirrors
+state on the button's LED. Outside a meeting, pad taps are a complete
+no-op.
 If two or more conference apps report in-meeting at once, the pad is
 paused and the popover shows an error until one remains. A meeting
 window whose mute state cannot be parsed likewise pauses the pad
@@ -14,7 +15,7 @@ window whose mute state cannot be parsed likewise pauses the pad
 Requires Swift 6 (Command Line Tools are sufficient; no Xcode needed).
 
 ```sh
-swift test                      # 39 logic tests, no hardware needed
+swift test                      # 43 logic tests, no hardware needed
 ```
 
 ## Install
@@ -37,10 +38,11 @@ Debug tab).
 
 - `Sources/QuietButtonCore/` — pure logic: `MuteStateMachine`
   (measure-then-adopt, queued tap intent, quit-safe-mute, multi-app
-  conflict gate), config, exact-segment Zoom signal parsing, and the
-  `ButtonDevice` / `ConferenceApp` protocols with `ConferenceRegistry`.
+  conflict gate), config, exact-match signal parsing (`ZoomSignals`,
+  `WebexSignals`), and the `ButtonDevice` / `ConferenceApp` protocols
+  with `ConferenceRegistry`.
 - `Sources/QuietButton/` — AppKit layer: `DaemonCoordinator`
   (composition root), `MuteMeDevice` (HID + LED),
-  `AXConferenceEngine` (shared AX poll/command machinery),
-  `ZoomConference` (Zoom spec), `MenuBarUI`.
+  `AXConferenceEngine` (shared AX poll/command machinery template),
+  `ZoomConference` / `WebexConference` (per-app adapters), `MenuBarUI`.
 - `Tests/QuietButtonTests/` — Swift Testing suites for the core logic.

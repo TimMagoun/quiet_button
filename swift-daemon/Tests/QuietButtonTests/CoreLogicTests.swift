@@ -67,6 +67,79 @@ import Testing
     }
 }
 
+@Suite struct WebexSignalTests {
+    @Test func audioButtonTitleParsing() {
+        // Action-naming measured live: title names the press action.
+        #expect(WebexSignals.audioButtonTitleMuted("Unmute") == true)
+        #expect(WebexSignals.audioButtonTitleMuted("Mute") == false)
+        #expect(WebexSignals.audioButtonTitleMuted("unmute") == true)
+        #expect(WebexSignals.audioButtonTitleMuted(" MUTE ") == false)
+        // Host roster buttons and near-misses never parse.
+        #expect(WebexSignals.audioButtonTitleMuted("Mute all") == nil)
+        #expect(WebexSignals.audioButtonTitleMuted("Unmute all") == nil)
+        #expect(WebexSignals.audioButtonTitleMuted("Unmuted") == nil)
+        #expect(WebexSignals.audioButtonTitleMuted("") == nil)
+        #expect(WebexSignals.audioButtonTitleMuted(nil) == nil)
+    }
+
+    @Test func fusedTitlesAgreeOrFailClosed() {
+        // Stage + floating windows coexist; agreeing titles parse.
+        #expect(WebexSignals.fusedMuted(titles: ["Unmute", "Unmute"]) == true)
+        #expect(WebexSignals.fusedMuted(titles: ["Mute", "Mute"]) == false)
+        // One unparsable title does not veto a parsable one.
+        #expect(WebexSignals.fusedMuted(titles: ["Unmute", nil]) == true)
+        #expect(WebexSignals.fusedMuted(titles: [nil, "Mute"]) == false)
+        // Disagreement, no titles, or nothing parsable fails closed.
+        #expect(WebexSignals.fusedMuted(titles: ["Unmute", "Mute"]) == nil)
+        #expect(WebexSignals.fusedMuted(titles: []) == nil)
+        #expect(WebexSignals.fusedMuted(titles: [nil, nil]) == nil)
+        #expect(WebexSignals.fusedMuted(titles: ["Mute all"]) == nil)
+    }
+
+    @Test func webexFactoryBindingAndConfigSeeding() throws {
+        #expect(KeyShortcut.webexMuteDefault == KeyShortcut(keyCode: 46, shift: true, command: true))
+        #expect(KeyShortcut.webexMuteDefault.displayName == "⇧⌘M")
+        #expect(DaemonConfig.defaults.shortcut(for: "webex") == .webexMuteDefault)
+        #expect(DaemonConfig.defaults.shortcut(for: "zoom") == .zoomMuteDefault)
+
+        // Legacy v1 file (Zoom only) gains a correct Webex entry, never
+        // Zoom's binding.
+        let legacy = """
+        {"schemaVersion":1,"outside":{"color":0,"effect":0},\
+        "inMeetingMuted":{"color":1,"effect":0},"inMeetingUnmuted":{"color":2,"effect":0},\
+        "interactionMode":"toggle","launchAtLogin":false}
+        """
+        let cfg = try JSONDecoder().decode(DaemonConfig.self, from: Data(legacy.utf8))
+        #expect(cfg.shortcut(for: "webex") == .webexMuteDefault)
+        #expect(cfg.isConferenceEnabled("webex"))
+
+        // Recorded Webex shortcut round-trips independently of Zoom's.
+        var custom = DaemonConfig.defaults
+        custom.setShortcut(KeyShortcut(keyCode: 5, control: true), for: "webex")
+        #expect(custom.shortcut(for: "webex") == KeyShortcut(keyCode: 5, control: true))
+        #expect(custom.shortcut(for: "zoom") == .zoomMuteDefault)
+        #expect(custom.muteShortcut == KeyShortcut(keyCode: 5, control: true))
+    }
+
+    @MainActor @Test func activeAppChangeFiresWhenForwardedValueUnchanged() {
+        let a = StubConferenceApp(id: "a")
+        let b = StubConferenceApp(id: "b")
+        let registry = ConferenceRegistry(apps: [a, b])
+        var activeChanges: [String] = []
+
+        registry.onActiveAppChange = { activeChanges.append($0) }
+
+        // b becomes active after a leaves, with the same forwarded value
+        // (muted) — the app-change callback must still fire.
+        a.emit(.inMeeting(muted: true))
+        #expect(registry.activeAppID == "a")
+        a.emit(.outsideMeeting)
+        b.emit(.inMeeting(muted: true))
+        #expect(registry.activeAppID == "b")
+        #expect(activeChanges == ["a", "b"])
+    }
+}
+
 @Suite struct ConfigTests {
     @Test func defaultsPerDecisions() {
         let c = DaemonConfig.defaults

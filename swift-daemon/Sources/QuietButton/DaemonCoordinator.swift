@@ -11,8 +11,10 @@ struct DisplayState: Equatable {
     var diverged: Bool
     var conferenceConflict: Bool
     var unverified: Bool
+    /// Adapter id driving the current meeting (e.g. "zoom", "webex").
+    var conferenceAppID: String
 
-    init(snapshot: DisplaySnapshot, presetColor: LEDColor) {
+    init(snapshot: DisplaySnapshot, presetColor: LEDColor, conferenceAppID: String = "zoom") {
         connected = snapshot.connected
         context = snapshot.context
         muted = snapshot.muted
@@ -20,14 +22,17 @@ struct DisplayState: Equatable {
         diverged = snapshot.diverged
         conferenceConflict = snapshot.conferenceConflict
         unverified = snapshot.unverified
+        self.conferenceAppID = conferenceAppID
     }
+
+    var conferenceAppName: String { DaemonCoordinator.displayName(forAppID: conferenceAppID) }
 
     var statusText: String {
         if conferenceConflict { return "Multiple meetings active — pad paused" }
         if unverified { return "Meeting state unreadable — pad paused" }
         if !connected { return "Device disconnected" }
         if context == .outsideMeeting { return "Connected · outside meeting" }
-        return muted ? "In meeting · muted" : "In meeting · unmuted"
+        return muted ? "In \(conferenceAppName) meeting · muted" : "In \(conferenceAppName) meeting · unmuted"
     }
 }
 
@@ -40,29 +45,40 @@ struct DisplayState: Equatable {
 final class DaemonCoordinator {
     let device: MuteMeDevice
     let zoom: ZoomConference
+    let webex: WebexConference
     let conferences: ConferenceRegistry
     private let machine: MuteStateMachine
     private var didStartupAdopt = false
     private var quitting = false
-    private var activeConferenceID = "zoom"
+    private var activeConferenceID: String
 
     var onStatusChange: ((String) -> Void)?
     var onDisplayChange: ((DisplayState) -> Void)?
 
     init(config: DaemonConfig) {
+        activeConferenceID = "zoom"
         machine = MuteStateMachine(config: config)
         let zoomEnabled = config.isConferenceEnabled("zoom")
+        let webexEnabled = config.isConferenceEnabled("webex")
         zoom = ZoomConference(
             muteShortcut: config.shortcut(for: "zoom"),
             isEnabled: { zoomEnabled }
         )
-        conferences = ConferenceRegistry(apps: [zoom])
+        webex = WebexConference(
+            muteShortcut: config.shortcut(for: "webex"),
+            isEnabled: { webexEnabled }
+        )
+        conferences = ConferenceRegistry(apps: [zoom, webex])
         device = MuteMeDevice(config: config)
 
         device.onEdge = { [weak self] edge in self?.handleEdge(edge) }
         device.onConnection = { [weak self] _ in self?.publishStatus() }
         conferences.onActiveObservation = { [weak self] appID, observation in
             self?.handleObservation(appID: appID, observation: observation)
+        }
+        conferences.onActiveAppChange = { [weak self] appID in
+            guard let self, appID != self.activeConferenceID else { return }
+            self.activeConferenceID = appID
         }
         conferences.onConflictChange = { [weak self] conflict, ids in
             self?.handleConflict(conflict: conflict, inMeetingAppIDs: ids)
@@ -99,6 +115,8 @@ final class DaemonCoordinator {
         for app in conferencesApps() {
             if let engine = app as? AXConferenceEngine {
                 engine.muteShortcut = config.shortcut(for: app.id)
+                let appID = app.id
+                engine.isEnabled = { [config] in config.isConferenceEnabled(appID) }
             }
         }
         let effects = await machine.configUpdated(config)
@@ -117,11 +135,20 @@ final class DaemonCoordinator {
     // MARK: - Inputs
 
     private func conferencesApps() -> [any ConferenceApp] {
-        [zoom]
+        [zoom, webex]
     }
 
     private func activeConference() -> any ConferenceApp {
         conferences.app(withID: activeConferenceID) ?? zoom
+    }
+
+    /// Display name for an adapter id, used in user-facing strings.
+    nonisolated static func displayName(forAppID id: String) -> String {
+        switch id {
+        case "zoom": return "Zoom"
+        case "webex": return "Webex"
+        default: return id
+        }
     }
 
     private func handleEdge(_ edge: PadEdge) {
@@ -232,7 +259,7 @@ final class DaemonCoordinator {
             let cfg = await self.machine.config
             let preset = cfg.preset(for: DeviceRenderState(
                 context: snapshot.context, muted: snapshot.muted, diverged: snapshot.diverged))
-            let state = DisplayState(snapshot: snapshot, presetColor: preset.color)
+            let state = DisplayState(snapshot: snapshot, presetColor: preset.color, conferenceAppID: self.activeConferenceID)
             self.onStatusChange?(state.statusText)
             self.onDisplayChange?(state)
         }
