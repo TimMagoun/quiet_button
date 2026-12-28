@@ -2,16 +2,12 @@ import Foundation
 import IOKit.hid
 import QuietButtonCore
 
-/// Minimal IOHIDManager wrapper for the Mini USB-C (VID 0x3603, PID 0x0002).
-/// No handshake/auth: enumerate -> open -> first LED write (FINDINGS).
-/// Input uses raw report callbacks (the same shape hidapi reads): the device
-/// reports are report-level byte buffers, not discrete elements, so value
-/// callbacks may never fire. Output via IOHIDDeviceSetReport.
+/// IOHIDManager wrapper for the Mini USB-C (VID 0x3603, PID 0x0002).
+/// Input uses raw report callbacks; output via `IOHIDDeviceSetReport`.
 @MainActor
 final class HIDService {
-    /// Fired on the main actor for every input report (report bytes as sent
-    /// by the device; reportID is prepended if absent so data[3] stays the
-    /// touch byte either way — see normalizeReport).
+    /// Fired on the main actor for every input report (normalized so
+    /// data[3] is the touch byte in both wire shapes).
     var onReport: (([UInt8]) -> Void)?
     /// Fired when a matching device appears/disappears.
     var onDeviceConnected: (() -> Void)?
@@ -21,8 +17,8 @@ final class HIDService {
 
     private var manager: IOHIDManager?
     private var device: IOHIDDevice?
-    /// Retained for the service lifetime: C callbacks recover the service
-    /// through this bridge.
+    /// Service and bridge retain each other for the process lifetime;
+    /// the cycle also keeps the `passUnretained` C context valid.
     private var bridge: HIDBridge?
     private var lastReportLogAt: Date = .distantPast
     private var suppressedIdleReports = 0
@@ -52,15 +48,9 @@ final class HIDService {
             DispatchQueue.main.async { svc.handleDeviceRemoved(device, result: result) }
         }, context)
 
-        // Raw input reports: callback receives the exact report bytes
-        // (including leading reportID if the device sends one). This is the
-        // hidapi-equivalent path; value callbacks proved unreliable here.
-        // Fail-closed: never touch the buffer unless the result is success
-        // and the length is sane — clamp to the 8-byte wire reports this
-        // device emits (plus a leading reportID when present).
+        // Raw input reports only. Never dereference the buffer unless the
+        // result is success and the length is sane; clamp to 16 bytes.
         IOHIDManagerRegisterInputReportCallback(mgr, { ctx, result, _, _, reportID, report, reportLength in
-            // Fail-closed in three parts: non-nil context + buffer, success
-            // result, sane length. Never dereference on error.
             guard let ctx, result == kIOReturnSuccess, report != nil, reportLength > 0 else { return }
             let svc = Unmanaged<HIDBridge>.fromOpaque(ctx).takeUnretainedValue().service
             let clamped = min(Int(reportLength), 16)
@@ -73,8 +63,7 @@ final class HIDService {
         dbg("HID manager open result 0x%08x", openResult)
         manager = mgr
 
-        // Devices already present may also be announced via the matching
-        // callback when the run loop turns; probe once synchronously too.
+        // Probe once synchronously; the matching callback also fires.
         if let devices = IOHIDManagerCopyDevices(mgr) as? Set<IOHIDDevice> {
             dbg("HID startup probe found %d device(s)", devices.count)
             if let first = devices.first {
@@ -126,8 +115,7 @@ final class HIDService {
         let edge = PadEdge.decode(normalized)
         if edge == .none {
             suppressedIdleReports += 1
-            // Idle reports arrive every ~506 ms; log a throttled heartbeat so
-            // "no events" is distinguishable from "no input path at all".
+            // Throttled heartbeat: log idle flow at most every 5 s.
             if Date().timeIntervalSince(lastReportLogAt) >= 5 {
                 dbg("HID idle reports flowing (last 5s suppressed=%d, latest=%@)", suppressedIdleReports, Self.hex(normalized))
                 suppressedIdleReports = 0
@@ -140,11 +128,9 @@ final class HIDService {
         onReport?(normalized)
     }
 
-    /// Raw callbacks may deliver either [reportID, ...payload] or payload
-    /// only, depending on the device/driver. The spike's hidapi path always
-    /// saw 8 payload bytes with touch at [3]. Normalize so index 3 is the
-    /// touch byte in both shapes: if the buffer's [3] decodes to nothing but
-    /// [4] is a valid touch code, it arrived with a leading reportID.
+    /// Normalize both wire shapes ([reportID, ...payload] / payload-only)
+    /// so index 3 is the touch byte: if [3] decodes to nothing but [4] is
+    /// a valid touch code, a leading reportID was present.
     static func normalizeReport(_ bytes: [UInt8], reportID: UInt8) -> [UInt8] {
         if bytes.count >= 5, bytes.first == reportID,
            PadEdge.decode(bytes) == .none,
@@ -158,13 +144,8 @@ final class HIDService {
         bytes.map { String(format: "%02x", $0) }.joined(separator: " ")
     }
 
-    /// Write one LED report. Input is the internal [reportID, byte] shape;
-    /// on the wire we send reportID 0 and the payload ONLY (drop byte 0).
-    /// Live probe 2026-12-25 (3 variants, visual confirmation): only the
-    /// payload-only form lit the LED (purple test byte); the full-buffer
-    /// form delivered color 0x00 (off) to the firmware while the OS
-    /// reported success (SetReportCnt climbed, ErrCnt stayed 0). This is
-    /// the hidapi convention for devices without numbered output reports.
+    /// Write one LED report. Input is [reportID, byte]; the wire form is
+    /// payload-only (byte 0 dropped) for this device.
     @discardableResult
     func writeReport(_ report: [UInt8]) -> Bool {
         guard let device, report.count >= 2 else {

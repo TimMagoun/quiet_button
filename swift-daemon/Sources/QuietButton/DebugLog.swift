@@ -1,8 +1,6 @@
 import Foundation
 
-/// In-memory + JSONL debug log backing the popover Debug tab (Q22).
-/// `write` is called only from the main actor in this app, but the lock keeps
-/// the type safe if a future callback logs from elsewhere.
+/// In-memory + JSONL debug log backing the popover Debug tab.
 final class DebugLog: ObservableObject, @unchecked Sendable {
     struct Entry: Identifiable, Equatable {
         let id = UUID()

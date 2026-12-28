@@ -29,8 +29,7 @@ private extension LEDColor {
         }
     }
 
-    /// AppKit color matching the pad LED's configured color, so the
-    /// menu-bar icon can mirror the physical button.
+    /// AppKit color matching the pad LED color.
     var nsColor: NSColor {
         switch self {
         case .off: return .secondaryLabelColor
@@ -76,18 +75,15 @@ enum PopoverTab: String, CaseIterable {
 // MARK: - Status-icon painting helpers
 
 private extension NSImage {
-    /// Non-template copy of this symbol image filled with `color`
-    /// (source-over alpha mask), baked under `appearance`.
-    /// Used so the menu-bar icon can mirror the pad LED's configured
-    /// color while in a meeting.
+    /// Non-template symbol copy tinted with `color`, baked under
+    /// `appearance` so dynamic colors resolve for the menu bar.
     func copyForTint(_ color: NSColor, appearance: NSAppearance?) -> NSImage? {
         let out = NSImage(size: size)
         let imgSize = size
         let paint = {
             out.lockFocus()
             self.draw(at: .zero, from: NSRect(origin: .zero, size: imgSize), operation: .sourceOver, fraction: 1.0)
-            // Fill with .sourceAtop: replaces color only where the glyph's
-            // alpha is opaque, stays transparent elsewhere — a tinted glyph.
+            // .sourceAtop fills only where the glyph is opaque.
             color.setFill()
             NSRect(origin: .zero, size: imgSize).fill(using: .sourceAtop)
             out.unlockFocus()
@@ -101,14 +97,8 @@ private extension NSImage {
         return out
     }
 
-    /// Copy with an amber circle + "!" badge drawn bottom-right,
-    /// baked under `appearance` like `copyForTint` — the divergence
-    /// warning (commanded state != measured Zoom state). The badge is
-    /// sized relative to the glyph (the symbol canvas has generous
-    /// padding, so image-size fractions overshoot badly) and outlined
-    /// in `labelColor` (resolved under `appearance`) so it separates
-    /// from the glyph strokes on either menu-bar appearance. ("!"
-    /// stays white: white on systemOrange is legible in both modes.)
+    /// Amber circle + "!" badge, bottom-right, sized relative to the
+    /// glyph and outlined in `labelColor` for both appearances.
     func drawingWarningBadge(appearance: NSAppearance?) -> NSImage? {
         let glyph = max(size.width, size.height) * 0.62
         let badgeDiameter = glyph * 0.42
@@ -154,8 +144,7 @@ private extension NSImage {
     }
 }
 
-/// SwiftUI-side recorder button: a real NSButton so key events reliably
-/// reach it while focused; Esc cancels, any other combo is recorded.
+/// NSButton recorder: Esc cancels, any other valid combo is recorded.
 private struct ShortcutRecorderButton: NSViewRepresentable {
     @ObservedObject var controller: MenuBarController
 
@@ -164,7 +153,7 @@ private struct ShortcutRecorderButton: NSViewRepresentable {
         button.controller = controller
         button.bezelStyle = .rounded
         button.setButtonType(.momentaryPushIn)
-        button.title = controller.config.zoomMuteShortcut.displayName
+        button.title = controller.config.shortcut(for: "zoom").displayName
         button.target = button
         button.action = #selector(ShortcutRecorderNSButton.beginRecording)
         return button
@@ -193,7 +182,7 @@ private final class ShortcutRecorderNSButton: NSButton {
         guard let controller else { return }
         title = controller.isRecordingShortcut
             ? "Press shortcut… (Esc to cancel)"
-            : controller.config.zoomMuteShortcut.displayName
+            : controller.config.shortcut(for: "zoom").displayName
     }
 
     override func keyDown(with event: NSEvent) {
@@ -206,7 +195,7 @@ private final class ShortcutRecorderNSButton: NSButton {
             syncTitle()
             return
         }
-        // Ignore modifier-only presses; require a real key with ⌘/⌃/⌥.
+        // Require a real key with ⌘/⌃/⌥.
         let flags = event.modifierFlags
         let hasRequiredModifier = flags.contains(.command)
             || flags.contains(.control)
@@ -240,16 +229,13 @@ private final class ShortcutRecorderNSButton: NSButton {
 final class MenuBarController: ObservableObject {
     @Published var config: DaemonConfig
     @Published private(set) var isAccessibilityTrusted: Bool
-    /// Live daemon status ("In meeting · muted", "Device disconnected", …).
+    /// Live daemon status text.
     @Published var daemonStatus: String = "Starting…"
-    /// Latest coordinator snapshot driving the status icon (nil until the
-    /// first publish; the icon then falls back to plain mic states).
+    /// Latest coordinator snapshot driving the status icon.
     @Published private(set) var displayState: DisplayState?
-    /// True while the shortcut recorder is armed (popover button focused,
-    /// next non-Esc combo becomes the Zoom mute shortcut).
+    /// True while the shortcut recorder is armed.
     @Published var isRecordingShortcut = false
-    /// Selected popover tab (kept here because the CLT SwiftUI macro plugin
-    /// cannot resolve @State in this toolchain).
+    /// Selected popover tab.
     @Published var selectedTab: PopoverTab = .settings
 
     private let store = ConfigStore()
@@ -278,17 +264,9 @@ final class MenuBarController: ObservableObject {
         }
         statusItem = item
         refreshStatusIcon()
-        // The in-meeting icon is a baked bitmap (see refreshStatusIcon):
-        // without this it keeps the appearance it was baked under when
-        // the user toggles Dark Mode, because display-state publishes
-        // only fire on Zoom/HID events. Repaint on appearance change.
-        // (No public NSNotification name exists for this; KVO is the route.)
-        // Observe the *button*, not NSApp: the status button's
-        // effective appearance (VibrantLight/VibrantDark) is what the
-        // menu bar uses and it does not track NSApp.effectiveAppearance
-        // 1:1 (probed: forcing NSApp light/dark leaves the button
-        // VibrantDark). KVO on the button fires on the real
-        // light<->dark menu-bar transitions.
+        // Repaint the baked icon on appearance change. Observe the
+        // button (not NSApp): its effective appearance is what the
+        // menu bar uses and does not track NSApp's 1:1.
         if let button = item.button {
             appearanceObserver = button.observe(
                 \NSStatusBarButton.effectiveAppearance, options: [.initial, .new]
@@ -319,8 +297,7 @@ final class MenuBarController: ObservableObject {
         refreshTrust()
     }
 
-    /// Set by AppDelegate after the coordinator exists; config edits are
-    /// pushed through it so the state machine repaints immediately.
+    /// Set by AppDelegate after the coordinator exists.
     var onConfigChanged: ((DaemonConfig) -> Void)?
 
     func persistConfigAfterUserEdit() {
@@ -342,31 +319,32 @@ final class MenuBarController: ObservableObject {
         NSApp.terminate(nil)
     }
 
-    /// Coordinator snapshot entry point (wired in main.swift next to
-    /// `daemonStatus`): stores the state and repaints the status icon.
+    /// Stores the coordinator snapshot and repaints the status icon.
     func applyDisplayState(_ state: DisplayState) {
         displayState = state
         daemonStatus = state.statusText
         refreshStatusIcon()
     }
 
-    /// Shortcut-recorder completion: a valid combo (⌘/⌃/⌥ carried) becomes
-    /// the new Zoom mute shortcut and persists via the normal config path;
-    /// Esc or a modifier-less key cancels without changing anything.
+    /// A valid combo becomes the new Zoom mute shortcut (persisted via
+    /// `.onChange`); Esc or a modifier-less key cancels.
     func finishRecordingShortcut(with shortcut: KeyShortcut?) {
         isRecordingShortcut = false
         guard let shortcut, shortcut.isValid else { return }
-        config.zoomMuteShortcut = shortcut
+        config.setShortcut(shortcut, for: "zoom")
     }
 
     private func refreshStatusIcon() {
         guard let button = statusItem?.button else { return }
         let state = displayState
         let inMeeting = state?.context == .inMeeting
+        let conflict = state?.conferenceConflict == true || state?.unverified == true
         let muted = state?.muted ?? true
         let symbolName: String
         if !isAccessibilityTrusted {
             symbolName = "mic.slash.fill"
+        } else if conflict {
+            symbolName = "exclamationmark.triangle.fill"
         } else if inMeeting {
             symbolName = muted ? "mic.slash.fill" : "mic.fill"
         } else {
@@ -382,14 +360,14 @@ final class MenuBarController: ObservableObject {
             button.image = nil
             return
         }
-        // The in-meeting tint is a baked (non-template) bitmap: bake it
-        // under the *button's* effective appearance so dynamic colors
-        // (labelColor for .white, secondaryLabelColor for .off, and the
-        // light/dark variants of the system colors) resolve for the
-        // menu bar this icon sits in, not for the app's appearance.
-        // Tint + divergence overlay only apply in a meeting (the pad LED —
-        // and its "same color as the button" mirror — only means something
-        // there). Outside: plain adaptive template appearances.
+        // Bake tint under the button's effective appearance so dynamic
+        // colors resolve for the menu bar. Tint/badge only in a meeting.
+        if conflict {
+            button.image = base
+            button.imagePosition = .imageOnly
+            button.toolTip = "QuietButton — multiple meetings active; pad paused (see popover)"
+            return
+        }
         if inMeeting, let state {
             let appearance = button.effectiveAppearance
             let amber = NSColor.systemOrange
@@ -461,8 +439,24 @@ private struct MenuBarPopoverView: View {
                 Spacer()
             }
 
+            if controller.displayState?.unverified == true {
+                Label("Meeting state unreadable — pad paused. Mute state could not be read; check the conference app or the debug log.",
+                      systemImage: "exclamationmark.triangle.fill")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            if controller.displayState?.conferenceConflict == true {
+                Label("Multiple meetings active — pad paused. Leave all but one meeting to resume.",
+                      systemImage: "exclamationmark.triangle.fill")
+                    .font(.caption)
+                    .foregroundStyle(.red)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
             if controller.displayState?.diverged == true {
-                Label("State mismatch — the last toggle didn't land. Zoom's actual state is shown; tap again or toggle in Zoom.",
+                Label("State mismatch — the last toggle didn't land. The conference app's measured state is shown; tap again or toggle in the app.",
                       systemImage: "exclamationmark.triangle.fill")
                     .font(.caption)
                     .foregroundStyle(.orange)
@@ -488,7 +482,43 @@ private struct MenuBarPopoverView: View {
             if controller.selectedTab == .debug {
                 DebugLogView()
             } else {
-            VStack(alignment: .leading, spacing: 14) {
+                SettingsTabView(controller: controller)
+            }
+
+            Divider()
+
+            HStack {
+                Text(controller.daemonStatus)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Button("Quit") {
+                    controller.quit()
+                }
+                .keyboardShortcut("q")
+            }
+        }
+        .padding(16)
+        .frame(width: 340)
+        .onAppear { controller.refreshTrust() }
+        .onChange(of: controller.config) { _, _ in
+            controller.persistConfigAfterUserEdit()
+        }
+    }
+
+    private var statusSummary: String {
+        if controller.isAccessibilityTrusted {
+            return controller.daemonStatus
+        }
+        return "Accessibility needed for Zoom state"
+    }
+}
+
+private struct SettingsTabView: View {
+    @ObservedObject var controller: MenuBarController
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
             Divider()
 
             Text("Settings")
@@ -519,35 +549,7 @@ private struct MenuBarPopoverView: View {
                 get: { controller.config.launchAtLogin },
                 set: { controller.setLaunchAtLogin($0) }
             ))
-            }
-            }
-
-            Divider()
-
-            HStack {
-                Text(controller.daemonStatus)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                Spacer()
-                Button("Quit") {
-                    controller.quit()
-                }
-                .keyboardShortcut("q")
-            }
         }
-        .padding(16)
-        .frame(width: 340)
-        .onAppear { controller.refreshTrust() }
-        .onChange(of: controller.config) { _, _ in
-            controller.persistConfigAfterUserEdit()
-        }
-    }
-
-    private var statusSummary: String {
-        if controller.isAccessibilityTrusted {
-            return controller.daemonStatus
-        }
-        return "Accessibility needed for Zoom state"
     }
 
     @ViewBuilder

@@ -2,10 +2,9 @@ import AppKit
 import ApplicationServices
 import QuietButtonCore
 
-// QuietButton: native menu-bar daemon for the USB-C mute button + Zoom.
-// Entry point wires MenuBarUI <-> DaemonCoordinator (HID, LED, Zoom poll).
-// Grounded behavior (grilling decisions): outside-meeting taps are no-ops
-// (Q15/Q17), CoreAudio untouched (Q18/Q26), quit mutes Zoom-only (Q25).
+// QuietButton: menu-bar daemon for the MuteMe USB-C button.
+// Outside-meeting taps are no-ops; CoreAudio is never touched; quit
+// mutes the conference app only, by measurement.
 
 let app = NSApplication.shared
 app.setActivationPolicy(.accessory) // LSUIElement menu-bar app: no Dock icon
@@ -45,7 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         guard let coordinator, !quitPrepared else { return .terminateNow }
         quitPrepared = true
-        // Safe-mute quit (Q25): Zoom-first, measured. CoreAudio never touched (Q18).
+        // Safe-mute quit: measured, conference-app only.
         Task { @MainActor in
             await coordinator.prepareForQuit()
             NSApp.reply(toApplicationShouldTerminate: true)

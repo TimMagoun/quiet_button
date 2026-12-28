@@ -1,37 +1,30 @@
 import Foundation
 
-/// What the state machine asks its owners to do. Pure values — the app layer
-/// executes them (LED writes, Zoom toggle) and feeds measured results back.
+/// What the state machine asks its owners to do. Pure values — the app
+/// layer executes them and feeds measured results back.
 public enum Effect: Equatable, Sendable {
-    /// Paint this preset now (the LED writer handles the pair + keepalive).
-    case paint(LEDPreset)
-    /// Ask Zoom to reach `live` (unmute) or `muted`, then re-read and report
-    /// the measured result via `zoomObserved(muted:)`. Never blind-toggle.
-    case commandZoom(live: Bool)
-    /// Structured log line (kind + detail), JSONL via the logging layer.
+    case render(DeviceRenderState)
+    case commandMute(live: Bool)
     case log(kind: String, detail: String)
 }
 
-/// Single owner of (context, muted) — all inputs serialized through one actor
-/// (handoff §5: tap path vs watcher race; spike's `guiding` flag is made
-/// structural here). Encodes grilling decisions:
-///  - Q15/Q17: outside-meeting taps are a complete no-op (no command, no repaint).
-///  - Q3: toggle fires on release; press-to-talk goes live on press and
-///    release always ends muted.
-///  - §2 spike lesson: after commanding, wait for the measured re-read;
-///    adopt measured state, log divergence, and only then repaint.
+/// Single owner of (context, muted); all inputs serialized through one actor.
 public actor MuteStateMachine {
     public private(set) var config: DaemonConfig
     public private(set) var context: PadContext = .outsideMeeting
     public private(set) var muted: Bool = true
 
-    /// True when the last commanded toggle did not land (measured state !=
-    /// intended state) and nothing has reconciled it since — the pad LED
-    /// still shows the *measured* state, so this is purely a "commanded vs
-    /// measured disagree; something is wrong" signal for the UI (amber
-    /// warning icon). Cleared by any measured read that matches the last
-    /// intent, by leaving the meeting, and at startup.
+    /// Last commanded toggle did not land (measured != intended) and
+    /// nothing has reconciled it since. Device rendering shows measured
+    /// state regardless; this drives the UI warning only.
     public private(set) var diverged: Bool = false
+
+    /// True while a multi-app conflict blocks pad commands.
+    public private(set) var conferenceConflict: Bool = false
+
+    /// Meeting window present but mute state unreadable. Blocks pad
+    /// commands (a fresh parse is required) without adopting outside.
+    public private(set) var unverified: Bool = false
 
     private struct PendingCommand {
         var targetMuted: Bool
@@ -39,20 +32,12 @@ public actor MuteStateMachine {
     }
 
     /// Command issued, measured confirmation outstanding. Pad edges never
-    /// issue a second command in this state; they queue an intent instead
-    /// (see `pendingLiveIntent`), replayed on resolution iff it still
-    /// differs from the measured state.
+    /// issue a second command in this state; they queue an intent instead.
     private var pending: PendingCommand?
-    /// Desired liveness from the most recent tap that arrived while a
-    /// command was unconfirmed. Only the latest intent is kept. On
-    /// resolution it replays as a fresh command iff still mismatched;
-    /// repeated toggle taps flip its parity, so rapid taps coalesce
-    /// (tap·tap·tap during one window = one net toggle) instead of
-    /// toggling back. Cleared on every resolution path; never set while
-    /// not awaiting.
+    /// Latest tap intent queued while a command was unconfirmed. Replayed
+    /// on resolution iff it still differs from the measured state.
     private var pendingLiveIntent: Bool?
 
-    /// Press-to-talk tracking: a live command is in flight or was issued this press.
     private var pttActive = false
 
     public init(config: DaemonConfig = .defaults, context: PadContext = .outsideMeeting, muted: Bool = true) {
@@ -61,9 +46,28 @@ public actor MuteStateMachine {
         self.muted = muted
     }
 
+    /// Consistent UI snapshot in one actor hop.
+    public func displaySnapshot(connected: Bool) -> DisplaySnapshot {
+        DisplaySnapshot(
+            connected: connected,
+            context: context,
+            muted: muted,
+            diverged: diverged,
+            conferenceConflict: conferenceConflict,
+            unverified: unverified
+        )
+    }
+
+    private func renderState(context: PadContext? = nil, muted: Bool? = nil, diverged: Bool? = nil) -> DeviceRenderState {
+        DeviceRenderState(
+            context: context ?? self.context,
+            muted: muted ?? self.muted,
+            diverged: diverged ?? self.diverged
+        )
+    }
+
     // MARK: - Startup / context changes
 
-    /// Adopt the initial measured state and paint. Called once at launch.
     public func startupAdopted(context: PadContext, muted: Bool) -> [Effect] {
         self.context = context
         self.muted = muted
@@ -71,56 +75,64 @@ public actor MuteStateMachine {
         pendingLiveIntent = nil
         pttActive = false
         diverged = false
-        return [.paint(config.preset(for: context, muted: muted))]
+        unverified = false
+        return [.render(renderState())]
     }
 
-    /// Zoom watcher: meeting joined/left, or Zoom-side mute changed (reverse
-    /// sync). While a command is unconfirmed, only an observation that
-    /// *matches* the pending target confirms it — a pre-convergence poll
-    /// still showing the old state must not release the gate (that was the
-    /// spike's double-toggle race). Context changes (join/leave) always
-    /// adopt immediately; the pending target is dropped on leaving.
-    public func zoomObserved(context: PadContext, muted: Bool) -> [Effect] {
+    /// Set/clear the multi-app conflict. While set, pad edges queue no
+    /// intent and issue no command; a pending command still resolves by
+    /// measurement so its gate never wedges.
+    public func conferenceConflictChanged(_ conflict: Bool, inMeetingAppIDs: [String]) -> [Effect] {
+        guard conflict != conferenceConflict else { return [] }
+        conferenceConflict = conflict
+        if conflict {
+            pendingLiveIntent = nil
+            pttActive = false
+            return [.log(
+                kind: "conference-conflict",
+                detail: "multiple conference apps in meetings (\(inMeetingAppIDs.joined(separator: ","))); pad commands refused"
+            )]
+        }
+        return [.log(kind: "conference-conflict-cleared", detail: "single conference app in meeting or none; pad commands resumed")]
+    }
+
+    /// Conference watcher: meeting joined/left, or mute changed on the
+    /// conference side. While a command is unconfirmed, only an
+    /// observation matching the pending target confirms it.
+    public func meetingObserved(context: PadContext, muted: Bool) -> [Effect] {
         if let pending {
             if context == .inMeeting, muted == pending.targetMuted {
-                // Command confirmed by the watcher itself. Adopt, paint,
-                // then replay any queued tap intent that still differs —
-                // unless this confirmation resolves the quit-safe-mute
-                // command, in which case the queue is dropped, never
-                // replayed (security review: quit invariant bypass).
-                let wasQuit = pending.isQuit
                 self.pending = nil
-                diverged = false // measured read matches the pending intent
+                diverged = false
+                unverified = false
                 let queuedIntent = pendingLiveIntent
                 pendingLiveIntent = nil
                 let changed = muted != self.muted
                 self.muted = muted
                 var effects: [Effect] = []
                 if changed {
-                    effects.append(.paint(config.preset(for: context, muted: muted)))
+                    effects.append(.render(renderState()))
                 }
-                if wasQuit {
+                if pending.isQuit {
                     if queuedIntent != nil {
                         effects.append(.log(kind: "pad-edge-queued-dropped-quit",
                                              detail: "queued tap intent dropped: confirmation resolved quit-safe-mute"))
                     }
-                } else {
+                } else if !conferenceConflict {
                     effects.append(contentsOf: replayEffects(queuedIntent: queuedIntent, measuredMuted: muted))
                 }
                 return effects
             }
             if context == .outsideMeeting {
-                // Left the meeting mid-command: abandon the expectation
-                // and any queued tap (meaningless outside, Q15/Q17).
                 self.pending = nil
                 pendingLiveIntent = nil
-                diverged = false // no meeting: nothing left to disagree about
+                diverged = false
+                unverified = false
                 self.context = .outsideMeeting
                 self.muted = muted
-                return [.paint(config.preset(for: .outsideMeeting, muted: muted))]
+                return [.render(renderState())]
             }
-            // Stale/pre-convergence read: hold the gate, adopt nothing.
-            return [.log(kind: "zoom-observe-stale",
+            return [.log(kind: "meeting-observe-stale",
                          detail: "observed muted=\(muted), pending target muted=\(pending.targetMuted); holding gate")]
         }
 
@@ -128,18 +140,29 @@ public actor MuteStateMachine {
         self.context = context
         self.muted = muted
         guard changed else { return [] }
-        // An externally-driven change was adopted (user toggled in Zoom
-        // itself): measured state is authoritative again, so any earlier
-        // divergence warning is resolved.
         diverged = false
-        return [.paint(config.preset(for: context, muted: muted))]
+        unverified = false
+        return [.render(renderState())]
     }
 
-    /// Config changed (prefs): repaint the current state with the new preset.
+    /// Meeting window present but its state string did not parse.
+    /// Keeps last-known (context, muted); blocks pad commands until a
+    /// measurable observation arrives. A pending command stays pending:
+    /// only a measured read may confirm or abandon it.
+    public func meetingUnverified() -> [Effect] {
+        guard !unverified else { return [] }
+        unverified = true
+        context = .inMeeting
+        pttActive = false
+        return [.log(kind: "meeting-unverified",
+                     detail: "meeting window present but mute state unreadable; keeping last-known muted=\(muted), pad refused")]
+    }
+
+    /// Config changed (prefs): re-render the current state.
     public func configUpdated(_ newConfig: DaemonConfig) -> [Effect] {
         config = newConfig
-        pendingLiveIntent = nil // queued parity assumed the old mode; drop it
-        return [.paint(newConfig.preset(for: context, muted: muted))]
+        pendingLiveIntent = nil
+        return [.render(renderState())]
     }
 
     // MARK: - Pad edges
@@ -149,7 +172,7 @@ public actor MuteStateMachine {
         case .none:
             return []
         case .held:
-            return [] // repeats while held are ignored in both modes (§3d)
+            return []
         case .pressStart:
             return handlePressStart()
         case .release:
@@ -158,32 +181,35 @@ public actor MuteStateMachine {
     }
 
     private func handlePressStart() -> [Effect] {
-        // Q15/Q17: outside a meeting a tap changes nothing. Also covers PTT
-        // outside (Q16) — no OS-mic path exists in v1 (Q26).
         guard context == .inMeeting else { return [] }
+        guard !conferenceConflict else {
+            return [.log(kind: "conference-conflict-blocked", detail: "pressStart refused: multiple conference apps in meetings")]
+        }
+        guard !unverified else {
+            return [.log(kind: "meeting-unverified-blocked", detail: "pressStart refused: mute state unreadable")]
+        }
 
         if pending != nil {
-            // Don't drop the tap: queue the intent for replay on resolution.
             switch config.interactionMode {
             case .toggle:
-                return [] // toggle acts on release; nothing to queue yet
+                return []
             case .pressToTalk:
                 pttActive = true
-                pendingLiveIntent = true // press wants live (Q3)
-                return [.log(kind: "pad-edge-queued", detail: "pressStart queued live intent while awaiting Zoom measurement")]
+                pendingLiveIntent = true
+                return [.log(kind: "pad-edge-queued", detail: "pressStart queued live intent while awaiting measurement")]
             }
         }
 
         switch config.interactionMode {
         case .toggle:
-            return [] // toggle fires on release (§3d)
+            return []
         case .pressToTalk:
             pttActive = true
             if muted {
                 pending = PendingCommand(targetMuted: false, isQuit: false)
-                return [.commandZoom(live: true)]
+                return [.commandMute(live: true)]
             }
-            return [] // already live; release will still mute (Q3)
+            return []
         }
     }
 
@@ -192,42 +218,43 @@ public actor MuteStateMachine {
             pttActive = false
             return []
         }
+        guard !conferenceConflict else {
+            pttActive = false
+            return [.log(kind: "conference-conflict-blocked", detail: "release refused: multiple conference apps in meetings")]
+        }
+        guard !unverified else {
+            pttActive = false
+            return [.log(kind: "meeting-unverified-blocked", detail: "release refused: mute state unreadable")]
+        }
 
         if let pending {
-            // Queue, don't drop. Toggle: each queued release flips the
-            // intent's parity, so rapid taps coalesce to net parity.
-            // PTT: release always ends muted (Q3), so intent is muted.
             switch config.interactionMode {
             case .toggle:
                 let base = pendingLiveIntent ?? !pending.targetMuted
-                pendingLiveIntent = !base
-                return [.log(kind: "pad-edge-queued", detail: "release queued toggle intent live=\(pendingLiveIntent!) while awaiting Zoom measurement")]
+                let intent = !base
+                pendingLiveIntent = intent
+                return [.log(kind: "pad-edge-queued", detail: "release queued toggle intent live=\(intent) while awaiting measurement")]
             case .pressToTalk:
                 pttActive = false
                 pendingLiveIntent = false
-                return [.log(kind: "pad-edge-queued", detail: "release queued muted intent while awaiting Zoom measurement")]
+                return [.log(kind: "pad-edge-queued", detail: "release queued muted intent while awaiting measurement")]
             }
         }
 
         switch config.interactionMode {
         case .toggle:
             pending = PendingCommand(targetMuted: !muted, isQuit: false)
-            return [.commandZoom(live: muted)] // flip current measured state
+            return [.commandMute(live: muted)]
         case .pressToTalk:
             pttActive = false
             if !muted {
                 pending = PendingCommand(targetMuted: true, isQuit: false)
-                return [.commandZoom(live: false)] // release always ends muted (Q3)
+                return [.commandMute(live: false)]
             }
             return []
         }
     }
 
-    /// Replay a queued tap intent after a command resolves: if the measured
-    /// state already satisfies the intent, nothing to do (log it); else
-    /// issue a fresh command toward the intent and re-arm the gate.
-    /// Pure decision on measured values — the layered never-blind-toggle
-    /// guard lives in ZoomService.commandToggle as before.
     private func replayEffects(queuedIntent: Bool?, measuredMuted: Bool) -> [Effect] {
         guard let live = queuedIntent else { return [] }
         let wantMuted = !live
@@ -238,67 +265,64 @@ public actor MuteStateMachine {
         pending = PendingCommand(targetMuted: wantMuted, isQuit: false)
         return [
             .log(kind: "pad-edge-queued-replay", detail: "replaying queued intent live=\(live) against measured muted=\(measuredMuted)"),
-            .commandZoom(live: live),
+            .commandMute(live: live),
         ]
     }
 
     // MARK: - Command reconciliation
 
-    /// Result of a commanded Zoom toggle, measured by re-reading AX (the only
-    /// acceptable confirmation — §2 "measure then adopt"). Adopts the measured
-    /// value, logs divergence from intent, repaints.
+    /// Measured result of a commanded toggle. Adopts the measured value;
+    /// divergence from intent is logged and flagged, never assumed away.
     public func commandResolved(measuredMuted: Bool, intendedLive: Bool) -> [Effect] {
         pending = nil
+        unverified = false
         let queuedIntent = pendingLiveIntent
         pendingLiveIntent = nil
         let intendedMuted = !intendedLive
         var effects: [Effect] = []
-        // Record divergence for the UI BEFORE any replay: a queued tap that
-        // immediately replays re-arms awaitingMeasurement, but the failed
-        // toggle still happened and the icon should warn until a later
-        // resolution lands cleanly.
         diverged = measuredMuted != intendedMuted
         if diverged {
             effects.append(.log(
-                kind: "zoom-toggle-diverged",
+                kind: "conference-toggle-diverged",
                 detail: "intended muted=\(intendedMuted), measured muted=\(measuredMuted)"
             ))
         }
         muted = measuredMuted
-        effects.append(.paint(config.preset(for: context, muted: muted)))
-        effects.append(contentsOf: replayEffects(queuedIntent: queuedIntent, measuredMuted: measuredMuted))
+        effects.append(.render(renderState()))
+        if !conferenceConflict {
+            effects.append(contentsOf: replayEffects(queuedIntent: queuedIntent, measuredMuted: measuredMuted))
+        }
         return effects
     }
 
-    // MARK: - Quit (narrowed §4 per Q18/Q25/Q26)
+    // MARK: - Quit
 
-    /// What a normal quit must do before exiting. CoreAudio is never touched
-    /// (Q18); outside a meeting quit changes no audio at all. In a meeting:
-    /// if Zoom reads live, command mute and let the caller verify by re-read;
-    /// never blind-toggle, never unmute.
+    /// Quit plan: in a meeting and live, command mute; the caller verifies
+    /// by re-read. Never unmute. Outside a meeting or verified-muted:
+    /// nothing. Unverified-in-meeting is treated as potentially live:
+    /// attempt the mute; `quitResolved` reports honestly either way.
     public func quitPlan() -> [Effect] {
         guard context == .inMeeting else { return [] }
-        if muted { return [] } // already muted: leave it (Q25)
-        pending = PendingCommand(targetMuted: true, isQuit: true) // confirmation must not replay queued taps
-        return [.commandZoom(live: false)]
+        if muted, !unverified { return [] }
+        pending = PendingCommand(targetMuted: true, isQuit: true)
+        return [.commandMute(live: false)]
     }
 
-    /// Measured result of the quit-time mute command. Only the mutedAdopted
-    /// outcome is success; divergence is logged loudly, never claimed as success.
+    /// Measured result of the quit-time mute command.
     public func quitResolved(measuredMuted: Bool) -> [Effect] {
         pending = nil
-        pendingLiveIntent = nil // process is exiting; nothing replays
+        pendingLiveIntent = nil
         if measuredMuted {
             muted = true
             return [
-                .log(kind: "quit-safe-mute", detail: "Zoom verified muted on quit"),
-                .paint(config.outside), // LED off after muting (§4.3)
+                .log(kind: "quit-safe-mute", detail: "conference app verified muted on quit"),
+                .render(DeviceRenderState.outside()),
             ]
         }
         muted = measuredMuted
         return [.log(
             kind: "quit-safe-mute-failed",
-            detail: "Zoom still live after quit mute command; NOT claiming success"
+            detail: "conference app still live after quit mute command; NOT claiming success"
         )]
     }
 }
