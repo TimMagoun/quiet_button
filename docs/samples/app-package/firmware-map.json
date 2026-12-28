@@ -1,0 +1,110 @@
+[
+  [
+    "3603:1:1998",
+    "1899",
+    "3603",
+    "1",
+    "October 2, 2025",
+    "https://cdn.shopify.com/s/files/1/0522/8127/8617/files/Firmware_Main_000_LowSpeed_UPD_REV1899.hex",
+    "The connected device is a high speed device with no reset command, or firmware erase this firmware by installing the firmware you will move to a LowSpeed device with both reset and erase features. Improved the touch response on the device and made it less sensitive to interference. This is the new firmware for testing..... Increased device brightness (a tiny bit). Added the ability to reset devices via software, so customers do not have to unplug/replug. Enhanced ability to put the device into bootloader mode for future firmware updates. Unified firmware for batch 004+ devices to simplify updates."
+  ],
+  [
+    "3603:1:1899",
+    "1998",
+    "3603",
+    "1",
+    "October 2, 2025",
+    "https://cdn.shopify.com/s/files/1/0522/8127/8617/files/Firmware_Main_000_HighSpeed_UPD_REV1998.hex?v=1759448744",
+    "The connected device is a LOWSPEED device with reset and firmware erase by installing the firmware you will move to a highspeed device with NO reset command or firmware erase. Improved the touch response on the device and made it less sensitive to interference. This is the new firmware for testing..... Increased device brightness (a tiny bit). Added the ability to reset devices via software, so customers do not have to unplug/replug. Enhanced ability to put the device into bootloader mode for future firmware updates. Unified firmware for batch 004+ devices to simplify updates."
+  ],
+  [
+    "3603:1:1509",
+    "1905",
+    "3603",
+    "1",
+    "October 2, 2025",
+    "https://cdn.shopify.com/s/files/1/0522/8127/8617/files/Firmware_Main_005_HighSpeed_UPD_REV1905.hex",
+    "Fixed a bug that would prevent the device from sleeping when no color was selected. For software based touch sensor devices (batch 006+) Made it less sensitive to interference. Increased device brightness (a tiny bit). Added the ability to reset devices via software, so customers do not have to unplug/replug. Fixed Device Sleep Issues on Linux Enhanced ability to put the device into bootloader mode for future firmware updates. Unified firmware for batch 004+ devices to simplify updates."
+  ],
+  [
+    "20a0:42da:1005",
+    "1905",
+    "3603",
+    "1",
+    "October 2, 2025",
+    "https://cdn.shopify.com/s/files/1/0522/8127/8617/files/Firmware_Main_005A_HighSpeed_UPD_REV1905.hex",
+    "Fixed a bug that would prevent the device from sleeping when no color was selected. For software based touch sensor devices (batch 006+) Made it less sensitive to interference. Increased device brightness (a tiny bit). Added the ability to reset devices via software, so customers do not have to unplug/replug. Enhanced ability to put the device into bootloader mode for future firmware updates. Changed device to our own USB vendor and product identifiers Fixed Device Sleep Issues on Linux Unified firmware for batch 004+ devices to simplify updates."
+  ],
+  [
+    "20a0:42da:1008",
+    "1907",
+    "3603",
+    "1",
+    "October 2, 2025",
+    "https://cdn.shopify.com/s/files/1/0522/8127/8617/files/Firmware_Main_007_HighSpeed_UPD_REV1907.hex",
+    "Fixed a bug that would prevent the device from sleeping when no color was selected. Improved the touch response on the device and made it less sensitive to interference. Increased device brightness (a tiny bit). Added the ability to reset devices via software, so customers do not have to unplug/replug. Enhanced ability to put the device into bootloader mode for future firmware updates. Changed device to our own USB vendor and product identifiers Fixed Device Sleep Issues on Linux Unified firmware for batch 004+ devices to simplify updates."
+  ],
+  [
+    "20a0:42da:1007",
+    "1908",
+    "3603",
+    "1",
+    "October 2, 2025",
+    "https://cdn.shopify.com/s/files/1/0522/8127/8617/files/Firmware_Main_008_HighSpeed_UPD_REV1908.hex",
+    "Fixed a bug that would prevent the device from sleeping when no color was selected. Improved the touch response on the device and made it less sensitive to interference. Increased device brightness (a tiny bit). Added the ability to reset devices via software, so customers do not have to unplug/replug. Enhanced ability to put the device into bootloader mode for future firmware updates. Changed device to our own USB vendor and product identifiers Fixed Device Sleep Issues on Linux Unified firmware for batch 004+ devices to simplify updates."
+  ],
+  [
+    "3603:1:1009",
+    "1909",
+    "3603",
+    "1",
+    "October 2, 2025",
+    "https://cdn.shopify.com/s/files/1/0522/8127/8617/files/Firmware_Main_009_HighSpeed_UPD_REV1909.hex",
+    "Improved USB communication to allow for longer cables and hubs. Increased device brightness (a tiny bit). Added the ability to reset devices via software, so customers do not have to unplug/replug. Enhanced ability to put the device into bootloader mode for future firmware updates. Fixed a bug that would prevent the device from sleeping when no color was selected. Fixed Device Sleep Issues on Linux Unified firmware for batch 004+ devices to simplify updates."
+  ],
+  [
+    "20a0:42da:1009",
+    "1905",
+    "3603",
+    "1",
+    "October 2, 2025",
+    "https://cdn.shopify.com/s/files/1/0522/8127/8617/files/Firmware_Main_005A_HighSpeed_UPD_REV1905.hex",
+    "Fixed a bug that would prevent the device from sleeping (turning off LEDS) when no color was selected. Improved the touch response on the device and made it less sensitive to interference. Increased device brightness (a tiny bit). Added the ability to reset devices via software, so customers do not have to unplug/replug. Changed device to our own USB vendor and product identifiers Fixed Device Sleep Issues on Linux Enhanced ability to put the device into bootloader mode for future firmware updates. Unified firmware for batch 004+ devices to simplify updates."
+  ],
+  [
+    "20a0:42da:1309",
+    "1906",
+    "3603",
+    "1",
+    "October 2, 2025",
+    "https://cdn.shopify.com/s/files/1/0522/8127/8617/files/Firmware_Main_006_HighSpeed_UPD_REV1906.hex",
+    "Fixed a bug that would prevent the device from sleeping when no color was selected. Increased device brightness (a tiny bit). Added the ability to reset devices via software, so customers do not have to unplug/replug. Enhanced ability to put the device into bootloader mode for future firmware updates. Changed device to our own USB vendor and product identifiers Minor improvement to the touch response on the device and made it less sensitive to interference. Fixed Device Sleep Issues on Linux Unified firmware for batch 004+ devices to simplify updates."
+  ],
+  [
+    "3603:2:1009",
+    "1709",
+    "3603",
+    "2",
+    "October 2, 2025",
+    "https://cdn.shopify.com/s/files/1/0522/8127/8617/files/Firmware_MiniC_001_HighSpeed_UPD_REV1909.hex",
+    "Fixed a bug that would prevent the device from sleeping when no color was selected. Improved USB communication to allow for use with longer cables and more ports on hubs. Increased device brightness (a tiny bit). Added the ability to reset devices via software, so customers do not have to unplug/replug. Enhanced ability to put the device into bootloader mode for future firmware updates. Fixed Device Sleep Issues on Linux Improved the touch response on the device and made it less sensitive to interference. Unified firmware for batch 004+ devices to simplify updates."
+  ],
+  [
+    "3603:3:1009",
+    "1909",
+    "3603",
+    "3",
+    "October 2, 2025",
+    "https://cdn.shopify.com/s/files/1/0522/8127/8617/files/Firmware_MiniA_001_HighSpeed_UPD_REV1909.hex",
+    "Fixed a bug that would prevent the device from sleeping when no color was selected. Improved USB communication to allow for use with longer cables and more ports on hubs. Increased device brightness (a tiny bit). Added the ability to reset devices via software, so customers do not have to unplug/replug. Enhanced ability to put the device into bootloader mode for future firmware updates. Fixed Device Sleep Issues on Linux Improved the touch response on the device and made it less sensitive to interference. Unified firmware for batch 004+ devices to simplify updates."
+  ],
+  [
+    "20a0:42db:2005",
+    "1909",
+    "3603",
+    "4",
+    "October 2, 2025",
+    "https://cdn.shopify.com/s/files/1/0522/8127/8617/files/Firmware_MiniGeneric_001_HighSpeed_UPD_REV1909.hex?v=1759448472",
+    "Fixed a bug that would prevent the device from sleeping when no color was selected. Improved the touch response on the device and made it less sensitive to interference. Improved USB communication to allow for use with longer cables and more ports on hubs. Increased device brightness (a tiny bit). Added the ability to reset devices via software, so customers do not have to unplug/replug. Changed device to our own USB vendor and product identifiers Fixed Device Sleep Issues on Linux Enhanced ability to put the device into bootloader mode for future firmware updates. Unified firmware for batch 004+ devices to simplify updates."
+  ]
+]

@@ -1,0 +1,8 @@
+
+10:35AM - now replaced the MuteMe controller, with the older version
+
+
+10:15AM - merged the old working windows code into our new repo to see if when we do a cleanbuild what would happen. This could tell us if the issue is with the controller or maybe the other MuteMe controler and not the Mutesync controller that is causing the conflic. 
+
+
+
