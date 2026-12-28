@@ -53,3 +53,8 @@ __pycache__/
 *.fifo
 
 /capture/mini-usb-c-122822/ioreg-iohid.txt
+
+# --- MVP-only tracking: investigation captures kept local, not tracked ---
+/capture/
+/captures/
+/review_1.md
