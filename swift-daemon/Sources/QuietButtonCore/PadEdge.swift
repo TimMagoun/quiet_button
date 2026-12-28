@@ -1,8 +1,7 @@
 import Foundation
 
-/// Decoded capacitive-pad edges from 8-byte input reports (handoff §2).
-/// Touch byte is `data[3]`: 4 = press start (once), 1 = held (~15 ms repeats),
-/// 2 = release. All other bytes are zero; idle reports arrive every ~506 ms.
+/// Pad edges decoded from MuteMe 8-byte input reports: touch byte `data[3]`
+/// is 4 = press start, 1 = held (~15 ms repeats), 2 = release.
 public enum PadEdge: Equatable, Sendable {
     case pressStart
     case held

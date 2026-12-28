@@ -1,8 +1,7 @@
 import Foundation
 
-/// Persists `DaemonConfig` as a versioned JSON file in Application Support
-/// (Q6): atomic writes, human-readable, diffable. Missing/corrupt file falls
-/// back to defaults with a logged warning (never crashes the daemon).
+/// Persists `DaemonConfig` as a versioned JSON file in Application
+/// Support: atomic writes. Missing/corrupt file falls back to defaults.
 public struct ConfigStore: Sendable {
     public let fileURL: URL
 

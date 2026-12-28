@@ -1,11 +1,8 @@
 import Foundation
 
-/// A keyboard shortcut as (virtual key code + modifier flags) — the exact
-/// ingredients `CGEvent(keyboardEventSource:virtualKey:keyDown:)` needs to
-/// re-post it to the Zoom pid. Human-readable names for key codes live here
-/// (pure, so they are unit-testable without AppKit).
+/// A shortcut as (virtual key code + modifier flags) — the exact
+/// ingredients `CGEvent(keyboardEventSource:virtualKey:keyDown:)` needs.
 public struct KeyShortcut: Codable, Equatable, Sendable {
-    /// macOS virtual key code (CGEvent `virtualKey`), e.g. 0 = ANSI A.
     public var keyCode: UInt16
     public var control: Bool
     public var option: Bool
@@ -26,19 +23,16 @@ public struct KeyShortcut: Codable, Equatable, Sendable {
         self.command = command
     }
 
-    /// Zoom's factory "Mute/Unmute my audio" shortcut: Cmd+Shift+A
-    /// (key code 0 = ANSI A). What the daemon posted before the shortcut
-    /// became configurable, and the fallback for configs predating the field.
+    /// Zoom's factory "Mute/Unmute my audio" shortcut: Cmd+Shift+A.
+    /// Fallback for missing or invalid recorded values.
     public static let zoomMuteDefault = KeyShortcut(keyCode: 0, shift: true, command: true)
 
-    /// A recordable/postable shortcut must carry at least one of ⌘/⌃/⌥:
-    /// Zoom shortcuts always do, and a bare key (or ⇧ alone) would risk
-    /// posting stray keystrokes into the meeting if mis-captured.
+    /// A postable shortcut must carry ⌘/⌃/⌥; a bare key could post stray
+    /// keystrokes into a meeting if mis-captured.
     public var isValid: Bool {
         command || control || option
     }
 
-    /// "⌃⌥⇧⌘A" style label for the settings UI.
     public var displayName: String {
         var prefix = ""
         if control { prefix += "⌃" }
@@ -48,10 +42,6 @@ public struct KeyShortcut: Codable, Equatable, Sendable {
         return prefix + Self.keyName(keyCode)
     }
 
-    /// Display name for a virtual key code. Covers the keys Zoom users
-    /// realistically bind (letters, digits, punctuation, F-keys, arrows,
-    /// whitespace/navigation); unknown codes fall back to "Key N" rather
-    /// than guessing.
     public static func keyName(_ keyCode: UInt16) -> String {
         switch keyCode {
         case 0: return "A"
