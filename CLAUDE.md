@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this project is
 
-An **offline hardware/software investigation of the MuteMe USB mute button** (MuteMe LLC). This is a research corpus, not an application: no build system, no tests, no deployable code. All evidence is vendored under `docs/` so future work needs **no web access**. Start at `docs/README.md`; the capture method and coverage limits are in `docs/09-capture-audit.md`.
+Two-part repo: an **offline hardware/software investigation of the MuteMe USB mute button** (MuteMe LLC) under `docs/`, plus a native macOS daemon under `swift-daemon/` (SwiftPM package with tests; `scripts/build.sh` assembles a signed `.app`). All evidence is vendored under `docs/` so future work needs **no web access**. Start at `docs/README.md`; the capture method and coverage limits are in `docs/09-capture-audit.md`.
 
 ## Layout (read in this order)
 
@@ -17,7 +17,8 @@ An **offline hardware/software investigation of the MuteMe USB mute button** (Mu
 7. `docs/06-compatibility-matrix.md` · `07-release-notes.md` · `08-vendor-questions-and-gaps.md`
 8. `docs/raw/` — primary evidence (HTML/text snapshots, firmware, legacy tools, scripts) — see nested `docs/raw/CLAUDE.md`
 9. `docs/samples/app-package/` — selected files from the published Linux 0.29.6 `.deb` — see nested `docs/samples/CLAUDE.md`
-10. `docs/tools/` — the only two real programs in the repo — see nested `docs/tools/CLAUDE.md`
+10. `docs/tools/` — two stdlib-only Python utilities — see nested `docs/tools/CLAUDE.md`
+11. `swift-daemon/` — the QuietButton menu-bar daemon (SwiftPM; build/test per its `README.md`)
 
 Nested CLAUDE.md files exist in `docs/`, `docs/raw/`, `docs/samples/`, and `docs/tools/`; at deeper levels they take precedence. Prefer the summarized docs (01–09) over raw snapshots unless verifying a claim.
 
@@ -32,9 +33,12 @@ Nested CLAUDE.md files exist in `docs/`, `docs/raw/`, `docs/samples/`, and `docs
 
 ## Commands
 
-Always use `uv` for Python (global rule). No build/lint/test suites exist; verification is grep/hash based.
+Always use `uv` for Python (global rule). Daemon tests: `swift test` in `swift-daemon/`. Corpus verification is grep/hash based.
 
 ```sh
+# Daemon
+swift test --package-path swift-daemon
+
 # Inspect / diff firmware images
 uv run python docs/tools/fw_inspect.py docs/raw/firmware/Firmware_Main_009_HighSpeed_UPD_REV1909.hex
 uv run python docs/tools/fw_inspect.py --diff A.hex B.hex

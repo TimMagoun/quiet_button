@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-The only executable code in this repo: two stdlib-only Python utilities. Always run via `uv` (project rule). There are no tests — verify by running against known inputs and comparing to the numbers recorded in `../03-firmware.md` / `../09-capture-audit.md`.
+Two stdlib-only Python utilities (the daemon under `swift-daemon/` is separate Swift code). Always run via `uv` (project rule). There are no tests — verify by running against known inputs and comparing to the numbers recorded in `../03-firmware.md` / `../09-capture-audit.md`.
 
 ## `fw_inspect.py` — Intel HEX firmware inspector
 

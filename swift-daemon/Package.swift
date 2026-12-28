@@ -1,8 +1,7 @@
 // swift-tools-version: 6.0
 import PackageDescription
 
-// CLT-only build (no Xcode.app on this machine). The executable target is
-// assembled into a signed .app bundle by scripts/build.sh; see README.md.
+// CLT-only build; scripts/build.sh assembles a signed .app (see README.md).
 let package = Package(
     name: "QuietButton",
     platforms: [.macOS(.v14)],
