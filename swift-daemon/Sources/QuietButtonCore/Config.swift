@@ -83,10 +83,3 @@ public struct DaemonConfig: Codable, Equatable, Sendable {
         }
     }
 }
-
-/// Where a pad tap lands. Outside a meeting the pad is a complete no-op
-/// (Q15/Q17) — there is intentionally no OS-mic context (Q26).
-public enum PadContext: Equatable, Sendable {
-    case outsideMeeting
-    case inMeeting
-}
