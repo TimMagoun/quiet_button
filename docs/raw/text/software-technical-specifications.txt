@@ -1,0 +1,236 @@
+Software Technical Specifications | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe · Setup & support
+
+# Understand the MuteMe desktop app.
+
+Review the supported downloads, control model, update options and deployment considerations before installing MuteMe on your computer or across your organization.
+
+Get started
+Get the MuteMe app
+
+Windows downloads
+64-bit Windows 10 / 11
+
+Mac downloads
+macOS 12+; Intel or Apple Silicon
+
+Linux
+Production x64 DEB/RPM
+
+Choose a supported build
+How mute control works
+Optional dictation requirements
+Permissions and deployment
+Updates and diagnostics
+Technical background
+
+## Choose a supported build
+
+Use Downloads for production MuteMe 0.29.6 and current requirements. Choose the build for your system: Windows 10/11 64-bit, macOS 12+ with separate Intel and Apple Silicon installers, or Linux x64 DEB/RPM.
+
+Linux updates in production 0.29.6: installed x64 DEB/RPM packages support background downloads and administrator-authorized installation. Install the production package manually once to move from an older Linux build or beta; future checks then use the production channel. Older builds and unsupported installation types still use manual updates. See Linux setup.
+
+Older references to macOS Catalina, 32-bit builds and fixed installer sizes do not describe the current download selection. Exact disk, memory and CPU use depend on the release, enabled integrations and meeting apps; the old 2022 figures were not current benchmarks.
+
+## How mute control works
+
+The desktop app combines an Electron interface with native operating-system and meeting-app integrations. Its mute/sync functions control microphone state and supported app controls rather than routing your call’s audio through MuteMe.
+
+USB device communication supplies hardware input and status lighting. System microphone control depends on the audio device and driver; meeting-app integration levels differ. Review OS mute limitations and the platform setup guides for your configuration.
+
+## Optional dictation in 0.29.6
+
+These requirements apply to optional local Whisper dictation, not the basic MuteMe app. Use a 0.29.6 build with dictation support for your computer. Local Whisper requires at least 2 GiB of system memory, microphone access, an initial model download of about 148 MB and a successful setup speed check. After setup, transcription can run offline.
+
+Supported local Whisper targets are native Windows x64 on Windows 10 build 19041 or newer, Intel or Apple Silicon Macs on macOS 12 or newer, and Linux x64 with glibc 2.31 or newer. Windows on ARM, 32-bit systems and Linux ARM builds are not supported by these local Whisper builds. A dedicated GPU is not required; speed and memory use depend on the computer.
+
+Automatic text delivery depends on permissions and the destination app. Linux Wayland uses clipboard delivery; supported X11 destinations can use automatic paste. The optional operating-system dictation choices on Windows and macOS have their own setup and privacy behavior. Follow the 0.29.6 dictation guide for setup and current limits.
+
+## Permissions and deployment
+
+On macOS, follow MuteMe’s conditional Accessibility and Automation prompts for the enabled features. These permissions are not universally required together. USB accessory approval or firmware-volume access is a separate macOS task. See the permissions guide.
+
+The normal Windows installer and the enterprise MSI deployment serve different installation needs. Your organization may restrict either, and MSI deployment needs the permissions documented in its guide. Do not bypass those restrictions.
+
+Windows and macOS distribution use code-signing workflows, with notarization in the Mac build process. Signing does not guarantee that every security product or organization will permit a file; verify the expected publisher and source with IT.
+
+## Updates and diagnostics
+
+App releases and integration fixes are documented in release notes; there is no fixed monthly-release guarantee. In 0.29.6, enabled automatic updates download quietly in the background, then notify you when installation is ready. You choose when to install and restart. Manual checks offer release-note review, and an approved install shows a short countdown. Linux also requests administrator authorization. See Software Update Preferences for the current settings and retry behavior.
+
+The app keeps local operational logs and sends diagnostic/usage information for product improvement and support. The current implementation uses OpenPanel. Review the performance-data preference and its limits; it is not a switch for every data flow.
+
+The App Terms of Service and App EULA remain the governing published app documents.
+
+## Technical background
+
+The app uses JavaScript/TypeScript and native modules, including C++, Objective-C++ and platform-specific APIs. Core components include Electron, Node.js, HID/device communication, update tooling and operational logging. The codebase and dependencies evolve with releases.
+
+The prior page’s 20,000-line count, 300 MB storage estimate, 90–130 MB download size, 4 GB RAM recommendation, 50–300 MB runtime estimates and 1.6 GHz dual-core recommendation were published in December 2022. Treat them as historical context, not a sizing or performance guarantee for current deployment. Test your intended meeting workload on your target machines.
+
+We’re here to help
+
+## Still need a hand?
+
+The best way to contact us is through the Support tab in the MuteMe app. Include your device, operating system, app version and what you have already tried.
+
+MuteMe app → Support
+
+Contact support on the website
+Browse setup & support
+
+Reference links
+
+- Electron: platform support changes
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

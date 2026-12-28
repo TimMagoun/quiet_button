@@ -1,0 +1,214 @@
+Software Update Preferences | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe · Setup & support
+
+# Choose how MuteMe handles app updates.
+
+In MuteMe 0.29.6, choose whether updates download automatically and how the ready-to-install notice appears. Review the installation options for your platform below. Firmware updates are a separate setting.
+
+Get started
+Get the MuteMe app
+
+Windows and macOS
+0.29.6: background downloads
+
+Linux
+0.29.6: production x64 DEB/RPM updates
+
+Production 0.29.6 guidance. These instructions describe the current release. Check your version in Support and get the production installer if you use an older build. The earlier 0.29.5 Beta used a different approval-before-download flow.
+
+Set automatic downloads
+Choose the update prompt
+Linux and managed installations
+
+## Set automatic downloads
+
+Open General Settings and enable Automatically download software updates. On supported installations, MuteMe checks for available updates and downloads them quietly in the background. It shows an update-ready notice after the download completes; it does not force a restart.
+
+Turn the setting off to manage future checks and downloads manually. You can still choose Check for Updates in Support, review the release notes, and approve an available update. Turning automatic downloads off also turns off the simple-notification preference; it does not remove an installer already downloaded.
+
+You do not need to rename Update.exe, remove the app or disconnect the internet. Those steps belonged to versions below 0.9.3.
+
+## Choose the update prompt
+
+Use simple notifications when updates are ready selects a compact notice for automatic updates instead of the detailed release-notes window. The setting appears when automatic downloads are enabled. Manual checks from Support always offer release-note review, regardless of this preference.
+
+When a download is ready, choose Install and Restart to install it or Later to postpone installation. For a manual check before downloading starts, Download and Install approves the download and installation; Later postpones that action. If an automatic download is already running, closing the review window does not cancel it. Choose View Download Progress to follow the active transfer.
+
+On Windows and macOS, a downloaded update may also be applied when you later quit and reopen MuteMe. Linux uses the explicit installation and administrator-authorization step described below.
+
+After you approve installation, a notification shows a short preparation countdown before the app begins installing and restarting. Downloading and installation status are also available in Support. Linux shows a download percentage; Windows and macOS use an activity indicator when a percentage is unavailable.
+
+If a check or download fails, retry from Support. If installation fails after a verified download, Install and Restart lets you retry without downloading again. Finish your meeting and save any work before approving the restart.
+
+## Linux and managed installations
+
+Production 0.29.6 supports in-app updates for installed Linux x64 DEB/RPM packages. Install the production package from Downloads manually once when moving from an older Linux build or the beta channel. A beta installation continues checking beta releases until you install a production build. See the Linux setup guide.
+
+After you approve installation, follow the administrator authorization requested by Linux. Closing MuteMe normally does not start a Linux installation. A canceled authorization or failed package-manager transaction can be retried from Support.
+
+Older Linux builds and unsupported architectures or installation types still need a manual package download. For an organization-managed Windows installation, follow your IT team’s policy and the MSI deployment guide. Windows installations without the supported updater use manual-download guidance.
+
+Device firmware notifications are a different setting, described in Device Preferences.
+
+We’re here to help
+
+## Still need a hand?
+
+The best way to contact us is through the Support tab in the MuteMe app. Include your device, operating system, app version and what you have already tried.
+
+MuteMe app → Support
+
+Contact support on the website
+Browse setup & support
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

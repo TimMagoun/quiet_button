@@ -1,0 +1,291 @@
+Press. Speak. Keep writing. Meet MuteMe dictation. | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+← News
+
+The MuteMe journal
+
+# Press. Speak. Keep writing. Meet MuteMe dictation.
+
+Nov 07, 2026
+Posted by Mute Me
+
+UpdatesUser Preferences
+
+New in the MuteMe Beta Build
+
+You know what you want to say. An email reply, a thought for your project notes, the first paragraph of a document. Sometimes the easiest way to get it onto the screen is to say it out loud.
+
+Our latest alpha brings that moment to the button already on your desk. Dictation is a new MuteMe+ Not in Meeting Action, and the part we are most excited about is Whisper: speech recognition that runs on your computer, wrapped in a simple press, speak, and release workflow.
+
+For everyday writing with MuteMe, Whisper is the mode we recommend trying first. It gives you control of the whole experience, from starting a recording to putting the finished text into your work.
+
+Hold.
+
+Click in your text field, hold MuteMe, and wait for Listening.
+
+Speak.
+
+Say the thought in your own words. Pause when you need to.
+
+Release.
+
+Let Whisper finish the transcript, then review and keep writing.
+
+## Stay with the thought
+
+A useful dictation tool should fit the way you think. You might know the whole sentence before you start. You might need a moment halfway through it. With Push-to-Talk, you keep holding the button while you speak, and release when you are done. Pausing does not start a silence countdown in this mode.
+
+Prefer a lighter touch? Choose Toggle: press once to start and again to finish. You can also have it stop after a period of silence. A floating waveform and timer show the session, while configurable device colors help you see when MuteMe is loading, listening, or transcribing.
+
+When you finish, Whisper processes the recording locally and copies the final text to your clipboard. With Paste automatically enabled and supported, MuteMe can paste it into the app you started in. Keep the right text field focused, give the result a quick read, and continue.
+
+Think of a short project update you could explain in one breath, or a reply that is easier to say than type. The button gives those everyday moments a repeatable rhythm.
+
+## Why choose Whisper over built-in dictation?
+
+Built-in dictation is a convenient starting point. Whisper can be a better fit when you want more control over how dictation feels: your chosen microphone, your language, hold-to-talk or toggle, a visible draft, and your preferred way to deliver the finished text. Those choices live together in MuteMe, across supported Mac, Windows, and Linux alpha builds.
+
+The recognition model matters, too. Whisper is OpenAI's open-source speech recognition system, trained on a broad range of multilingual audio. OpenAI's research describes its robustness to accents, background noise, and technical language. That makes it an appealing alternative if your built-in engine struggles with the way you speak or the words you use.
+
+Recognition quality and speed still depend on your language, microphone, and computer. On Mac or Windows, try both engines with the phrases you actually write. Our reason for starting with Whisper is the combination: capable speech recognition, local processing, and a smoother workflow built around your MuteMe button.
+
+Whisper setup and controls in the macOS alpha. Options and appearance may vary by platform and build.
+
+## A live draft, then your finished text
+
+Turn on Live preview to see a provisional draft in the floating panel while you speak. It follows recent speech, so words may change as more audio is processed. It is feedback while you think, rather than the final version of your message.
+
+The finished transcript arrives after you stop, when Whisper processes the full recording. Words do not stream into your destination app during the recording. Preview can be skipped on slower computers; final transcription still runs. As with any dictation, check names, numbers, and punctuation before sending.
+
+## Ready for the next idea
+
+Loading a speech model takes time. Keeping it loaded between recordings avoids repeating that work for every short reply. You can choose how long the model stays in memory, or have it load when MuteMe starts, so the next session has less setup to do.
+
+A ready model does not mean a recording microphone. Preloading uses memory to prepare the speech engine. Recording begins when you start a dictation session. You can trade some memory use for fewer reloads, or let the model unload when you are finished.
+
+## Your voice, processed on your computer
+
+Whisper setup includes a one-time download of the multilingual Whisper Base model, about 148 MB, from MuteMe. Once the model is installed, transcription works offline. Your audio is processed locally and is not sent to a transcription service.
+
+The finished words follow your clipboard and the app where you paste them. Clipboard history, cloud clipboard syncing, and the destination app can still store or sync that text according to their own settings.
+
+Want to keep using your operating system's engine? MuteMe also offers macOS · Built in and Windows · Built in. These send the system's dictation shortcut; Apple or Microsoft handles recognition and text entry. Their language, connectivity, and privacy behavior follows the OS, rather than Whisper's local processing. See Apple's Dictation guide or Microsoft's voice typing guide for your setup.
+
+## Start with one short note
+
+In an alpha build with Dictation, connect your supported MuteMe device and open MuteMe+ → Not in Meeting Actions. Choose Dictation, select MuteMe · Whisper, and follow the setup steps to download the model and enable local processing.
+
+You must allow microphone access. MuteMe is the control; your computer's selected microphone captures your voice. On macOS, automatic paste also needs a separate Accessibility permission. If you prefer, turn automatic paste off and paste the clipboard text yourself. Linux Wayland sessions use this manual-paste workflow.
+
+Made for writing between meetings. Start with an available, unmuted microphone outside a detected meeting. The alpha supports short recordings of up to two minutes; this feature is not a meeting-transcription tool.
+
+Try the next email reply, a note to yourself, or the opening of a document. Hold the button, wait for Listening, and let the thought come out. Then tell us how it worked through the app's Support tab. Your feedback helps shape the alpha.
+
+Explore the testing builds ↗
+
+The MuteMe Team
+
+## Share this article
+
+Share
+
+Tweet
+
+Pin it
+
+LinkedIn
+
+## Keep reading.
+All articles ↗
+
+Earlier
+Your MuteMe Button Isn't Just for Meetings Anymore
+Oct 08, 2026
+
+Get the MuteMe app
+
+## Make your next meeting easier.
+
+Find the right installer for your computer, then get your MuteMe ready to go.
+
+Windows ↓
+macOS ↓
+Linux ↓
+
+Setup & support →
+
+From the MuteMe blog
+
+## Ideas for a better workday.
+
+Explore meeting tips, product stories, and new ways to make room for focus.
+
+Explore the blog →
+
+A little less distraction.
+A lot more presence.
+
+## Company
+
+- Home
+
+- About Us
+
+- Order
+
+- Bulk Order
+
+- FAQs
+
+- Download
+
+- Contact Us
+
+- Affiliate Program
+
+## My Account
+
+- My Account
+
+- Login
+
+- Signup
+
+- My Orders
+
+- My Cart
+
+## Legal Policies
+
+- Search
+
+- Privacy Policy
+
+- Refund Policy
+
+- Shipping Policy
+
+- Terms of Service
+
+- Do not sell my personal information
+
+## Need Help? Contact Us
+
+Customer Service Chat (Bottom Right)
+Email us at support@muteme.com
+For bulk orders, email us at orders@muteme.com
+
+© 2026 MuteMe. All rights reserved.
+
+- Facebook
+
+- Twitter
+
+- Instagram
+
+- Youtube
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+LanguageEnglishfrançaisDeutschEspañol
+
+Country / regionAfghanistan (AFN)Åland Islands (EUR)Albania (ALL)Algeria (DZD)Andorra (EUR)Angola (USD)Anguilla (XCD)Antigua & Barbuda (XCD)Argentina (USD)Armenia (AMD)Aruba (AWG)Ascension Island (SHP)Australia (AUD)Austria (EUR)Azerbaijan (AZN)Bahamas (BSD)Bahrain (USD)Bangladesh (BDT)Barbados (BBD)Belarus (USD)Belgium (EUR)Belize (BZD)Benin (XOF)Bermuda (USD)Bhutan (USD)Bolivia (BOB)Bosnia & Herzegovina (BAM)Botswana (BWP)Brazil (USD)British Indian Ocean Territory (USD)British Virgin Islands (USD)Brunei (BND)Bulgaria (EUR)Burkina Faso (XOF)Burundi (BIF)Cambodia (KHR)Cameroon (XAF)Canada (CAD)Cape Verde (CVE)Caribbean Netherlands (USD)Cayman Islands (KYD)Central African Republic (XAF)Chad (XAF)Chile (USD)China (CNY)Christmas Island (AUD)Cocos (Keeling) Islands (AUD)Colombia (USD)Comoros (KMF)Congo - Brazzaville (XAF)Congo - Kinshasa (CDF)Cook Islands (NZD)Costa Rica (CRC)Côte d’Ivoire (XOF)Croatia (EUR)Curaçao (ANG)Cyprus (EUR)Czechia (CZK)Denmark (DKK)Djibouti (DJF)Dominica (XCD)Dominican Republic (DOP)Ecuador (USD)Egypt (EGP)El Salvador (USD)Equatorial Guinea (XAF)Eritrea (USD)Estonia (EUR)Eswatini (USD)Ethiopia (ETB)Falkland Islands (FKP)Faroe Islands (DKK)Fiji (FJD)Finland (EUR)France (EUR)French Guiana (EUR)French Polynesia (XPF)French Southern Territories (EUR)Gabon (XAF)Gambia (GMD)Georgia (USD)Germany (EUR)Ghana (USD)Gibraltar (GBP)Greece (EUR)Greenland (DKK)Grenada (XCD)Guadeloupe (EUR)Guatemala (GTQ)Guernsey (GBP)Guinea (GNF)Guinea-Bissau (XOF)Guyana (GYD)Haiti (USD)Honduras (HNL)Hong Kong SAR (HKD)Hungary (HUF)Iceland (ISK)India (INR)Indonesia (IDR)Iraq (USD)Ireland (EUR)Isle of Man (GBP)Israel (ILS)Italy (EUR)Jamaica (JMD)Japan (JPY)Jersey (GBP)Jordan (USD)Kazakhstan (KZT)Kenya (KES)Kiribati (AUD)Kosovo (EUR)Kuwait (USD)Kyrgyzstan (KGS)Laos (LAK)Latvia (EUR)Lebanon (LBP)Lesotho (USD)Liberia (USD)Libya (USD)Liechtenstein (CHF)Lithuania (EUR)Luxembourg (EUR)Macao SAR (MOP)Madagascar (USD)Malawi (MWK)Malaysia (MYR)Maldives (MVR)Mali (XOF)Malta (EUR)Martinique (EUR)Mauritania (USD)Mauritius (MUR)Mayotte (EUR)Mexico (USD)Moldova (MDL)Monaco (EUR)Mongolia (MNT)Montenegro (EUR)Montserrat (XCD)Morocco (MAD)Mozambique (USD)Myanmar (Burma) (MMK)Namibia (USD)Nauru (AUD)Nepal (NPR)Netherlands (EUR)New Caledonia (XPF)New Zealand (NZD)Nicaragua (NIO)Niger (XOF)Nigeria (NGN)Niue (NZD)Norfolk Island (AUD)North Macedonia (MKD)Norway (USD)Oman (USD)Pakistan (PKR)Palestinian Territories (ILS)Panama (USD)Papua New Guinea (PGK)Paraguay (PYG)Peru (PEN)Philippines (PHP)Pitcairn Islands (NZD)Poland (PLN)Portugal (EUR)Qatar (QAR)Réunion (EUR)Romania (RON)Russia (USD)Rwanda (RWF)Samoa (WST)San Marino (EUR)São Tomé & Príncipe (STD)Saudi Arabia (SAR)Senegal (XOF)Serbia (RSD)Seychelles (USD)Sierra Leone (SLL)Singapore (SGD)Sint Maarten (ANG)Slovakia (EUR)Slovenia (EUR)Solomon Islands (SBD)Somalia (USD)South Africa (USD)South Georgia & South Sandwich Islands (GBP)South Korea (KRW)South Sudan (USD)Spain (EUR)Sri Lanka (LKR)St. Barthélemy (EUR)St. Helena (SHP)St. Kitts & Nevis (XCD)St. Lucia (XCD)St. Martin (EUR)St. Pierre & Miquelon (EUR)St. Vincent & Grenadines (XCD)Sudan (USD)Suriname (USD)Svalbard & Jan Mayen (USD)Sweden (SEK)Switzerland (CHF)Taiwan (TWD)Tajikistan (TJS)Tanzania (TZS)Thailand (THB)Timor-Leste (USD)Togo (XOF)Tokelau (NZD)Tonga (TOP)Trinidad & Tobago (TTD)Tristan da Cunha (GBP)Tunisia (USD)Türkiye (USD)Turkmenistan (USD)Turks & Caicos Islands (USD)Tuvalu (AUD)U.S. Outlying Islands (USD)Uganda (UGX)Ukraine (UAH)United Arab Emirates (AED)United Kingdom (GBP)United States (USD)Uruguay (UYU)Uzbekistan (UZS)Vanuatu (VUV)Vatican City (EUR)Venezuela (USD)Vietnam (VND)Wallis & Futuna (XPF)Western Sahara (MAD)Yemen (YER)Zambia (USD)Zimbabwe (USD)
+
+Update
+
+English
+
+-
+Spanish
+
+-
+German
+
+-
+French
+
+-
+English

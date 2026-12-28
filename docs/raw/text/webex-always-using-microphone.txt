@@ -1,0 +1,212 @@
+WebEx Always Using Microphone | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe · Setup & support
+
+# Why Webex may keep the microphone in use.
+
+Webex can listen for nearby room devices even when you are not in a meeting. That background detection can affect a microphone-in-use signal.
+
+Get started
+Get the MuteMe app
+
+Room-device detection also uses the microphone.
+Choose when Webex listens.
+Continue with meeting setup.
+
+## Room-device detection also uses the microphone.
+
+Webex uses ultrasound to discover nearby room devices. If it is configured to listen continuously, your operating system can report microphone use outside a call. That does not, by itself, mean you are transmitting meeting audio.
+
+MuteMe’s microphone-use detection cannot always distinguish room-device discovery from an active meeting. Check the meeting app’s own state when troubleshooting.
+
+## Choose when Webex listens.
+
+-
+
+### Open device discovery settings
+
+In Webex settings, find the device discovery or connection preferences. Names vary by version; older versions may refer to using ultrasound.
+
+-
+
+### Use a manual option if appropriate
+
+If you do not need continuous discovery, choose Use my microphone when I search for devices, or Do not use my microphone and search by room or device name.
+
+-
+
+### Check the result
+
+Close any call, check the operating system’s microphone indicator, then test a meeting. Changing discovery behavior affects automatic room-device pairing. If your organization manages this setting, ask its IT team before changing it.
+
+## Continue with meeting setup.
+
+The Webex setup guide covers the meeting integration. If the microphone remains active, also check other apps that may be using it.
+
+Original issue note: 10:45PM - PST - September 24, 2023. Device-discovery options were checked against Webex’s current documentation.
+
+We’re here to help
+
+## Still need a hand?
+
+The best way to contact us is through the Support tab in the MuteMe app. Include your device, operating system, app version and what you have already tried.
+
+MuteMe app → Support
+
+Contact support on the website
+Browse setup & support
+
+Reference links
+
+- Webex: connect to a device and choose microphone discovery behavior
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

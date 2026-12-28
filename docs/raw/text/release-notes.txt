@@ -1,0 +1,1501 @@
+Release Notes | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe software
+
+# Release Notes
+
+Download MuteMe ↗
+
+- Downloads
+
+- Release notes
+
+- Alternate downloads
+
+- Enterprise MSI
+
+- App terms
+
+- App EULA
+
+Search release notes
+
+Clear
+
+Browse versions
+
+This support page shows you major changes and releases notes for the MuteMe Client application. After version 0.8.2 release notes are tied to issue numbers and feature requests that we are tracking. Linux supports system microphone control, with OBS Studio and Google Meet integrations available through their respective setup paths. See the current Linux setup guide and app compatibility guide for requirements and limitations. If you're on a Alpha or Beta release channel, you may not see all the version numbers and changes; most Alpha and Beta release are not shown, only production releases are always captured here.
+
+###
+0.29.6 – Software Release - 11-12-2026
+
+This is a feature release focused on MuteMe+ Dictation, improved meeting controls, software updates, and more reliable app and device shutdown. These changes cover updates since version 0.28.3.
+
+#433 – NEW: MuteMe+ Dictation
+
+Turn speech into text using your MuteMe button. Choose built-in dictation on Windows and macOS, or private, on-device Whisper transcription on supported Windows, macOS, and Linux systems. Includes guided setup, recording feedback, and automatic paste or clipboard delivery.
+
+#64 & #221 – Slack Huddle Controls (macOS & Windows)
+
+Added native Slack huddle support on macOS and restored Windows support, with microphone mute/unmute, camera synchronization, and more reliable recovery when Slack changes state.
+
+#434 – macOS Teams Controls & Camera Status Fixes
+
+Updated support for the latest Teams interface, with more reliable microphone and camera synchronization. Fixed camera indicators showing a change that the conferencing application did not accept.
+
+#436 – macOS Zoom Microphone Detection
+
+Fixed an issue where MuteMe could miss the microphone controls when joining a Zoom meeting, requiring a restart before mute synchronization worked.
+
+#431 & #437 – Improved Microphone Detection (Windows & Linux)
+
+Improved detection of active microphone use on Windows. Linux now handles paused recording streams and unavailable audio services more reliably.
+
+#440 – NEW: Linux Software Updates
+
+Supported Linux x64 DEB/RPM installations can now download and install updates directly through MuteMe. Existing Linux users need one manual upgrade to receive this feature.
+
+#435 & #441 – Improved Software Update Experience
+
+When automatic downloads are enabled, MuteMe downloads updates in the background and notifies you when they are ready, without forcing a restart. Manual update actions from Support show full release notes. A centered progress window shows download percentages and can be hidden, minimized, and reopened from Support. A short countdown appears before installation, with an Install Now option to skip the wait.
+
+Small automatic update notifications close after 10 seconds when idle, and software and firmware update dialogs stay above the main app. Improved error reporting, retries, and reuse of verified downloads after installation failures. Linux can continue requesting administrator authorization for updates after an app restart.
+
+#438 – Not in Meeting Actions Panel Fix
+
+Fixed the settings panel opening automatically when Dictation was selected. It now stays collapsed until opened or setup is requested.
+
+#439 – Linux Startup Fix
+
+Corrected a startup issue that could cause the application window to crash on Linux.
+
+#449 – Linux Shutdown Crash Fix
+
+Fixed a Linux device-helper crash that could generate a crash report when quitting MuteMe. Device monitoring now finishes cleaning up before the helper process exits.
+
+#450 – muteSync Lights and App Shutdown
+
+Fixed muteSync lights remaining on after quitting MuteMe. The app now waits for the final lights-off commands and device cleanup before exiting. Shutdown also closes browser-extension connections and finishes saving pending settings and logs.
+
+Update your software today to enjoy these improvements!
+
+###
+0.28.3 – Software Release - 9-21-2026
+
+We're pleased to announce the release of MuteMe version 0.28.3. This is a major release featuring smarter resource usage with significantly reduced RAM and background CPU usage, a major overhaul of the Microsoft Teams and Zoom controllers, and fixes for Microsoft Teams on macOS and Discord synchronization on both Windows and macOS.
+
+#423 – Lazy-Loaded Audio Helpers with Adaptive Idle Shutdown
+
+Helper processes are now loaded only when they are actually needed, and they shut themselves down automatically after periods of inactivity. This applies across the board: audio helpers on macOS and Windows, microphone-in-use detection, and all of your conference app controllers (Zoom, Teams, WebEx, Discord, OBS, FaceTime, GoToMeeting, and Amazon Chime). This significantly reduces memory usage and background CPU consumption when the helpers aren't needed. We've also added safeguards to make sure your microphone never gets stuck muted when helpers restart or shut down.
+
+#424 – Microsoft Teams on macOS – Mute Stops Working Until Restart
+
+Fixed an issue where the Microsoft Teams controller on macOS could stop responding to mute/unmute commands until the app was restarted. The controller now recovers automatically if it loses its connection during extended use, keeping mute state accurate throughout long meetings and across meetings.
+
+#427 – Teams & Zoom Controller Overhaul – Windows & macOS
+
+We've significantly reworked the Microsoft Teams and Zoom controllers on both platforms. On macOS, the Teams controller was substantially rewritten for more accurate meeting detection, and a looping issue was fixed where mute state could ping-pong between the app and Teams. On Windows, both the Teams and Zoom controllers received a new centralized state policy and status callback system for more reliable mute synchronization, along with improved performance and better handling of window states. The macOS Teams and Zoom controllers now also renew their accessibility connections periodically, keeping the connection healthy during long meetings so mute control never silently stops working.
+
+#426 – Discord Synchronization Fixes – Windows & macOS
+
+Reworked the Windows Discord controller with improved state handling to fix synchronization issues between your MuteMe device and Discord, including more reliable mute state detection and recovery when Discord's window state changes. We also fixed minor Discord synchronization issues on macOS, with improvements to the native controller's state handling and reliability.
+
+#425 – Device Controller Runner Process Improvements
+
+Device controller runner processes were reworked for better reliability and memory reporting. Hardware processes now start only when a MuteMe device is connected and shut down automatically when it's disconnected — with one device connected, the app runs two hardware processes instead of eight.
+
+#428 – Smaller Downloads
+
+Test files are no longer included in packaged builds, making the app download slightly smaller.
+
+Update your software today to enjoy these improvements!
+
+###
+0.28.1 – Software Release - 9-15-2026
+
+We're pleased to announce the release of MuteMe version 0.28.1. This is a major controller overhaul release with significant improvements to the Microsoft Teams, Zoom, and WebEx controllers on both macOS and Windows, plus a new self-recovery system for device connections.
+
+Microsoft Teams Controller Improvements – macOS & Windows
+
+We've significantly reworked the Microsoft Teams controllers on both platforms. On macOS, the native controller was substantially rewritten for more accurate meeting detection, and a looping issue was fixed where mute state could ping-pong between the app and Teams (mirroring the fix previously shipped on Windows). On Windows, we improved state handling, window restore behavior, and overall sync reliability and performance.
+
+Zoom Controller Improvements – Windows
+
+Reworked the Windows Zoom controller with a new centralized state policy and status callback system for more reliable mute synchronization, along with improved performance and better handling of Zoom's window states.
+
+WebEx Controller Improvements – macOS
+
+Fixed performance issues in the macOS WebEx controller and added automatic retry logic for its accessibility observer, making synchronization more reliable and reducing CPU usage.
+
+Accessibility Connection Renewal – macOS Zoom & Teams
+
+The macOS Zoom and Teams controllers now renew their accessibility connections approximately every 30 seconds. This keeps the connection to these apps healthy during long meetings and prevents the controllers from silently losing the ability to control mute state.
+
+Device Controller HID Recovery – Windows
+
+Added a new self-recovery system for device communication on Windows. When a HID communication error occurs, the controller can now automatically recover the connection instead of requiring an app restart or unplugging/replugging the device. This applies to both MuteMe Original and MuteMe Click devices.
+
+Smaller Downloads
+
+Test files are no longer included in packaged builds, making the app download slightly smaller.
+
+Update your software today to enjoy these improvements!
+
+###
+0.28.0 – Software Release - 8-11-2026
+
+We're pleased to announce the release of MuteMe version 0.28.0. This is a major release featuring the all-new Micro Mode (ultra compact mute button view), a completely overhauled Welcome Screen, Light/Dark theme for all popups, macOS automation permissions support, and significant performance improvements for the macOS WebEx, Zoom, and Teams controllers.
+
+#413 – Micro Mode – Ultra Compact Mute Button View
+
+We've added an entirely new viewing mode called Micro Mode! This ultra-compact mute button view gives you a minimal footprint while still keeping your mute status front and center. It's draggable (like mini mode), has custom micro icons for muted/unmuted states, and gives you quick access to settings while in micro mode. Perfect for when you need to conserve screen space but still want quick access to your mute controls.
+
+#415 – Welcome Screen Overhaul
+
+The Welcome Screen has been completely redesigned to provide a better first-run experience, with updated navigation buttons, better visual design and layout, improved progress indicators, and an enhanced onboarding flow for new users. We also fixed an issue where preferences set during the Welcome Screen were not persisting to the main screen.
+
+#416 – Light/Dark Theme for All Popups
+
+We've extended the Light/Dark theme preference to apply to all popup windows throughout the application. Settings popups, notification popups, and updater dialogs now all follow your chosen theme for a consistent experience.
+
+#417 – Automation Permissions Check for macOS
+
+We've added a new permissions check service for macOS automation permissions. This ensures the app can properly interact with the accessibility features required for meeting detection and mute control on macOS, with better error handling for permission-related issues.
+
+#414 – Reduced CPU Usage in macOS WebEx/Zoom Controllers
+
+The macOS WebEx and Zoom controllers were using excessive CPU when polling for meeting status. We switched to an event-driven architecture using AXObserver with adaptive polling that only runs when necessary, significantly reducing CPU usage on macOS when using WebEx or Zoom.
+
+#411 – macOS Teams False Meeting Detection Fix
+
+Fixed an issue where the macOS Microsoft Teams controller would incorrectly detect active meetings and stay in a "latched" state even when no meeting was in progress. The event-driven AXObserver-based controller provides more accurate meeting detection and properly releases when meetings end.
+
+#327 – Device Controller Improvements
+
+Extracted device read/write capability into dedicated device-controller modules with consistent interfaces, unit tests for core process utilities, and improved maintainability and testability. This work is shared with the upcoming MuteMe Click device.
+
+Additional Fixes
+
+Fixed a memory leak in Micro Mode's IPC listener, fixed the main app icon occasionally displaying with a yellow tint, and fixed the Micro Mode window growing unexpectedly on Windows. The app window is now also draggable in mini mode while settings are open.
+
+Update your software today to enjoy these improvements!
+
+###
+0.28.0 – Software Release - 8-18-2026
+
+This is a feature release focused on new features, bug fixes, and performance improvements.
+
+#413 – Micro Mode (MuteMe+ Feature for Hardware Owners)
+
+Ultra compact mute button view - a new minimal view mode perfect for multitasking while keeping your mute status front and center.
+
+#415 – Welcome Screen Overhaul
+
+Completely redesigned the welcome screen with improved navigation, better visuals, and an enhanced onboarding flow for new users.
+
+#416 – Light/Dark Theme for All Popups
+
+Extended the light/dark theme preference to apply consistently to all popup windows throughout the application including settings and notifications.
+
+#417 – macOS Automation Permissions Check
+
+Added a new permissions check service specifically for macOS automation permissions required for meeting detection and mute control.
+
+#411 – macOS Teams Meeting Detection
+
+Fixed an issue where the macOS Microsoft Teams controller was falsely detecting active meetings and remaining latched even when no meeting was in progress.
+
+#422 – Preferences Not Persisting
+
+Fixed an issue where user preferences set during the Welcome Screen setup were not being properly forwarded when transitioning to the main application.
+
+#414 – macOS Controller Performance
+
+Switched Webex, Zoom, and Discord controllers on macOS to an event-driven architecture with adaptive polling. This significantly reduces CPU usage when these apps are open, idle, or minimized.
+
+#327 – Device Controller Improvements
+
+Added memory monitoring and leak-test tooling to device controllers. This improves stability and helps identify memory issues before they become problems. We also fixed and improved some issues with Discord.
+
+Update your software today to enjoy these improvements!
+
+###
+0.27.9 – Software Release - 7-10-2026
+
+This maintenance release focuses primarily on bug fixes, performance, and stability improvements. Please update to see the following fixes.
+
+#396 – Microsoft Teams Accessibility Fix
+
+Improved macOS Accessibility permission setup required by the native Microsoft Teams controller as Teams moves away from the legacy API integration. Moving away from the Teams API requires that accessibility is enabled on macOS.
+
+#403 – Controller Memory Management Performance
+
+Fixed a bug in the recently added controller memory monitoring that could create repeated PowerShell processes and cause high CPU usage on Windows. Other improvements to various controllers also. We have fixed that issue with this release.
+
+#333 – MuteMe Click Device Stability
+
+Fixed device enumeration and reconnection issues related to MuteMe Click support. These changes prevent duplicate device entries, repeated reconnection attempts, and device dropouts.
+
+#403 – WebEx QT6 Compatibility and Performance
+
+Updated the Windows WebEx controller for WebEx's new QT6 interface. Also significantly reduced CPU usage when WebEx is open, idle, or minimized. WebEx uses a new interface now and we made improvements to sync with it, improved logging also.
+
+#405 – OBS Studio Stability and Security
+
+Fixed an issue where changing OBS connection settings could permanently stop the integration on Windows and Linux. Also improved the handling of OBS credentials in diagnostic logs.
+
+#400 – macOS Microphone Detection Accuracy
+
+Fixed false microphone-in-use reports on macOS caused by speaker playback, virtual audio devices, and devices that provide both microphone and speaker functionality.
+
+Update your software today to enjoy these improvements!
+
+###
+0.27.6 – Software Release - 7-5-2026
+
+We're pleased to announce the release of MuteMe version 0.27.6. This release includes critical memory leak fixes across native controllers, improved Microsoft Teams meeting hold detection, device connection stability improvements, and enhanced OBS Studio documentation.
+
+#403 – Native Controller Memory Leak Fixes
+
+We conducted a comprehensive investigation and added memory leak detection  across multiple native controllers on macOS and Windows. This work included adding a new memory monitoring service with debugging capabilities, stress test tooling, and debug state inspection for all platform controllers. The fixes span macOS FaceTime, GoToMeeting, Teams, Zoom, and Mic-In-Use controllers, as well as Windows Discord, Teams, Zoom, and WebEx controllers. This continues the work we were doing with version 0.27.2
+
+#401 – Zoom Controller Memory Leak Fix
+
+Fixed a memory leak in the macOS Zoom controller that could cause unbounded memory growth during extended Zoom sessions. The fix addresses improper memory management calls weren't being properly released. 
+
+#396 – Microsoft Teams Meeting Hold/Park Detection
+
+Fixed an issue where Microsoft Teams on both macOS and Windows would incorrectly latch onto a meeting that had been placed on hold. When a meeting is parked, Teams keeps the mute button enabled, which caused MuteMe to continue controlling the held meeting instead of the active one. We've added logic to detect "resume-button" and "hold-timer" UI elements that Teams displays when a meeting is on hold, and the controller now properly skips held meetings and continues scanning for the active meeting window. This continues our migration work away from the Microsoft Teams API which we started in version 0.27.2
+
+#407 – Device Connection Stability Improvements
+
+Fixed a bug in the device reconcile logic that could cause LED flickering every 5 seconds on Windows. The previous implementation would trigger a reconnect when certain conditions were met. The reconcile now only triggers when a supported device is present but not connected, and it never tears down a healthy connection. This also eliminates a race condition with the HID write path that could cause device controller crashes also causing it to appear like the device was restarting.
+
+#405 – OBS Studio Support Documentation
+
+Added comprehensive OBS Studio support documentation covering setup instructions for Windows, macOS, and Linux. The guide includes step-by-step WebSocket API configuration, troubleshooting tips, and security notes explaining why localhost connections don't require firewall changes. Also added an in-app configuration dialog that prompts users to enable OBS WebSocket when they first connect.
+
+#408 – Amazon Chime Deprecation
+
+Amazon Chime meetings and Business Calling services have been officially discontinued by AWS. MuteMe has removed Amazon Chime support. Users are encouraged to migrate to supported platforms like Zoom, Microsoft Teams, or Google Meet.
+
+#409 – Windows Build Improvements
+
+Updated the Windows code signing certificate and improved the Electron Forge configuration to make signing faster and more reliable. This make the app a bit lighter for downloads but has no real user impacts.
+
+Update your software today to enjoy these improvements!
+
+### 0.27.2 – Software Release - 6-29-2026
+
+We're pleased to announce the release of MuteMe version 0.27.2. This release introduces OBS Studio integration, FaceTime support, a standalone Copilot hotkey, and critical stability improvements across WebEx, Zoom, and Microsoft Teams.
+
+#396 – Microsoft Teams Updates
+
+Microsoft has been phasing out the legacy Teams API that MuteMe relied on for synchronization. We've completely re-engineered the Teams controller to use native UI automation instead, ensuring MuteMe continues to work reliably with the latest Teams versions. This update also brings improved support for Free and Legacy Microsoft Teams versions, along with foundational work for upcoming hardware releases.
+
+#403 – WebEx Stability Fixes
+
+Users on both macOS and Windows were experiencing a severe memory leak when using WebEx, which would cause MuteMe's memory usage to grow unboundedly over time and eventually impact system performance. We've resolved both the sync issues and the memory leak to ensure a smoother and more stable WebEx meeting experience.
+
+#401 – Zoom Controller Memory Leak Fix
+
+Similar to WebEx, the Zoom controller on macOS had a memory leak that could gradually consume system resources during extended Zoom sessions. This fix targets the root cause in the Zoom controller's event handling and resource management, ensuring stable performance over time.
+
+#400 – macOS Microphone Detection
+
+macOS Voice 2 Text and dictation features weren't triggering microphone-in-use detection because Apple's system dictation uses a different audio path than traditional apps—it registers as a process-level audio client rather than opening a standard IOProc on the hardware device. We've updated the mic-in-use monitoring to use process-level APIs in addition to device-level checks, so dictation is now properly detected. .
+
+#405 – OBS Studio Integration
+
+We've added dedicated OBS Studio integration across macOS, Windows, and Linux using OBS WebSocket 5.x protocol. You can now monitor your OBS mute state, control recording and streaming, and manage scene switching directly from the MuteMe client—perfect for content creators who need seamless audio control during live streams.
+
+#390 – FaceTime Support
+
+MuteMe now works with FaceTime calls on macOS. The controller uses macOS Accessibility APIs to detect the FaceTime window and monitor mute state through the menu bar item checkmark. We've also laid the groundwork for upcoming hardware releases with improved controller architecture.
+
+#406 – Standalone Copilot Hotkey
+
+Added a standalone global hotkey feature to trigger Microsoft Copilot outside of meetings. Whether you're working on a document, browsing the web, or just need quick AI assistance, you can now access Copilot instantly with a single key combination—no need to switch windows or interrupt your workflow.
+
+#395 – Improved Auto-Updater Stability
+
+When software updates failed, the previous implementation would fail silently, leaving users unaware that their update hadn't completed successfully. We've improved the update mechanism to fail gracefully and display clear user-facing messages when something goes wrong, so you're never left wondering what happened during the update process.
+
+#394 – MuteSync Firmware Compatibility
+
+MuteSync devices weren't being recognized properly on Windows due to an incorrect firmware revision number being reported. This prevented correct device reporting. We've fixed the firmware revision detection so MuteSync devices now connect reliably.
+
+#398 – Screenshot Fix for Minimized Windows
+
+The "Not In Meeting" screenshot action wasn't working sometimes. We've updated the screenshot logic to work better.
+
+#371 – Skype Deprecation
+
+Microsoft has deprecated Skype and our usage data shows the user base has declined significantly. We're officially dropping support for Skype to focus our development efforts on the platforms our users rely on most. We encourage Skype users to migrate to supported platforms like Microsoft Zoom/Teams.
+
+#364 – Enhanced Feedback System
+
+Support tickets often lacked the device information needed to diagnose issues quickly. We've added automatic device information collection to the feedback form, including device type, firmware version, and connection status. This helps our team resolve issues faster with better context from the start. We've also migrated our telemetry from MixPanel to OpenPanel for more reliable analytics
+
+Update your software today to enjoy these improvements!
+
+### 0.26.2 – Major Feature Release - 3-18-2026
+
+We’re excited to announce MuteMe version 0.26.2 — a significant update that introduces major platform unification, expanded application support, and critical stability improvements across macOS, Windows, and Linux. This release represents a major milestone in our journey toward a truly unified, cross-platform communication experience. With this version, Linux users gain parity with macOS and Windows for the first time, while Zoom, Google Meet, and WebEx users benefit from deep controller enhancements. Several long-standing reliability issues have also been addressed to ensure a smoother, more dependable experience.
+
+⚠️ Note: Some new features related to upcoming MuteMe hardware devices are currently disabled by default pending official device shipment. These capabilities will be activated automatically once your MuteMe hardware is registered and ready.
+
+#393 – Enhanced Support for WebEx
+
+We’ve significantly refined our WebEx integration for both macOS and Windows to support newer UI layouts, improved presence state detection, and real-time mute/unmute synchronization. Background optimizations in the controller engine now allow MuteMe to respond faster to WebEx’s dynamic interface changes especially during screen sharing, active speaker detection, and when switching between meetings. This update resolves intermittent disconnects and inconsistent button visibility reported by enterprise users.
+
+#392 – Zoom Controller: Compatibility with Zoom Client v6.7.5 (Windows)
+
+Zoom released version 6.7.5 with a major UI refactor, including restructured button layouts and dynamic toolbar positioning on Windows. This update updates MuteMe’s UI automation engine to detect new element IDs and layout paths, ensuring the mute button remains functional and positioned correctly even during screen sharing or when multiple monitors are in use. The fix also addresses inconsistent behavior where the mute indicator LED would lag behind UI state changes.
+
+#391 – Unified Linux Client
+
+This release marks the debut of our fully unified codebase across macOS, Windows, and Linux. The Linux client now shares the same core engine as our desktop platforms delivering previously unavailable features like system wide hotkey support, hardware mute button integration (including New MuteMe Click coming soon), and full control over call state indicators via the status bar/tray. Linux users can now enjoy the same polish, stability, and customization options long available on macOS and Windows including dark/light theme synchronization with device settings. All Linux builds do not yet support automatic software updates.
+
+#389 – Fixed: Rating Window Blocking User Interaction
+
+Resolved a regression where the MuteMe rating prompt window would appear in behind active meetings and block the MuteMe app from doing other things. The rating dialog now uses a window presentation and does not block the application, allowing users to rate or dismiss without interrupting their meeting flow.
+
+#388 – MuteMe Plus: Trial Expiry Handling
+
+Fixed a critical bug where MuteMe Plus would remain active and continue even after the 30-day period without offering users a way to disable it. Now, once the period ends, MuteMe Plus automatically deactivates and reverts to basic behavior. Users receive a clear in-app notification so users know they can reconnect the device to restore those features.
+
+#387 – EdgeLighting: Mixed-Resolution Monitor Support
+
+EdgeLighting previously failed to work properly on multi-monitor setups where the primary display had lower resolution than a secondary (e.g., laptop + 4K external). This update adds per-display DPI-aware scaling logic and recalibrates the LED boundary calculation engine to handle varying resolutions, refresh rates, and monitor orientations. Users with hybrid setups (e.g., 1080p primary + 1440p secondary) will now see correct lighting effects, even when the primary display is rotated.
+
+#386 – Zoom Breakout Rooms Support
+
+Resolved a longstanding issue where the Zoom controller would fail to detect or control mute state in break-out rooms if the room deviated from the normal breakout room naming conventions. This fix applies to both Windows and macOS clients.
+
+#385 – Windows Zoom Crash Mitigations
+
+Addressed multiple instability issues causing Zoom to crash on Windows. This crash of the zoom controller would result in customers losing the ability to control their mute status.
+
+#384 – macOS Tahoe ~26.2 Microphone Detection
+
+macOS Tahoe (Version ~26.2) introduced changes that broke mic in use detection, This update adds a new method that is more robust. Users will now see the mic in use once again when even other non-officially supported apps are using the microphone.
+
+#333 – MuteMe Click Device Support
+
+This release includes foundational updates to support the upcoming MuteMe Click hardware device including USB handshake, lighting effects protocols, and other UI/UX changes to support this upcoming hardware. All new device code is currently disabled by default for users until hardware shipping begins in Q3 2026. This work was required since it touched multiple parts of the app. Otherwise complex and risky rework would be required at a later date.
+
+#309 – Updates to Zoom Call Controller
+
+The Zoom call controller got multiple updates with this release, in addition to the above zoom changes this change is making it easier to support video control with zoom in the future.
+
+#085 – Google Meet Support for Linux
+
+Google Meet integration is now available on Linux for the first time! This is the first time a platform is supported on linux other than just the default OS mute/unmute. This will require our chrome extension just like on Windows and macOS. 
+
+ 
+
+### 0.25.8 - Software Release - 11-7-2025
+
+We're pleased to announce the release of MuteMe version 0.25.8 the biggest update yet with several new features and critical fixes. This release introduces the all-new Mute/Unmute Status Bar, powerful Not-In-Meeting Actions, and expanded keyboard shortcut support for all devices. We have also added support for Zoom breakout rooms! We’ve also improved compatibility with macOS Tahoe, optimized MuteSync lighting, and made microphone detection on Windows faster and more reliable. This is a huge release with tons of changes and improvements. See below for details.
+
+#376 – Feature: Mute/Unmute Status Bar
+
+We’ve added a optional persistent on-screen status bar so you can instantly see whether you’re muted or live no more second-guessing even if your MuteMe is not with you. This feature is part of MuteMe+
+
+#375 – Feature: Not In Meeting Features
+
+Now your MuteMe can do more than ever, even when you’re not in a call. You can trigger actions like opening a webpage, launching the emoji keyboard, muting speakers, or even taking a screenshot. This turns your MuteMe into an all-purpose productivity button that adapts to your workflow even when you are not in a meeting. This feature is part of MuteMe+
+
+#373 – Fixed: Electron / Chromium Bug for macOS Tahoe
+
+We resolved a major compatibility issue caused by Apple’s new Tahoe architecture. This update brings full updated Electron framework support to ensure smooth operation on all newer macOS versions. Learn more here regarding this issue and fix.
+
+#372 – Feature: Toggle on Press
+
+A highly requested update by our legacy users, MuteMe now supports toggling on press rather than only on release. You can choose whichever behavior feels more natural in your settings. This is great for our legacy device users that have earlier devices and multiple users had requested this feature.
+
+#370 – Fixed: MuteSync Lighting Effects
+
+We’ve fixed an issue that caused inconsistent lighting effects on MuteSync devices. Colors and patterns now match perfectly with your mute state for a more polished, reliable experience.
+
+#379 – Improved: Tray / Menu Bar Menu
+
+Improved the menu bar / tray icon menu so users can open settings directly, and mute / unmute from the menu also.
+
+#369 – Fixed: Excessive Location Requests on Windows 11
+
+We eliminated repeated location and firewall permission prompts that were appearing on Windows systems. The app now binds only to localhost, improving privacy and reducing unnecessary notifications. This problem was also made worse by a bug in the electron framework which has since been patched up.
+
+#368 – Fixed: Memory Leak in WebEx (macOS)
+
+We’ve addressed a major memory leak that affected WebEx users on macOS. This fix ensures better resource management overall.
+
+#360 – Fixed: Google Meet Multiple Tabs Error
+
+If you had multiple Meet tabs open, the Chrome extension could get confused about which meeting was active. That’s now fixed, MuteMe keeps the right meeting in sync no matter how many tabs you juggle.
+
+#358 – Improved: Windows Microphone Detection
+
+We’ve enhanced microphone detection across all Windows systems, including better handling of connect/disconnect events and smarter recognition of mic-in-use states.
+
+#336 – Feature: Hotkey to Simulate Button Press
+
+Prefer the keyboard? You can now use global hotkeys to simulate your MuteMe button press. It’s perfect for users who like keeping their hands on the keys while staying in full control of their mic. This is also a highly requested feature that users were asking for. This feature is part of MuteMe+
+
+#8 – Feature: Support for Breakout Rooms Zoom
+
+This has been one of the longest standing items for our development team. This is issue number #8 and has been a issue since we started. MuteMe would not sync with zoom once you entered a breakout room. Support for breakout rooms has now been added. Testing is required to make sure it works well but we are ready to release this feature.
+
+#378 – Fixed: Embedded YouTube Videos
+
+At the end of October 2025 users indicated that the embedded videos in our application like when you first run the app, do not work anymore. Once we looked into this issue, we realized that YouTube had made some changes with respect to how embedded videos are treated and changed requirements which broke the integration. We made a change and embedded them into the application directly.
+
+#378 – Fixed: MuteMe Mini Generic Controller Bug
+
+0.25.7 had a bug in one of the device controllers which prevented some MuteMe Mini devices from connecting properly. This is now been resolved with version 0.25.8. 
+
+ 
+
+ 
+
+### 0.24.8 - Software Release - 11-25-2024
+
+We're pleased to announce the release of MuteMe version 0.24.8. This update is a major release with big updates like multi-device support, support for MuteSync devices, found and fixed memory leak on macOS, updates to the auto firmware updater, and various other little bug fixes and user improvements.  
+
+#366 - Multidevice Support
+
+Connect up to 8 MuteMe devices simultaneously, giving each participant in shared workspaces or conference rooms mute/unmute control. This feature ensures smoother, distraction-free meetings with enhanced audio control and clear LED status indicators. This change makes fundamental changes to how the application works and makes all types of other supporting changes to support this update. 
+
+To use Multi-Device Support, firmware updates may be required for setups with more than two devices. Learn more about setup and requirements here.
+
+#362 - MuteSync Device Support
+
+We’re thrilled to announce full support for MuteSync devices in MuteMe software version 0.24.8! With this release, MuteSync devices can now be used seamlessly with the MuteMe platform, eliminating the need for separate applications and unifying your experience under one powerful software solution.
+
+To get started, simply download the latest MuteMe software and uninstall the MuteSync software from your computer. Running both applications simultaneously can cause conflicts, so it’s essential to remove the old MuteSync software before switching to MuteMe. Once you’ve completed this step, your MuteSync device will work immediately with the MuteMe software—no firmware updates required.
+
+For detailed instructions on uninstalling MuteSync and setting up MuteMe, visit our MuteSync Transition Guide. If you have any questions or need assistance, our support team is ready to help ensure a smooth transition!
+
+#365 - Updates to Firmware Updater
+
+We’ve updated the automatic firmware updater to enhance stability and reliability. After extensive testing, we’ve made the high-speed firmware files the default, as they consistently deliver better performance. Additionally, we’ve adjusted how entitlements are handled on macOS to improve compatibility and ensure the updater functions more effectively in a wider range of scenarios.
+
+#361 - Hotfix WebEx Integration 
+
+Due to recent updates on the WebEx platform, we implemented essential changes to the WebEx controller for both macOS and Windows. These updates address integration issues that some customers were experiencing, ensuring smoother and more reliable performance moving forward.
+
+#242 - macOS Memory Leak
+
+We’re excited to announce that we’ve resolved a long-standing memory leak in the macOS audio controller, which handles OS-level muting and unmuting. This issue affected nearly every macOS user, and we’re thrilled to have identified and fixed it. A heartfelt thank you to all the customers who provided feedback and data—your input was invaluable in helping us tackle this problem!
+
+#367 - Advanced Color Option Bug Google Meet
+
+We’ve fixed a bug related to syncing with Google Meet as a web-based controller. Previously, even when Google Meet was set to level three, our software’s checks would not clear the flag required to enable advanced color options. This issue has now been resolved, ensuring advanced color options work correctly when Google Meet is selected.
+
+ 
+
+###
+
+### 0.23.9 - Software Release - 08-13-2024
+
+We're pleased to announce the release of MuteMe version 0.23.9. This update adds automatic firmware updates, support for Skype on Windows and fixes integration issues with Skype on macOS.  This release includes the updates from 0.23.4 for all users.
+
+#282 - Firmware Updates
+
+We made some changes and bug fixes for firmware updates. We added bootloader mode detection and added bit-locker detection so customers will know if firmware updates are not possible on a machine with bit-locker.
+
+### 0.23.4 - Software Release - 07-28-2024 (Limited Release)
+
+We're pleased to announce the release of MuteMe version 0.23.4. This update was only rolled out to about 10% of MuteMe users, the changes from the version will carry forward to version 0.23.9 for most users. This update adds automatic firmware updates, support for Skype on Windows and fixes integration issues with Skype on macOS. 
+
+#282 - Automatic Firmware Updates
+
+MuteMe now supports automatic firmware updates. This means the software embedded within the device itself will be updated with minimal intervention from you. For example, fixes to improve touch response, power management and enhancements for better USB communication will automatically be applied. Follow the simple prompts to keep your device up-to-date and performing at its best. Click Here to learn more.
+
+#330 - Chrome Extension Bug Fix
+
+We have effectively addressed a Chrome extension bug that disrupted the synchronization of the mute button when resizing the screen. Previously, significant changes in window size would lead to elements shifting due to responsive web design, causing the Chrome extension to lose connectivity with the mute button element. This issue has been successfully rectified. The update will be automatically distributed to all users through the Chrome Web Store shortly, regardless of the MuteMe client version you currently have installed. The updated version is 1.6.2 updated from 1.6.0.
+
+#261 - Add Skype on Windows
+
+We now have level 3 support with Skype on Windows. This brings our support for Skype in line with what had already on macOS. Please share your feedback with us; it's invaluable in helping us verify that everything functions correctly outside of our testing environments.
+
+#200 - Fix Skype on macOS
+
+Skype had made some changes that broke the sync between MuteMe and Skype. This has now been fixed.   Please share your feedback with us; it's invaluable in helping us verify that everything functions correctly outside of our testing environments.
+
+ 
+
+### 0.22.0 - Software Release - 05-19-2024
+
+We're pleased to announce the release of MuteMe version 0.22.0. This update addresses and resolves two OS specific issues, and improves integration with WebEx Enterprise. 
+
+#353 - Windows Firewall Warning
+
+Windows users previously received a warning when installing a new version of the MuteMe app, indicating that the app was trying to access the internet through the firewall. This warning was triggered because the app was listening for a port used to communicate with our Chrome MuteMe extension for Google Meet. We have implemented changes to clarify to Windows that we are not attempting to access an external port, thereby eliminating this warning. We understand this issue prevented some users from updating to the latest version of the app, but it should now be resolved.
+
+#156 - MuteMe Would Only Open Via the Menu Bar on macOS
+
+Previously, the MuteMe app would not open from the macOS Dock or the application screen if it was already running, due to settings associated with the tray icon that we implemented a while ago. We received feedback from users who were unsure how to access the settings since secondary click is disabled on modern Macs. Although we initially instructed users to open the app via the Menu bar, we realized a more user-friendly solution was needed. Now, when users click on the dock icon or attempt to run the app while it is already active, the app window will automatically open, simplifying access and improving usability.
+
+#355 - Support for WebEx Enterprise
+
+We've gained access to WebEx Enterprise—thanks to Cisco! As a result, we've made improvements to the Windows WebEx controller to enhance its integration. Please share your feedback with us; it's invaluable in helping us verify that everything functions correctly outside of our testing environments.
+
+ 
+
+ 
+
+### 0.21.2 - Software Release - 04-22-2024
+
+We're pleased to announce the release of MuteMe version 0.21.2. This update addresses and resolves a memory leak, a platform update, and a new feature. 
+
+#348 - Zoom Controller Memory Leak Resolved
+
+Following reports of a random memory leak potentially impacting the zoom controller, our development team has  implemented a fix. This should improve performance and use much less memory.
+
+#349 - Non-Blocking Update Dialog
+
+The software update dialog box no longer blocks application usage. This enhancement allows for silent or no-intervention software updates, significantly improving your experience by ensuring that update notifications are informative but not a blocking notification. This change also addresses discrepancies between macOS and Windows, offering a unified and improved experience across platforms with high level change logs now provided on both platforms. You should see this change the next time we have a software update. 
+
+#351 - Discord Integration Fix
+
+Discord made some UI/UX changes. We've adjusted our software to accommodate the changes, ensuring that MuteMe's functionality remains consistent and reliable within Discord's ever-evolving interface.
+
+ 
+
+ 
+
+### 0.20.1 - Software Release - 02-28-2024
+
+We're pleased to announce the release of MuteMe version 0.20.1. This update addresses and resolves several bugs that were inadvertently introduced in version 0.20.0.
+
+####
+#347 - General Bug Fixes
+
+The previous version, 0.20.0, introduced a bug affecting the display of dialog boxes, leading to potential cascading crashes across various modules. MuteMe's architecture, which includes segmented modules for functions such as button communication, dialog box creation, operating system controllers, microphone usage detection, among others, were impacted by this issue. The identified bug could have affected performance on certain conferencing platforms and interfered with device firmware updates.
+
+### 0.20.0 - Software Release - 02-26-2024
+
+We are excited to announce the latest release of MuteMe, version 0.20.0, which includes support for  the"New" Microsoft Teams that is currently rolling out to users.  This is a major change please read the documentation on Teams configuration.
+
+####
+#346 - Now Using Teams API
+
+In a recent update, Microsoft Teams rolled out changes in its latest version of Teams that have unfortunately disrupted the seamless integration with MuteMe for mute/unmute functionality. This modification has had a significant impact on other  users as well who are relying on accessibility features, including those using screen reading technologies. We've been working diligently to address these changes and ensure that MuteMe continues to provide the best possible experience for our users. Please update your MuteMe software to the latest version, designed to adapt to these recent changes in Microsoft Teams. This change is currently available for users on paid versions of Microsoft Teams, due to limitations in API support for the free version. We are continuing to fight to have accessibility and therefore support for free users restored. We value your feedback and would appreciate hearing from you. 
+
+ 
+
+### 0.19.1 - Software Release - 01-30-2024
+
+We are excited to announce the latest release of MuteMe, version 0.19.1, which includes support for a new version of Zoom that is currently rolling out to users. 
+
+####
+#345 - Support for Zoom 5.17.5
+
+Zoom put out a new version of their software version 5.17.5 (29101) on January 23, 2024 that broke integration with MuteMe. This update aims to solve that issue. This impacted macOS users primary and it coincided with a update to macOS which caused some confusion regarding what was causing the issue. Please let us know if this solves the issue if you had reported it. 
+
+ 
+
+### 0.19.0 - Software Release - 01-11-2024
+
+We are excited to announce the latest release of MuteMe, version 0.19.0, which includes new Chime support on macOS, improvements, and bug fixes. 
+
+#342 - New Teams on Mac Small Window Fix
+
+On the new version of Microsoft Teams on macOS there was a bug where we could lose control of the mute function when the window was minimized and the small control window was open.
+
+#341 - Bugfix for MacOS Zoom
+
+We had a issue where on a newer version of Zoom the other party could be muted instead of muting the local user. 
+
+#340 - Rebuild mac-audio in Obj-C
+
+Speed, performance and memory improvements to make the MuteMe app lighter. 
+
+#339 - Chime Integration MacOS
+
+We are adding support for Chime on macOS. This is a new feature. 
+
+#334 - Zoom sync stability on Mac
+
+General improvements for macOS for Zoom
+
+#321 - Support New Chime Windows
+
+We are adding support for the new version of Amazon Chime on Windows. This software has been rolled out to most Chime users and we now recommend any users on the older Chime client update to the new version. 
+
+#239 - Improved Discord Integration Windows
+
+General improvements to the Discord controller.
+
+#238 - Improved Discord Integration MacOS
+
+General improvements to the Discord controller.
+
+ 
+
+###
+0.18.3 - Software Release - 11-19-2023
+
+#335 - Secondary Click Support for macOS Menu Bar
+
+In the latest macOS updates, many computers now come with the secondary click function disabled by default. This change affected the accessibility of our application, as right-clicking on the menu bar icon didn't work. To address this, we've introduced a new feature: now, you can access our menu simply by holding the 'control' key and clicking on the microphone icon in the menu bar. This method aligns with common macOS practices and should be familiar to many users and is mentioned in our support articles and in macOS documentation. 
+
+#331 - Improved WebEx Integration on Windows
+
+We've enhanced the precision of our detection algorithms for meeting and mute statuses. This update ensures more accurate detection, reducing false triggers from unrelated events.
+
+#309 - Improved Zoom Integration on macOS
+
+We've enhanced the precision of our detection algorithms for meeting and mute statuses. This update ensures more accurate detection, reducing false triggers from unrelated events.
+
+ 
+
+###
+0.18.1 - Software Release - 10-11-2023
+
+#318 - Support for New Microsoft Teams on macOS
+
+The macOS preview of Microsoft Teams has a new version that is currently available. Our MuteMe app was not compatible with this update. This version is similar to the recent change made on Windows. We plan to support this version as more users transition away from the old Teams version. This update aims to add support for the "New Teams" on macOS
+
+#315 - Notice / Dialog Improvements
+
+Application notifications failed to activate the MuteMe App, causing it to seem frozen when it was actually a dialog box that required attention or dismissal.
+
+#320 - macOS Zoom Improvements
+
+Zoom on macOS sometimes thinks that a meeting is still ongoing right after a meeting ends. These fixes aim to resolve those issues. 
+
+#323 - Chrome Extension Improvements
+
+We removed permissions that we did not need, and are working on making sure that the chrome extension does not drop out. 
+
+#329 - Windows Zoom Improvements
+
+Zoom on Windows sometimes thinks that a meeting is still ongoing right after a meeting ends. These fixes aim to resolve those issues. 
+
+ 
+
+ 
+
+###
+0.17.5 - Software Release - 9-26-2023
+
+#Hotfix - Updating Mic in Use Detection
+
+Mic is use detection had been added a year ago with macOS Monterey and then updated with macOS Ventura, this is a quick fix to improve that feature to work even if you open the app in the middle of the mic already in use. 
+
+#Hotfix - App Closing Bug
+
+We had an issue with customers that were using the MuteMe app with the icon visible in the dock. The app was preventing the shutdown of the computer with this option selected. We also had an issue with customers who were trying to close the app while a Google Meet meeting was running. Both of these issues had to do with how the app was gracefully trying to shut down. Both have been resolved. 
+
+#Hotfix - Change in macOS Exit Icons
+
+This is a UI change that has no impact to user but allows us to gracefully shut the app off. 
+
+###
+0.17.4 - Software Release - 9-24-2023
+(Removed From Distribution Due to App Closing Bug on macOS)
+
+#284 - Adding Controller Crash Recovery 
+
+This is an underlying change to our software which allows various controllers for conferencing applications to be restarted automatically if they should happen to lose lock on the mute status and or crash.
+
+#232 - Add options to reset settings to default
+
+This is a feature added to the application, which allows you to quickly reset all the settings back to defaults. This restores a majority of settings to quickly troubleshoot problems with custom configuration.
+
+#280 -Overhaul OS Mic Controller
+
+Operating system microphone controller, has been sped up by a factor of nearly 50x which makes it much more responsive and much less resource intensive. This is a continuation of work to make the application, less resource, heavy, and be able to diagnose and fix any issues with memory management.
+
+#Hotfixes -Minor Bugs
+
+This version also contains various hot fixes with bugs that were either introduced during the development process of this release, or things that were introduced in the previous releases, including a hot fix for unmuting the operating system microphone, when the application shuts down or is closed. And a hot fix with respect to the application requiring some users to have to reconfigure the app once the app updated.
+
+###
+
+0.16.2 - Software Release - 8-1-2023
+
+####
+
+#299 - New WebEx Controller
+
+This is an updated controller, that uses a much lighter framework and is much more efficient and faster when interacting with both free and commercial versions of Webex. We are hopeful that this fix well resolve some of the issues that customers were experiencing with the enterprise versions of WebEx.
+
+ 
+
+ 
+
+### 0.16.1 - Software Release - 7-9-2023
+
+We are excited to announce the latest release of MuteMe, version 0.16.1, which includes a new feature, improvements, and bug fixes.
+
+#312 - Login Items MacOS Ventura
+
+Resolved the issue where the application would not auto start on macOS
+
+#300 - Opt Out of Performance Data
+
+ 
+
+We value your privacy and strive to provide you the best possible experience while using our hardware and software. We understand the importance of data privacy and have given our users the ability to opt out of sending us performance data starting with software version 0.16.1+ (learn more)
+
+#313 - Removing Feature Flag for Zoom Controller
+
+ 
+
+In our quest to provide a seamless and error-free experience, we implemented a phased introduction of the new Zoom controller functionality to ensure everything was working correctly. However, this approach presented some challenges for certain customers. This is because some corporate networks restricted access to gitlab.com, the service we utilize for controlling feature flags. As a consequence, these restrictions led to synchronization issues within our software which resulted in issues with Zoom. This disables this feature flag function and everyone will have access to the new controller. 
+
+ 
+
+ 
+
+ 
+
+### 0.16.0 - Software Release - 6-27-2023
+
+We are excited to announce the latest release of MuteMe, version 0.16.0, which includes several new features, improvements, and bug fixes.
+
+#304 - Login Items Notification MacOS Ventura
+
+Resolved the issue where the application triggered unwanted login items pop-up on each start on macOS Ventura. Users will no longer encounter this inconvenience when launching the application or restarting their computer.
+
+#303 - Location Services MacOS Ventura
+
+ 
+
+Resolved Mic Indicator Bug on macOS Ventura: Previously, there was a bug where the microphone indicator falsely indicated that the microphone was in use while location services were running on macOS Ventura. This bug has been fixed, and the mic indicator now accurately reflects the microphone's status regardless of the location services activity.
+
+#297 - VID/PID Updates
+
+ 
+
+USB VID and PID Migration: In this release, we have made significant updates to the USB Vendor ID (VID) and Product ID (PID) used for our MuteMe products. We now have our own unique Vendor ID, allowing us to have full control over the USB identifiers associated with our devices. Going forward, all our future products will utilize our own Vendor ID, ensuring consistency and streamlining the identification process.
+
+This update paves the way for enhanced compatibility and seamless integration with our upcoming hardware releases. We are excited to provide a unified and efficient user experience across our MuteMe product line.
+
+ 
+
+#279 - Mac and Windows Zoom Controllers
+
+In this release, we have made significant changes to the Zoom controller feature of MuteMe. This update introduces new and improved functionalities that enhance your control over Zoom meetings and interactions.
+
+Rollout Details: To ensure a smooth and bug-free experience, we have opted for an incremental rollout of the new Zoom controller functionality. Over the next two weeks, all users will receive the update and gain access to the enhanced features. This gradual rollout allows us to closely monitor the performance and address any potential issues that may arise, ensuring a seamless transition for all users.
+
+#291- UI/UX changes
+
+In this release, we have made further improvements to the visual design and user experience of the MuteMe app. The changes aim to create a more polished and intuitive interface for a seamless user experience.
+
+#289 - MS Teams Updates
+
+In this release, we have made significant changes to the MS Teams controller feature of MuteMe. This update introduces new and improved functionalities that enhance your control over MS Teams meetings and interactions.
+
+Rollout Details: To ensure a smooth and bug-free experience, we have opted for an incremental rollout of the new MS Teams controller functionality. Over the next two weeks, all users will receive the update and gain access to the enhanced features. This gradual rollout allows us to closely monitor the performance and address any potential issues that may arise, ensuring a seamless transition for all users.
+
+### 0.15.2 - Software Release - 4-11-2023
+
+We are excited to announce the latest release of MuteMe, version 0.15.0, which includes several new features, improvements, and bug fixes.  Watch this video to learn more about how to setup level 3 support for Google Meet.
+
+ 
+
+#283 - Level 3 Google Meet Support
+
+We have made significant improvements to our software, including the ability to have level 3 mute with Google Meet. Please download the MuteMe chrome extension to get started. With this update, you can now have even greater control over your meeting experience, making it easier to stay productive and focused.
+
+#276 - Dark Mode
+
+We have added a much-requested feature to the desktop application: dark mode. With this update, you can now switch between light and dark modes, depending on your preferences and needs.
+
+#281 - OS Specific Language Changes
+
+We have made changes to the app's language settings, taking into account the different terms used across different operating systems. Since MuteMe is a cross-platform app, we understand the importance of using the correct language and terminology for each OS to ensure our users have the best possible experience.
+
+#287 - Support Tab Messaging Fixed
+
+We have fixed a bug that prevented users from sending messages from the support tab to our customer service team. This issue was due to a backend change, and we have resolved it to ensure that our users can reach out to us whenever they need help.
+
+#286 - Teams Sync Fixed
+
+We have fixed a sync issue with the "New" Teams on Windows. After Teams put out a new version, we made sure that MuteMe stays in sync, so that our users can continue to use our app seamlessly with their preferred collaboration tool.
+
+!86 - Framework Upgrades
+
+We have upgraded our electron, typescript, webpack, and node frameworks to ensure that MuteMe stays up-to-date with the latest technologies, and that our users can benefit from the most robust and secure environment possible. This is going to also help with app performance. 
+
+ 
+
+We hope you enjoy these new features and improvements, and we look forward to continuing to provide you with the best possible experience with MuteMe. As always, if you have any feedback or suggestions, please don't hesitate to reach out to us.
+
+### 0.14.2 - Software Release - 3-12-2023
+
+#275 - Zoom Sync Issue on MacOS Fixed
+
+We have fixed an issue where MuteMe's syncing ability with Zoom on MacOS would sometimes fail when multiple apps were in fullscreen mode. 
+
+#274 - Zoom Screen Sharing Issue on Windows Fixed
+
+We have resolved an issue where Zoom on Windows was not working correctly while sharing the screen. 
+
+#273 - Webex "Mute All Participants" Issue on Windows Fixed
+
+We have fixed a bug where Webex on Windows was sometimes muting all participants during a meeting. 
+
+### 0.14.2 - Software Release - 2-24-2023
+
+ 
+
+#272 - UI/UX Enhancements
+
+This release brings various user interface and user experience enhancements to the MuteMe software. We have made some tweaks to the layout and design, added new features, and improved the overall functionality to provide a better user experience.
+
+#271 - Efficiency Upgrade
+
+This release includes a major upgrade to the MuteMe software's efficiency, improving the speed and performance of the software. The software now runs smoother and faster, enhancing the overall user experience.
+
+#270 - Ventura Mic-In-Use
+
+With this release, we have added support for the macOS Ventura Mic-In-Use feature, enabling you and others to quickly see when your microphone is active while using macOS Ventura.
+
+#262 - UI/UX LowRes Screens
+
+We have optimized the MuteMe software's user interface and user experience for low-resolution screens with this release. The software has a different startup experience that works better for lower res screens. 
+
+ 
+
+ 
+
+### 0.13.1 - Software Release - 12-15-2022
+
+ 
+
+#269 -MS Teams HotFix
+
+This is a hot fix. Due to some changes made by Microsoft on both macOS and Windows, integration with our software was breaking for customers. This is a quick fix to address that issue going forward. 
+
+#266 - MS Teams Full Screen Bug
+
+Users had reported that when the window for Microsoft teams went full screen that they would lose the ability to control mute and unmute functionality for a period of time. 
+
+ 
+
+#228 - MacOS Dock Icon Bug
+
+The update will attempt to fix the macOS dock icon and how it appears in the dock on macOS. This will fix will work for new users we are still working on making a change for existing users. 
+
+ 
+
+#265 - New Mute Sync Service
+
+We are releasing a new more reliable sync service to ensure everything stays in sync. This is a major update to the program and will result in a faster and better overall user experience. 
+
+ 
+
+#259 - Random Crash Fix
+
+Some users had reported that their MuteMe app was closing on its own without user intervention. This update contains general fixes to address that issue and make other minor improvements. 
+
+ 
+
+#258 - Mute Cycle Bug Cleanup
+
+This is some clean up code with respect to previous fixes. 
+
+ 
+
+ 
+
+ 
+
+ 
+
+### 0.12.2 - Software Release - 8-28-2022
+
+#259 - Silent Crash Bug Fixes
+
+Some users had reported that their MuteMe app was closing on its own without user intervention. This update contains general fixes to address that issue and make other minor improvements. 
+
+ 
+
+### 0.12.1 - Software Release - 8-16-2022
+
+#034 - Goto Meeting Level 3 Support
+
+Added Level 3 support for the new GoTo meeting app on both Mac and PC. Special note for users: The GoTo Meeting app does not present mute/unmute controls to our software in the same manner as some other apps  so to control the meeting mute feature we have to bring the window to the foreground and meeting controls will not work if the app is hidden in the dock (mac) or tray (pc). It can however be behind other windows and work just fine.
+
+#251 - Zoom Configuration Notification
+
+Many users miss the initial setup instructions for zoom resulting in a poor user experience. This is a notification to remind users of the simple configuration steps required such as enabling meeting controls and setting the global keyboard shortcut when syncing with zoom. 
+
+#254 - Slack Huddles Hotfix
+
+Simple hotfix for slack huddles which had some user interface work and broke compatibility with newest version. 
+
+#252 - Disabled Audio MS Teams Support
+
+Users had the ability to disable audio when they started a MS Teams meeting. Our software did not know how to account for this situation since audio is disabled and it is  not a "normal" meeting. We added logic to handle this unique case. 
+
+ 
+
+#257 - Smart OS Level Muting
+
+Under Microphone Settings we added an option to disable OS mute/unmute control when a meeting is detected. This feature is enabled by default to improve out of the box compatibility with certain hardware.  Some headsets did not know how to handle both OS level mute and application layer mute at the same time and would cause issues for users. If you wish to be double muted at both the OS and application levels you can uncheck the box under Microphone settings.  Double mute has been known to cause issues with certain hardware. 
+
+ 
+
+#258 - Mute Cycling Fix
+
+Some users continued to experience mute / unmute cycling. This fix aims to resolve that.
+
+ 
+
+### 0.11.3 - Software Release - 7-25-2022
+
+#252 - MS Teams Sync Hotfix
+
+The mid-July release of MS Teams made some changes to their software and these changes are to ensure compatibility.
+
+  
+
+ 
+
+### 0.11.2 - Software Release - Released 7-18-2022
+
+#248 - User Feedback Mechanism
+
+Feedback mechanism for user feedback after 7 & 49 days to better understand user behavior and satisfaction with product. 
+
+#247 - Legacy Device Notification
+
+Ensure customer are aware of device status. Simple change to help identify devices and notify customers of issues. 
+
+ 
+
+### 0.11.1 - Software Release - Released 7-7-2022
+
+#244 - WebEx False Meeting Detection Fix
+
+For some users WebEx meeting detection was being triggered randomly.  This fix aims to address that issue by providing our controller more specific instructions. 
+
+#242 - macOS Memory Leak
+
+Many users on macOS had reported a memory leak that would eventually use more than a few GBs of memory. This fix aims to address that issue. 
+
+#240 - Device Firmware Reporting
+
+This is a behind-the-scenes change but our software wasn't able to properly detect the revision number of the hardware that was connected and although there's no current use eventually we want to be able to see on the logs which device is connected and provide notifications that there are firmware updates available. 
+
+#243 - Bug Fixes to MS Teams Controller
+
+With 0.10.1 a bug was introduced that caused the mute/unmute button on MS teams on windows to cycle. We released additional fixes quickly with version 0.10.3 & 0.11.0 but this improves the controller and attempts to resolves the issues that users are having. This issue is caused by our switch to a new controller for MS Teams that is faster and more robust.  If you continue to experience this issue please contact our support team.  
+
+ 
+
+### 0.11.0 - Software Release - Released 6-27-2022
+
+#230 - Crash Fix MS Teams (macOS)
+
+With 0.10.1 a bug was introduced that caused the new teams controller to lock-on to MS Teams and not disengage which would result in a crash once the lock screen was activated. We have resolved that issue.  
+
+#233 - Built-in Support Tab with Log Upload
+
+This is a new feature that allows you to send a message for support or a feature request directly to our support team from the application. Currently we have a lengthy procedure to pull log files and send them to our team. This will streamline that process and ensure our team had the information they need to help quickly. 
+
+#235 - Fix Discord Sync
+
+Discord had released an update which broke the level three integration this is a hot fix to resolve on macOS. OS Level mute functionality was not impacted.  
+
+#231 - Bug Fixes to MS Teams Controller (Windows)
+
+With 0.10.1 a bug was introduced that caused the mute/unmute button on MS teams on windows to cycle. We released additional fixes quickly with version 0.10.3 but this improves the controller and resolves the issues that users were having. If you continue to experience this issue please contact our support team.  
+
+#236 - Fix Intermittent Mic Detection
+
+With 0.10.1 we introduced Mic Detection that improved the ability to detect when you were in a meeting on both macOS and Windows. This solves some issues with some users reporting intermittent drop outs. 
+
+ 
+
+ 
+
+### 0.10.3 - Software Release - Released 6-6-2022
+
+#234 - Fixing OS Level Mute
+
+With 0.10.2 a bug was introduced that caused issues with OS level mute. This hotfix address that issue. 
+
+ 
+
+#231 - Rapid Flickering Fix MS Teams
+
+With 0.10.1 a bug was introduced that caused the mute/unmute button on MS teams on windows to cycle. This issue impacted a small number users and was therefore difficult to trace. Users should no longer be experiencing this issue as we have made changes to the controller. 
+
+ 
+
+ 
+
+### 0.10.2 - Software Release - Released 6-5-2022
+
+#231 - Mute Icon Flicker Fix MS Teams (testing)
+
+With 0.10.1 a bug was introduced that caused the mute/unmute button on MS teams on windows to cycle. This issue only impacted ~20 users and was therefore difficult to trace. This is a hotfix to hopefully solve that issue. Some general stability improvements as well. If you continue to experience this issue please contact us and send your operational log files after updating to this version and experiencing the issue. 
+
+ 
+
+#229 - Chime Support for Scheduled Meetings 
+
+Our chime integration on Windows was not working as well for scheduled meetings but working well for instant meetings. This change addresses the issue with support for scheduled meetings as well. 
+
+ 
+
+ 
+
+### 0.10.1 - Software Release - Released 5-29-2022
+
+#227 - Improved Teams Controller
+
+Improvements were made the the applet that controls our integration with Microsoft Teams. We have improved the responsiveness and the abilities to quickly detect changes in Mute/Unmute status. 
+
+#226 - Auto-Updater Prompt
+
+Since the application may live in the dock for some users we added a prompt to let you know that the application can be updated. Most updates only take ~15 seconds or less. 
+
+#216 - Intelligent Microphone Detection
+
+We added the ability to detect when a mic is in use vs just a conferencing platform. This detection is faster and more accurate. 
+
+#195 - Full Level 3 Support MS Teams
+
+We now have full level 3 support for MS teams on macOS which increases the responsiveness.
+
+ 
+
+ 
+
+### 0.9.3 - Software Release - Released 4-27-2022
+
+#222 - AutoStart Bug
+
+With version 0.9.2 we went to completely new build scripts that speed up our development and release procedures. This change introduced a bug that would cause MuteMe to not AutoStart for new users. This is a hotfix for that issue. 
+
+#30 - WebEx Level 3 Support for Windows
+
+Added support for WebEx level 3 support on Windows.
+
+ 
+
+ 
+
+### 0.9.2 - Software Release - Released 2-24-2022
+
+#212 - UI/UX Improvements (Platform Information)
+
+General improvements to the UI/UX to make it easier to navigate and find what you are looking for. 
+
+#208 - Dual Device Support Mini
+
+With this update you can now use and MuteMe Mini and Regular device at the same time. Before it was one or the other. 
+
+#205 - Minimized Start
+
+Preference option to start MuteMe App minimized.
+
+#201 - Persistent Microphone View
+
+Microphone is shown in expanded view as some users didn't know that there were additional microphone configuration options. 
+
+#190 - Firmware Updater New Devices
+
+For batch 004+ devices we have added firmware update button that will allow you to send the device into bootloader mode. This then also opens a webpage to give you instructions on how to update your firmware. 
+
+#176 - Signed Update Packages (Windows)
+
+Files within the update package are now also signed. Some users had mentioned that their antivirus program would trip on the updates because the files in updates were not signed on Windows. 
+
+#175 - Turn Off Automatic Updates
+
+Giving users more control to turn off automatic updates. This feature can be useful if a release breaks something or if you like to control your updates yourself. 
+
+#20 - Not in a call color options
+
+Additional options for when you are not in a meeting. Set your own colors or use the same colors you are accustomed to. 
+
+#19 - Remove from Dock (macOS)
+
+Ability to remove MuteMe icon from dock on macOS. 
+
+ 
+
+0.8.3 - Software Release - Released 12-2-2021
+
+ 
+
+- #203: Rapid Flickering Fix on Fast Tap Fixed
+
+- #204: Updated MuteMe Icon "M"
+
+- #206: Teams Stability Improvements with fallback mechanism.
+
+- #214: Support for MuteMe Mini added product ids for production version.
+
+ 
+
+0.8.2 - Software Release
+
+- #6: Teams sync works when pop-out chats are open.
+
+- #169: Zoom & MuteMe mute sync fix
+
+- #177: crash fix when minimized Teams call on Windows.
+
+- #198: Button taps are now being registered when the app starts.
+
+- #188: On Mac, when updating, the app now actually closes & updates
+
+- #189: The app on M1 macs no longer reverts to the Intel version
+
+- #176: Updates on Windows are now signed and should no longer throw antivirus alerts
+
+ 
+
+0.8.1 - Software Release
+
+- Improved Teams Control
+
+- Zoom Meeting Controls Bug Fix
+
+- Controls Mics by Default
+
+- New Dock Icons
+
+ 
+
+0.7.0 - Software Release
+
+- Major Overhaul of Microphone Controller
+
+- Bugfix for Output Devices
+
+- Choose your Microphone
+
+- Multiple Microphone Support
+
+- Toggle Mic from System Tray
+
+- Revisions for Tray Icons
+
+ 
+
+0.6.1 - Software Release
+
+- Discord Support
+
+- Fixes for MS Teams
+
+- Major Performance Improvements
+
+- Worked on Memory Leak (Windows)
+
+- Redesigned Logic Engine
+
+- Added Mic Polling Control
+
+- Updated Node Framework
+
+- Fixed Welcome Screen
+
+- OSX Arm Support (beta)
+
+ 
+
+0.5.1 - Software Release
+
+- Performance Improvements
+
+- Backend Update Server Fixes
+
+- Disabling Hardware Graphics Acceleration
+
+- Changed Installing GIF (windows)
+
+- Disabled Microphone Polling Windows
+
+- 32 Bit Support General Bugfixes
+
+ 
+
+0.5.0 - Software Release
+
+- Added Welcome Screen
+
+- AutoStart on Startup
+
+- Cleaned Up Some Development Code
+
+- Better Error Logging
+
+ 
+
+0.4.2 - Software Release
+
+- General Bugfixes
+
+ 
+
+0.4.1 - Software Release
+
+- Removed Off Option from Sync Options
+
+- Streamlined Codebase
+
+- Fixed App Closing Bug
+
+- Updated Error Reporting
+
+- Fixed MacOs Updating
+
+ 
+
+0.4.0 - Software Release
+
+- General Bugfixes
+
+ 
+
+0.3.0 - Software Release
+
+- Added Skype Controls (MacOS)
+
+- General UI Improvements
+
+- New Sync Settings
+
+- Added Production PIDs and VIDs to support non prototype devices.
+
+- GoToMeeting Support MacOS
+
+- WebEx support for MacOS
+
+ 
+
+0.2.0 - Software Release
+
+- Upgraded Update Server to HTTPS
+
+- Improved Stability for MacOS
+
+- Added Mic Module to react to OS-level changes
+
+- Added Ability to play sound on Mute/Unmute
+
+ 
+
+0.1.2 - Software Release
+
+- Fixed Updater on MacOS
+
+- Improved Device Connect
+
+- Fixed Device Flickering
+
+- App Signing and Notarize (MacOS)
+
+- General Bugfixes
+
+- Device Sleep
+
+- Power Monitoring
+
+ 
+
+0.1.1 - Software Release - First Public Release
+
+- New Tray Icons
+
+- Updated Tray Service
+
+- Close to Tray Support
+
+- General UI improvements
+
+- Various Mute Methods Refactored
+
+- Codebase Improved
+
+- LED Effects
+
+- Persistence Preferences
+
+- Improvements to MS Teams (Windows)
+
+- Initial Services Integrated
+
+ 
+
+0.0.6 - Software Release
+
+- Linux Version - Updated to support MuteMe Mini product firmware.
+
+ 
+
+0.0.5 - Software Release
+
+- Linux Version - Updated to support product firmware.
+
+No matching release entries.
+
+Try a version, an app name or an issue number. Clear the search to see the full history.
+
+Back to downloads ↗
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

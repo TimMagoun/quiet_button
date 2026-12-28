@@ -1,0 +1,332 @@
+Your MuteMe Button Isn't Just for Meetings Anymore | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+← News
+
+The MuteMe journal
+
+# Your MuteMe Button Isn't Just for Meetings Anymore
+
+Oct 08, 2026
+Posted by Mute Me
+
+UpdatesUser Preferences
+
+When we built the first MuteMe, it had one job: show everyone on the call when you were muted. A glowing button, red for muted, green for live. That job is still the heart of what we do. But your day is bigger than your meetings, and the hours between them deserve a button too. That is why we want to talk about our favorite MuteMe+ feature: not-in-meeting actions, the reason your MuteMe is about to become the most useful object on your desk.
+
+"Mute in meetings. Do everything else in between."
+
+The idea behind not-in-meeting actions, part of MuteMe+
+
+## What is MuteMe+
+
+MuteMe+ is a collection of app features for MuteMe device owners. There is no subscription and nothing extra to buy. Connect a supported device and the features unlock. Every device family is included: the original MuteMe, MuteMe Mini, and MuteSync. Devices qualify no matter when you bought them, and the core mute and unmute software stays free for everyone.
+
+There is even some slack built in. If you unplug your device, the MuteMe+ features keep working for up to 30 days. Plug it back in whenever you like and the clock resets.
+
+4 Owner features in MuteMe+
+
+6+ Built-in not-in-meeting actions
+
+5 Custom commands you can save
+
+$0 In subscription fees, ever
+
+## One button, two jobs
+
+Here is how it works. Whenever you are in a meeting, or any app is using your microphone, pressing your MuteMe does exactly what it always has: mute and unmute. Nothing about that changes.
+
+The moment the meeting ends and your mic is free, the same press runs the action you assigned in the app. The button flashes a color you pick for one second, so you always know the action fired. And if you are wondering what happens when you press it mid-call by accident: nothing out of the ordinary. During meetings, the button is a mute button first, always.
+
+## Built-in actions worth assigning
+
+One press, your page
+
+### Open a webpage
+
+Assign any URL and the button opens it in your default browser. The timesheet you fill in three times a day, the project board you live in, the standup notes you update every morning: one press and they are on screen, no tab hunting.
+
+For shared spaces
+
+### Mute your speakers
+
+A colleague walks over to your desk, or you need quiet in an open office: one press mutes your system speakers. You can have them come back automatically the moment a meeting starts or your mic wakes up, and you choose whether they restore to their previous state or to a volume level you set. It is the kind of feature that quietly saves you several times a week.
+
+Show, don't tell
+
+### Take a screenshot
+
+The button triggers your operating system's own capture flow: Snip & Sketch on Windows, the screenshot controls on macOS, or your desktop's screenshot tool on Linux. Grab a region, mark it up, send it on its way.
+
+Small conveniences
+
+### Calculator, emoji, and Copilot
+
+Open the system calculator for quick math, pull up the emoji keyboard for the message you are typing, and on Windows, launch Copilot. None of these are hard to do by hand. They are just faster when the button is already under your thumb.
+
+## Build your own
+
+Beyond the built-ins sits a full command builder. A custom command can run a shell script (bash on Mac and Linux, cmd on Windows), a PowerShell script on Windows, an AppleScript on macOS, or simulate any keyboard shortcut. Steps run in sequence, you can set a delay between them for apps that need a moment to load, and a built-in Test button lets you try the whole chain before it ever touches your button. Save up to five favorites and they stay one click away in My Commands.
+
+Variables make the commands smarter. Drop {{date}}, {{time}}, {{datetime}}, {{clipboard}}, or {{timestamp}} into any step and the app fills in the live value at the moment you press.
+
+If building from scratch sounds like work, start from the preset library instead. There are more than fifteen ready-made commands on every platform: Open Terminal, Lock Screen, Show Desktop, Play/Pause Music, Volume Up and Down, New Browser Tab, plus platform picks like Clipboard History and Task Manager on Windows, Spotlight and Empty Trash on macOS, and Rofi or dmenu app launchers on Linux.
+
+#### Recipe: the walk-away
+
+Someone swings by your desk and you are stepping out for a minute. A two-step custom command handles it: a mute step for your speakers, then a lock step for your screen. On Windows that is the volume mute media key followed by WIN+L. On a Mac, a one-line AppleScript mutes the output, then Cmd+Ctrl+Q locks it up. Add a short delay between steps if you want the mute to land first.
+
+#### Recipe: the morning page
+
+The simplest setup in the whole feature, and somehow the one that sticks. Choose Open Webpage, paste in your timesheet or project board, done. Your workday starts with one press instead of six browser tabs.
+
+#### Recipe: the focus log
+
+For the tinkerers: a one-line shell command like echo "Focus block {{time}}" >> ~/focus.log turns the button into a tiny time tracker. Every press stamps the current time into a file, courtesy of the {{time}} variable.
+
+## Also in MuteMe+
+
+Not-in-meeting actions are the headline, but MuteMe+ ships with three more owner features worth a look once your action is set up.
+
+On screen
+
+### The mute status bar
+
+Your MuteMe sits on your desk, but your eyes are on the screen. The optional status bar puts a small, persistent indicator on your desktop, so you always know whether you are muted or live, even when the device is out of view or you stepped away.
+
+Keyboard first
+
+### Global hotkeys
+
+Set a system-wide hotkey that simulates a MuteMe button press from anywhere, no matter which app is in focus. It was one of the most requested features we have ever shipped.
+
+Compact view
+
+### Micro Mode
+
+Shrink MuteMe down to a small, draggable button view that floats above your other windows, keeping your mute state one glance away. The tray menu returns you to the full app whenever you need it.
+
+## Getting started
+
+Make sure you are running the latest version of the MuteMe app from our download center. Then connect your device, open the app settings, and find not-in-meeting actions under MuteMe+. Pick an action, choose a flash color, and give the button a press outside a meeting to see it work. The status bar, hotkeys, and Micro Mode live in the same place, ready when you are.
+
+Good to know. Available actions depend on your app version, operating system, and configuration. The core mute and unmute software remains free, and features may move into the free app over time as new owner features are added.
+
+## What's next
+
+We are not done. MuteMe Click is coming soon, and we are exploring new ways to connect your button with the rest of the tools on your desk. If there is an action you wish your MuteMe could handle, tell us. Some of the features in this post started as exactly that kind of suggestion.
+
+Download the latest MuteMe app
+
+Thank you for building your workday around our little button. There is more on the way.
+
+The MuteMe Team
+
+## Share this article
+
+Share
+
+Tweet
+
+Pin it
+
+LinkedIn
+
+## Keep reading.
+All articles ↗
+
+More recent
+
+Press. Speak. Keep writing. Meet MuteMe dictation.
+Nov 07, 2026
+
+Earlier
+A New Look for MuteMe.com: What Changed and Why
+Oct 03, 2026
+
+Get the MuteMe app
+
+## Make your next meeting easier.
+
+Find the right installer for your computer, then get your MuteMe ready to go.
+
+Windows ↓
+macOS ↓
+Linux ↓
+
+Setup & support →
+
+From the MuteMe blog
+
+## Ideas for a better workday.
+
+Explore meeting tips, product stories, and new ways to make room for focus.
+
+Explore the blog →
+
+A little less distraction.
+A lot more presence.
+
+## Company
+
+- Home
+
+- About Us
+
+- Order
+
+- Bulk Order
+
+- FAQs
+
+- Download
+
+- Contact Us
+
+- Affiliate Program
+
+## My Account
+
+- My Account
+
+- Login
+
+- Signup
+
+- My Orders
+
+- My Cart
+
+## Legal Policies
+
+- Search
+
+- Privacy Policy
+
+- Refund Policy
+
+- Shipping Policy
+
+- Terms of Service
+
+- Do not sell my personal information
+
+## Need Help? Contact Us
+
+Customer Service Chat (Bottom Right)
+Email us at support@muteme.com
+For bulk orders, email us at orders@muteme.com
+
+© 2026 MuteMe. All rights reserved.
+
+- Facebook
+
+- Twitter
+
+- Instagram
+
+- Youtube
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+LanguageEnglishfrançaisDeutschEspañol
+
+Country / regionAfghanistan (AFN)Åland Islands (EUR)Albania (ALL)Algeria (DZD)Andorra (EUR)Angola (USD)Anguilla (XCD)Antigua & Barbuda (XCD)Argentina (USD)Armenia (AMD)Aruba (AWG)Ascension Island (SHP)Australia (AUD)Austria (EUR)Azerbaijan (AZN)Bahamas (BSD)Bahrain (USD)Bangladesh (BDT)Barbados (BBD)Belarus (USD)Belgium (EUR)Belize (BZD)Benin (XOF)Bermuda (USD)Bhutan (USD)Bolivia (BOB)Bosnia & Herzegovina (BAM)Botswana (BWP)Brazil (USD)British Indian Ocean Territory (USD)British Virgin Islands (USD)Brunei (BND)Bulgaria (EUR)Burkina Faso (XOF)Burundi (BIF)Cambodia (KHR)Cameroon (XAF)Canada (CAD)Cape Verde (CVE)Caribbean Netherlands (USD)Cayman Islands (KYD)Central African Republic (XAF)Chad (XAF)Chile (USD)China (CNY)Christmas Island (AUD)Cocos (Keeling) Islands (AUD)Colombia (USD)Comoros (KMF)Congo - Brazzaville (XAF)Congo - Kinshasa (CDF)Cook Islands (NZD)Costa Rica (CRC)Côte d’Ivoire (XOF)Croatia (EUR)Curaçao (ANG)Cyprus (EUR)Czechia (CZK)Denmark (DKK)Djibouti (DJF)Dominica (XCD)Dominican Republic (DOP)Ecuador (USD)Egypt (EGP)El Salvador (USD)Equatorial Guinea (XAF)Eritrea (USD)Estonia (EUR)Eswatini (USD)Ethiopia (ETB)Falkland Islands (FKP)Faroe Islands (DKK)Fiji (FJD)Finland (EUR)France (EUR)French Guiana (EUR)French Polynesia (XPF)French Southern Territories (EUR)Gabon (XAF)Gambia (GMD)Georgia (USD)Germany (EUR)Ghana (USD)Gibraltar (GBP)Greece (EUR)Greenland (DKK)Grenada (XCD)Guadeloupe (EUR)Guatemala (GTQ)Guernsey (GBP)Guinea (GNF)Guinea-Bissau (XOF)Guyana (GYD)Haiti (USD)Honduras (HNL)Hong Kong SAR (HKD)Hungary (HUF)Iceland (ISK)India (INR)Indonesia (IDR)Iraq (USD)Ireland (EUR)Isle of Man (GBP)Israel (ILS)Italy (EUR)Jamaica (JMD)Japan (JPY)Jersey (GBP)Jordan (USD)Kazakhstan (KZT)Kenya (KES)Kiribati (AUD)Kosovo (EUR)Kuwait (USD)Kyrgyzstan (KGS)Laos (LAK)Latvia (EUR)Lebanon (LBP)Lesotho (USD)Liberia (USD)Libya (USD)Liechtenstein (CHF)Lithuania (EUR)Luxembourg (EUR)Macao SAR (MOP)Madagascar (USD)Malawi (MWK)Malaysia (MYR)Maldives (MVR)Mali (XOF)Malta (EUR)Martinique (EUR)Mauritania (USD)Mauritius (MUR)Mayotte (EUR)Mexico (USD)Moldova (MDL)Monaco (EUR)Mongolia (MNT)Montenegro (EUR)Montserrat (XCD)Morocco (MAD)Mozambique (USD)Myanmar (Burma) (MMK)Namibia (USD)Nauru (AUD)Nepal (NPR)Netherlands (EUR)New Caledonia (XPF)New Zealand (NZD)Nicaragua (NIO)Niger (XOF)Nigeria (NGN)Niue (NZD)Norfolk Island (AUD)North Macedonia (MKD)Norway (USD)Oman (USD)Pakistan (PKR)Palestinian Territories (ILS)Panama (USD)Papua New Guinea (PGK)Paraguay (PYG)Peru (PEN)Philippines (PHP)Pitcairn Islands (NZD)Poland (PLN)Portugal (EUR)Qatar (QAR)Réunion (EUR)Romania (RON)Russia (USD)Rwanda (RWF)Samoa (WST)San Marino (EUR)São Tomé & Príncipe (STD)Saudi Arabia (SAR)Senegal (XOF)Serbia (RSD)Seychelles (USD)Sierra Leone (SLL)Singapore (SGD)Sint Maarten (ANG)Slovakia (EUR)Slovenia (EUR)Solomon Islands (SBD)Somalia (USD)South Africa (USD)South Georgia & South Sandwich Islands (GBP)South Korea (KRW)South Sudan (USD)Spain (EUR)Sri Lanka (LKR)St. Barthélemy (EUR)St. Helena (SHP)St. Kitts & Nevis (XCD)St. Lucia (XCD)St. Martin (EUR)St. Pierre & Miquelon (EUR)St. Vincent & Grenadines (XCD)Sudan (USD)Suriname (USD)Svalbard & Jan Mayen (USD)Sweden (SEK)Switzerland (CHF)Taiwan (TWD)Tajikistan (TJS)Tanzania (TZS)Thailand (THB)Timor-Leste (USD)Togo (XOF)Tokelau (NZD)Tonga (TOP)Trinidad & Tobago (TTD)Tristan da Cunha (GBP)Tunisia (USD)Türkiye (USD)Turkmenistan (USD)Turks & Caicos Islands (USD)Tuvalu (AUD)U.S. Outlying Islands (USD)Uganda (UGX)Ukraine (UAH)United Arab Emirates (AED)United Kingdom (GBP)United States (USD)Uruguay (UYU)Uzbekistan (UZS)Vanuatu (VUV)Vatican City (EUR)Venezuela (USD)Vietnam (VND)Wallis & Futuna (XPF)Western Sahara (MAD)Yemen (YER)Zambia (USD)Zimbabwe (USD)
+
+Update
+
+English
+
+-
+Spanish
+
+-
+German
+
+-
+French
+
+-
+English

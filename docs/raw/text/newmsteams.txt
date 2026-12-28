@@ -1,0 +1,292 @@
+"New" Microsoft Team Configuration | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe · Setup & support
+
+# Set up Microsoft Teams with MuteMe
+
+Use the current desktop integration to control your microphone from MuteMe or Teams, with both showing the same mute state.
+
+Start setup
+Get the MuteMe app
+
+App
+Teams desktop
+
+Platforms
+Windows and macOS
+
+MuteMe app
+0.27.2 or later
+
+Start with the current setup below. MuteMe 0.27.2 and later uses the operating system’s accessibility interfaces for Teams. The older Manage API pairing steps and video are kept at the end for reference; they are not required for the current integration.
+
+Use the current desktop integration
+Enable Teams in MuteMe
+Windows setup
+macOS setup
+Allow MuteMe on your Mac
+Confirm both directions
+Legacy setup: before MuteMe 0.27.2
+Legacy API walkthrough
+About the transition
+
+## Use the current desktop integration
+
+Install the current MuteMe app and use the Microsoft Teams desktop app. MuteMe’s current integration does not require a Teams API token or the old device-pairing workflow, and is intended for both free and paid Teams accounts.
+
+Teams running in a browser is a different client. Do not assume these native integration steps provide two-way sync with a Teams browser tab. Teams Classic is retired; use the current Teams client rather than downgrading MuteMe to keep an obsolete client running.
+
+## Enable Teams in MuteMe
+
+Open MuteMe settings and choose App Sync Settings. If Teams is missing, select Modify, enable it, and return to the integration list. Expand Teams and set Sync Level to Level 3 for two-way mute status. Keep the MuteMe app running.
+
+Select the microphone or headset you use in Teams and configure MuteMe to control the same input. Level 3 reads mute changes made inside Teams as well as sending changes from MuteMe.
+
+## Windows setup
+
+-
+
+### Open the desktop meeting
+
+Start or join a Teams meeting in the desktop app. Keep the meeting window open while you verify detection; an idle Teams chat window is not a meeting.
+
+-
+
+### Check microphone access
+
+Choose the correct microphone in Teams’ audio/device settings. If Teams cannot hear it, check Windows microphone permission for Teams and desktop apps. The native MuteMe integration does not require a blanket permission to access screen content.
+
+-
+
+### Verify detection
+
+In MuteMe’s Teams integration, check whether the meeting is detected. If it is not, restore the meeting window from the taskbar and retest.
+
+## macOS setup
+
+Use the Teams desktop app, join a meeting, and select the same microphone that MuteMe controls. Keep the meeting window open for the first test. If detection is missing, restore the window from the Dock and check the Accessibility permission below.
+
+## Allow MuteMe on your Mac
+
+Use MuteMe’s guided request first. When MuteMe shows macOS Permissions Needed, select Grant Permissions and follow its prompts. MuteMe may restart automatically after Accessibility is granted.
+
+If the guided flow directs you there, or access is still missing, open Apple menu → System Settings → Privacy & Security → Accessibility and enable the installed MuteMe app. If it is missing, use the add button to select it from Applications.
+
+Automation is separate. If MuteMe specifically requests it for a feature you use, follow that prompt. To review a missing or denied request, open Privacy & Security → Automation → MuteMe → System Events. You do not need to enable every entry or grant Screen Recording or Full Disk Access just for this integration. See the macOS permissions guide if access does not persist.
+
+## Confirm both directions
+
+-
+
+### Toggle from MuteMe
+
+In a private test meeting, mute and unmute using your device and check Teams’ microphone button.
+
+-
+
+### Toggle from Teams
+
+Click the microphone button in Teams and check that MuteMe follows. If the device sends changes but does not follow Teams, recheck Level 3.
+
+-
+
+### If sync stops
+
+Confirm MuteMe is running, the device is connected, and the meeting—not only the Teams app—is open. Restore the meeting window, recheck macOS Accessibility if applicable, and restart both apps after updating. Meeting or administrator restrictions may prevent unmuting and cannot be overridden by MuteMe.
+
+## Legacy setup: before MuteMe 0.27.2
+
+View the older Teams API pairing steps
+Historical reference only. Update MuteMe and use the current setup above. The following workflow depends on a Teams version and account that still expose the third-party device API; it is not a fallback guaranteed to work today.
+
+- Connect your MuteMe device and run the older MuteMe app.
+
+- In Teams desktop, open Settings and more → Settings → Privacy → Third-party app API → Manage API.
+
+- Enable the API if the option is available, then join a meeting.
+
+- Press your device and accept the connection request only if it is the MuteMe connection you initiated. Microsoft’s documentation describes a Generate option if an API token is empty.
+
+If Manage API is disabled or missing, contact your organization’s administrator rather than bypassing policy. MuteMe’s earlier API guidance covered paid Teams accounts; it should not be used to describe the current native integration.
+
+## Legacy API walkthrough
+
+Watch the archived pairing video
+This video shows the pre-0.27.2 Teams API workflow. Its menus and pairing steps do not apply to the current native setup.
+
+## About the transition
+
+MuteMe moved to native accessibility-based control so the current integration does not depend on the older Teams device API. For the original announcement, read our Teams integration update.
+
+We're here to help
+
+## Still need a hand?
+
+The best way to contact us is through the Support tab in the MuteMe app. Include your operating system, MuteMe app version, meeting app and what you have already tried.
+
+MuteMe app → Support
+
+Contact support on the website
+
+Browse setup & support
+
+Official reference links
+
+- Microsoft: Teams Classic is no longer available
+
+- Microsoft: third-party device pairing (legacy reference)
+
+- Apple: Accessibility permissions
+
+- Apple: Automation permissions
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

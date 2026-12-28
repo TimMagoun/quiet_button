@@ -1,0 +1,271 @@
+MacOS Accessibility Config | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe · Setup & support
+
+# Give MuteMe the access it needs.
+
+Start with the permission prompt in the MuteMe app. Accessibility and Automation are requested for specific enabled features, so your setup may not need both.
+
+Start setup
+Get the MuteMe app
+
+Start here
+MuteMe’s permission prompt
+
+Manual settings
+Privacy & Security
+
+After new Accessibility access
+Allow the app to restart
+
+You do not need to enable every privacy category. Grant the access requested for the MuteMe features you use. Your meeting app’s microphone access is a separate permission for capturing call audio.
+
+Let MuteMe guide the setup
+Accessibility: control supported desktop apps
+Automation: only when a feature asks
+Keep other permissions separate
+If access is still blocked
+Using an older macOS version?
+
+## Let MuteMe guide the setup
+
+-
+
+### Enable the feature you want to use
+
+Configure your meeting integration in App Sync Settings or enable the MuteMe+ action you need. MuteMe checks for required permissions shortly after starting and when relevant features are enabled. A prompt appears only when required access is missing.
+
+-
+
+### Choose Grant Permissions
+
+When macOS Permissions Needed appears, choose Grant Permissions. Follow the listed Accessibility step first, if shown. If the enabled feature also requires Automation — System Events, follow that request next. Not Now defers setup; the affected feature may not work until access is granted.
+
+-
+
+### Allow the restart when requested
+
+After new Accessibility access is granted, MuteMe restarts automatically to apply it. An Automation-only grant can complete without a restart. Reopen your meeting and check mute control after setup finishes.
+
+## Accessibility: control supported desktop apps
+
+MuteMe uses Accessibility for supported native meeting-app button control and some MuteMe+ actions. Microphone-only control, the OBS connection and browser integration do not by themselves require it.
+
+In 0.29.6, native Slack huddle sync uses Accessibility. MuteMe+ Dictation also uses it to send the macOS Dictation shortcut or automatically paste a local Whisper transcript. If you use local Whisper with automatic paste turned off, you can copy the transcript to the clipboard and paste it yourself.
+
+-
+
+### Open the macOS permission panel
+
+If access was declined or the prompt cannot finish, open Apple menu → System Settings → Privacy & Security → Accessibility.
+
+-
+
+### Allow the MuteMe app
+
+Enable MuteMe in the list. Older installations may show MuteMe-Client. If it is missing, use the Add button to select the installed MuteMe application. Approve any macOS authentication request, then return to MuteMe and let its permission flow finish.
+
+## Automation: only when a feature asks
+
+Some MuteMe+ actions use System Events, such as certain keyboard shortcuts, screenshots or custom scripts. For these actions, MuteMe may request permission to control System Events. Allow that request if you intend to use the feature.
+
+The 0.29.6 permission flow can also request System Events access for Slack App Sync. Follow the named request shown by MuteMe rather than enabling unrelated privacy permissions.
+
+If you previously declined it, open System Settings → Privacy & Security → Automation and review MuteMe’s requested access to System Events. Grant the named access; there is no need to select every app or service in the list.
+
+If System Events is not listed, return to the enabled feature and MuteMe’s permission prompt so it can make the request. Accessibility for a supported meeting app does not automatically mean System Events Automation is also required.
+
+## Keep other permissions separate
+
+-
+Microphone: your calling app or browser needs permission to capture call audio. In 0.29.6, MuteMe itself also requests microphone access when you use local Whisper Dictation. If you declined it, open System Settings → Privacy & Security → Microphone and allow MuteMe. This permission is for recording dictation; ordinary mute synchronization does not require MuteMe to record your voice. If you choose built-in macOS Dictation instead, follow macOS’s Dictation setup and prompts. For call-audio problems, check the calling app’s entry.
+
+-
+Camera and Screen Recording: follow the calling app’s requests when you use video or screen sharing. These are not blanket requirements for MuteMe mute synchronization.
+
+-
+Full Disk Access and removable volumes: these are not general meeting-sync setup steps. Follow the separate instructions for a specific maintenance or firmware task if it requires them.
+
+## If access is still blocked
+
+Check that you enabled the installed copy of MuteMe and completed the restart after Accessibility access changed. Return to App Sync Settings and test the intended integration in a private call.
+
+On a managed Mac, your organization may control privacy permissions. If a switch is unavailable or a policy prevents the grant, ask your IT administrator to review the requested permission instead of changing unrelated settings.
+
+## Using an older macOS version?
+
+See the original 2021 permission screenshots
+These historical screenshots use System Preferences → Security & Privacy → Privacy and the older MuteMe-Client name. Current macOS uses System Settings. They show where the two permissions lived, not a requirement to enable both for every feature.
+
+Accessibility in the older Security & Privacy panel.System Events Automation in the older panel; grant it only when your enabled feature requests it.
+
+We're here to help
+
+## Still need a hand?
+
+The best way to contact us is through the Support tab in the MuteMe app. Include your operating system, MuteMe app version, meeting app and what you have already tried.
+
+MuteMe app → Support
+
+Contact support on the website
+
+Browse setup & support
+
+Official reference links
+
+- Apple: allow accessibility apps to access your Mac
+
+- Apple: allow apps to control other apps on Mac
+
+- Apple: control access to the microphone
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

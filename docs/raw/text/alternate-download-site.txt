@@ -1,0 +1,258 @@
+Alternate Download Site | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe software
+
+# Alternate downloads
+
+Another way to get MuteMe. Choose the installer for your computer using these direct download links.
+
+- Downloads
+
+- Release notes
+
+- Alternate downloads
+
+- Enterprise MSI
+
+- App terms
+
+- App EULA
+
+Having trouble with the regular download?
+These direct download links are an alternative when MuteMe.com or MuteMe.io is blocked on your network. The automatic update service may also be affected, so you may need to download and install updates manually.
+
+Choose the computer you’ll use with MuteMe.
+
+Desktop appv0.29.6
+
+## macOS
+
+macOS 12 Monterey or later
+
+### Apple Silicon
+
+For Macs with an Apple Silicon chip, including M1, M2, M3 and M4.
+
+Download for Apple Silicon
+
+### Intel
+
+For Macs with an Intel processor.
+
+Download for Intel
+
+Not sure which chip you have? Open the Apple menu → About This Mac to check.
+
+Desktop appv0.29.6
+
+## Windows
+
+Windows 10 or Windows 11
+
+### EXE For most users
+
+The standard installer for your user profile. Download it, then double-click to install.
+
+Download EXE installer
+
+### MSI For IT teams
+
+For managed deployments through Group Policy, SCCM or Intune, with silent installation support.
+
+MSI version 0.29.6
+
+Download MSI installer
+
+MSI requires administrative rights. Read the deployment guide.
+
+Desktop appv0.29.6
+
+## Linux
+
+Linux production release · x64 DEB/RPM for Ubuntu, Debian, Fedora and other compatible distributions. Install this package to move from beta to production or upgrade an older Linux build. See the Linux setup guide for requirements and in-app updates.
+
+### DEB Debian / Ubuntu
+
+For Ubuntu, Linux Mint, Debian and other APT-based distributions.
+
+Download DEB package
+
+### RPM Red Hat / Fedora
+
+For Fedora, CentOS, openSUSE and other RPM-based distributions.
+
+Download RPM package
+
+Choose the package format your distribution uses. See the installation commands below.
+
+After downloading
+
+## Install your Linux package.
+
+Use Software Center for a DEB package or your distribution’s package tools, such as DNF for RPM. You can also run the matching command from the folder containing your download.
+
+### DEB installation
+sudo dpkg -i "muteme-muteme-client_0.29.6_amd64.deb"
+
+### RPM installation
+sudo rpm -i "muteme-muteme-client-0.29.6-1.x86_64.rpm"
+
+Need a hand?
+
+## Help is close by.
+
+For app or device issues, we recommend the Support tab in the MuteMe app. You can also use the site’s chat bot to ask for help or let us know whether this guide resolved your issue.
+Device setup guide ↗
+
+App Terms of ServiceApp EULA
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

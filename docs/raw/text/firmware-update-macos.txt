@@ -1,0 +1,214 @@
+Firmware Update MacOS | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe · Setup & support
+
+# Legacy MuteMe firmware on macOS.
+
+Retained instructions for a specific early device batch. Read the batch restriction before downloading or running a tool.
+
+Check your device batch
+Current firmware guide
+
+Device family
+Original MuteMe · Batch 001–003 only
+
+Use case
+Troubleshooting an affected legacy device
+
+LEGACY DEVICES ONLY — BATCH 001–003. These instructions apply only to legacy MuteMe devices from batches 001–003 (the batch number is printed on the bottom of the device). We do not recommend this firmware update — it is intended only for older batch 001–003 devices that are experiencing issues. Do not use these instructions with modern MuteMe devices (Batch 004 and later), MuteSync devices, or MuteMe Mini devices.
+
+Before you start
+Update your firmware
+Next steps
+
+## Before you start
+
+This support article is for Mac users who need to update the firmware on a legacy MuteMe device from batch 001–003. If you are on Windows, follow the Windows firmware update instructions instead.
+
+The update disables the transition flash that was on by default (the slight flash when pressing and releasing the button). It can be enabled again at a later time, pending changes made to the software. The update also resolves the rotating RGB LEDs that were on by default — they now turn off after 10 seconds if the device is not connected with the software.
+
+- You have a legacy MuteMe device from batch 001–003 — check the batch number on the bottom of the device.
+
+- If your device is working well with the first firmware, do not proceed to download the older firmware.
+
+## Update your firmware
+
+-
+Open Terminal. Press Command + Spacebar, type terminal.app (without the quotation marks), and open it under Applications.
+
+-
+Download the updating script, make it executable, and run it. Copy and paste the following into your terminal, pressing Enter after each line:
+curl -o MuteMeFlash.sh 'https://cdn.shopify.com/s/files/1/0522/8127/8617/files/MuteMeFlash.sh?v=1656664693'
+chmod +x MuteMeFlash.sh
+bash MuteMeFlash.sh
+
+-
+Follow the on-screen instructions. When the update finishes, your device is running the latest legacy firmware.
+
+## Next steps
+
+If the update does not resolve your issue, contact us through the Support tab in the MuteMe app.
+
+Last Updated: 4:40 PM - PDT - October 1, 2026
+
+We’re here to help
+
+## Still need a hand?
+
+The best way to contact us is through the Support tab in the MuteMe app. Include your device, operating system, app version and what you have already tried.
+
+MuteMe app → Support
+
+Contact support on the website
+Browse setup & support
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

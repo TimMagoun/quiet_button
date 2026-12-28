@@ -1,0 +1,327 @@
+The Microsoft Teams API Is Going Away. MuteMe Isn't. | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+← News
+
+The MuteMe journal
+
+# The Microsoft Teams API Is Going Away. MuteMe Isn't.
+
+Jun 11, 2026
+Posted by Mute Me
+
+We have important news to share with our Microsoft Teams users. After extensive conversations with Microsoft and careful analysis of their deprecation timeline, we want to give you a clear picture of what's happening and how we're responding.
+
+What's happening: Microsoft is deprecating the local third-party device API that MuteMe and other hardware devices use to integrate with Microsoft Teams. This API is being turned off in summer 2026.
+
+## The Background: How We Got Here
+
+In early 2024, Microsoft introduced a new local API in the "new" Teams client to support third-party hardware integrations. The API was publicly documented and was used to power Microsoft's official Teams integration for the Stream Deck, which quickly became one of the most popular apps in the Stream Deck store.
+
+Around the same time, Microsoft removed the accessibility methods that many third-party products, including MuteMe, had relied on for Teams integration. This effectively forced developers to migrate to the new API if they wanted to continue providing Teams controls to their customers. From our perspective, Microsoft's actions clearly signaled that the API was the intended path forward for hardware integrations.
+
+We raised concerns with Microsoft about the accessibility changes, and many of our customers also contacted Microsoft to explain how important accessibility support was for their workflows.
+
+The API itself was discoverable, stable, and intentionally designed for third-party integrations. It behaved like a supported platform interface and was actively being used by a wide range of projects and hardware vendors to integrate with Teams.
+
+"The API was publicly documented and designed for third-party integrations. From a developer's perspective, it behaved like a supported platform interface and became a natural integration point for hardware and software projects."
+
+— Our team, on the discovery of the Teams API
+
+## Microsoft's Position
+
+Microsoft has stated that they are deprecating this API for two main reasons:
+
+Security Concerns
+
+Low Usage Numbers
+
+According to Microsoft, the API only had around 11,000 monthly active users across the entire ecosystem—well under 1% of Teams' 300+ million users. Based on their telemetry, they felt the API did not meet their security standards and that rebuilding it would not be worthwhile given the limited adoption.
+
+Our perspective: We believe these usage numbers may be incomplete. Our own data suggests significantly higher usage among users of physical mute buttons and similar devices. However, regardless of the exact figures, Microsoft's decision stands.
+
+## What This Means for MuteMe Users
+
+If you use MuteMe with Microsoft Teams, you may have already noticed some instability or intermittent issues. This is because Microsoft has already stopped supporting the API, and it will be completely turned off this summer.
+
+Without a working API, the direct integration between MuteMe hardware and Teams will no longer function as it currently does. This affects:
+
+-
+Real-time mute state synchronization — Your MuteMe will no longer automatically reflect your Teams mute state
+
+-
+Physical button control — Pressing your MuteMe may not control Teams mute as expected
+
+-
+LED status indicators — The visual feedback showing your meeting status may become unreliable
+
+## The Fix Is on the Way
+
+We want to be clear: we have a solution in development. While Microsoft is removing this particular API, we are working on an alternative integration method that will restore full functionality for our Teams users.
+
+Good news: We have a fix in the works and expect to release an update soon. We're committed to maintaining our Teams integration and are actively working on a replacement solution.
+
+## Our Approach
+
+We'll be honest—we're going to miss this integration. Having a single, unified method to work with Teams on both macOS and Windows made development simpler and the user experience seamless. Unfortunately, without a supported local API, we now need to take a different path.
+
+Going forward, we will need two dedicated controllers for Teams—one for Windows and one for macOS—similar to how we did things before this API existed. It's not ideal, but it will allow us to provide reliable integration using officially supported methods.
+
+###
+Seemless Integration
+
+Using our new integration method, you won't have to worry about your configuration settings in teams, or integration breaking with the next Teams update.
+
+###
+Works with Free Teams
+
+Unlike the deprecated API which only worked with paid Teams licenses, our new approach will work with the free version of Microsoft Teams as well.
+
+###
+Easy Enterprise Deployment
+
+The new integration method will make it easier for organizations to deploy and manage MuteMe with Microsoft Teams across their infrastructure.
+
+## Timeline
+
+Here's what we're looking at:
+
+Now
+Microsoft has deprecated the API. Existing functionality may be intermittent or degraded.
+
+Summer 2026
+Microsoft officially turns off the API. Current integration will stop working completely.
+
+Coming Soon
+MuteMe releases update with new Teams integration method. Full functionality restored.
+
+What you can do now: Continue using MuteMe as normal. We'll notify you as soon as the update is available. In the meantime, if you experience any issues with your Teams integration, please reach out to our support team.
+
+## We Hear You
+
+We know this is frustrating. Physical mute buttons and hardware integrations are not "nice-to-have" accessories for many of our users—they are essential tools for focused work, accessibility needs, and efficient meeting management.
+
+We share your frustration with this decision. We believe Microsoft may be underestimating the real-world impact of removing this capability. However, rather than fighting a battle we cannot win, we're focusing our energy on building a better solution.
+
+"These aren't just 'enthusiast' setups. For a lot of users, especially in focused work environments or accessibility scenarios, a physical control is meaningfully different from a keyboard shortcut or UI interaction."
+
+— Why this matters
+
+We want to thank everyone who has reached out to us about this issue, shared their stories, and provided feedback. Your voices matter, and we take them seriously.
+
+## Stay Updated
+
+We'll keep this page updated as we have more information. If you have questions or concerns, please don't hesitate to reach out to our support team.
+
+Contact Support
+
+Questions about your specific setup? Check our FAQs or contact us directly.
+
+## Share this article
+
+Share
+
+Tweet
+
+Pin it
+
+LinkedIn
+
+## Keep reading.
+All articles ↗
+
+More recent
+
+Ding Dong, Chime Is Gone
+Jul 02, 2026
+
+Earlier
+Your Intel Mac Has a Few Good Years Left
+Jun 06, 2026
+
+Get the MuteMe app
+
+## Make your next meeting easier.
+
+Find the right installer for your computer, then get your MuteMe ready to go.
+
+Windows ↓
+macOS ↓
+Linux ↓
+
+Setup & support →
+
+From the MuteMe blog
+
+## Ideas for a better workday.
+
+Explore meeting tips, product stories, and new ways to make room for focus.
+
+Explore the blog →
+
+A little less distraction.
+A lot more presence.
+
+## Company
+
+- Home
+
+- About Us
+
+- Order
+
+- Bulk Order
+
+- FAQs
+
+- Download
+
+- Contact Us
+
+- Affiliate Program
+
+## My Account
+
+- My Account
+
+- Login
+
+- Signup
+
+- My Orders
+
+- My Cart
+
+## Legal Policies
+
+- Search
+
+- Privacy Policy
+
+- Refund Policy
+
+- Shipping Policy
+
+- Terms of Service
+
+- Do not sell my personal information
+
+## Need Help? Contact Us
+
+Customer Service Chat (Bottom Right)
+Email us at support@muteme.com
+For bulk orders, email us at orders@muteme.com
+
+© 2026 MuteMe. All rights reserved.
+
+- Facebook
+
+- Twitter
+
+- Instagram
+
+- Youtube
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+LanguageEnglishfrançaisDeutschEspañol
+
+Country / regionAfghanistan (AFN)Åland Islands (EUR)Albania (ALL)Algeria (DZD)Andorra (EUR)Angola (USD)Anguilla (XCD)Antigua & Barbuda (XCD)Argentina (USD)Armenia (AMD)Aruba (AWG)Ascension Island (SHP)Australia (AUD)Austria (EUR)Azerbaijan (AZN)Bahamas (BSD)Bahrain (USD)Bangladesh (BDT)Barbados (BBD)Belarus (USD)Belgium (EUR)Belize (BZD)Benin (XOF)Bermuda (USD)Bhutan (USD)Bolivia (BOB)Bosnia & Herzegovina (BAM)Botswana (BWP)Brazil (USD)British Indian Ocean Territory (USD)British Virgin Islands (USD)Brunei (BND)Bulgaria (EUR)Burkina Faso (XOF)Burundi (BIF)Cambodia (KHR)Cameroon (XAF)Canada (CAD)Cape Verde (CVE)Caribbean Netherlands (USD)Cayman Islands (KYD)Central African Republic (XAF)Chad (XAF)Chile (USD)China (CNY)Christmas Island (AUD)Cocos (Keeling) Islands (AUD)Colombia (USD)Comoros (KMF)Congo - Brazzaville (XAF)Congo - Kinshasa (CDF)Cook Islands (NZD)Costa Rica (CRC)Côte d’Ivoire (XOF)Croatia (EUR)Curaçao (ANG)Cyprus (EUR)Czechia (CZK)Denmark (DKK)Djibouti (DJF)Dominica (XCD)Dominican Republic (DOP)Ecuador (USD)Egypt (EGP)El Salvador (USD)Equatorial Guinea (XAF)Eritrea (USD)Estonia (EUR)Eswatini (USD)Ethiopia (ETB)Falkland Islands (FKP)Faroe Islands (DKK)Fiji (FJD)Finland (EUR)France (EUR)French Guiana (EUR)French Polynesia (XPF)French Southern Territories (EUR)Gabon (XAF)Gambia (GMD)Georgia (USD)Germany (EUR)Ghana (USD)Gibraltar (GBP)Greece (EUR)Greenland (DKK)Grenada (XCD)Guadeloupe (EUR)Guatemala (GTQ)Guernsey (GBP)Guinea (GNF)Guinea-Bissau (XOF)Guyana (GYD)Haiti (USD)Honduras (HNL)Hong Kong SAR (HKD)Hungary (HUF)Iceland (ISK)India (INR)Indonesia (IDR)Iraq (USD)Ireland (EUR)Isle of Man (GBP)Israel (ILS)Italy (EUR)Jamaica (JMD)Japan (JPY)Jersey (GBP)Jordan (USD)Kazakhstan (KZT)Kenya (KES)Kiribati (AUD)Kosovo (EUR)Kuwait (USD)Kyrgyzstan (KGS)Laos (LAK)Latvia (EUR)Lebanon (LBP)Lesotho (USD)Liberia (USD)Libya (USD)Liechtenstein (CHF)Lithuania (EUR)Luxembourg (EUR)Macao SAR (MOP)Madagascar (USD)Malawi (MWK)Malaysia (MYR)Maldives (MVR)Mali (XOF)Malta (EUR)Martinique (EUR)Mauritania (USD)Mauritius (MUR)Mayotte (EUR)Mexico (USD)Moldova (MDL)Monaco (EUR)Mongolia (MNT)Montenegro (EUR)Montserrat (XCD)Morocco (MAD)Mozambique (USD)Myanmar (Burma) (MMK)Namibia (USD)Nauru (AUD)Nepal (NPR)Netherlands (EUR)New Caledonia (XPF)New Zealand (NZD)Nicaragua (NIO)Niger (XOF)Nigeria (NGN)Niue (NZD)Norfolk Island (AUD)North Macedonia (MKD)Norway (USD)Oman (USD)Pakistan (PKR)Palestinian Territories (ILS)Panama (USD)Papua New Guinea (PGK)Paraguay (PYG)Peru (PEN)Philippines (PHP)Pitcairn Islands (NZD)Poland (PLN)Portugal (EUR)Qatar (QAR)Réunion (EUR)Romania (RON)Russia (USD)Rwanda (RWF)Samoa (WST)San Marino (EUR)São Tomé & Príncipe (STD)Saudi Arabia (SAR)Senegal (XOF)Serbia (RSD)Seychelles (USD)Sierra Leone (SLL)Singapore (SGD)Sint Maarten (ANG)Slovakia (EUR)Slovenia (EUR)Solomon Islands (SBD)Somalia (USD)South Africa (USD)South Georgia & South Sandwich Islands (GBP)South Korea (KRW)South Sudan (USD)Spain (EUR)Sri Lanka (LKR)St. Barthélemy (EUR)St. Helena (SHP)St. Kitts & Nevis (XCD)St. Lucia (XCD)St. Martin (EUR)St. Pierre & Miquelon (EUR)St. Vincent & Grenadines (XCD)Sudan (USD)Suriname (USD)Svalbard & Jan Mayen (USD)Sweden (SEK)Switzerland (CHF)Taiwan (TWD)Tajikistan (TJS)Tanzania (TZS)Thailand (THB)Timor-Leste (USD)Togo (XOF)Tokelau (NZD)Tonga (TOP)Trinidad & Tobago (TTD)Tristan da Cunha (GBP)Tunisia (USD)Türkiye (USD)Turkmenistan (USD)Turks & Caicos Islands (USD)Tuvalu (AUD)U.S. Outlying Islands (USD)Uganda (UGX)Ukraine (UAH)United Arab Emirates (AED)United Kingdom (GBP)United States (USD)Uruguay (UYU)Uzbekistan (UZS)Vanuatu (VUV)Vatican City (EUR)Venezuela (USD)Vietnam (VND)Wallis & Futuna (XPF)Western Sahara (MAD)Yemen (YER)Zambia (USD)Zimbabwe (USD)
+
+Update
+
+English
+
+-
+Spanish
+
+-
+German
+
+-
+French
+
+-
+English

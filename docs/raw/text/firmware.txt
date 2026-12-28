@@ -1,0 +1,359 @@
+Device Firmware Updates | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe support / Device firmware
+
+# Device firmware.
+Made straightforward.
+
+The right firmware. A clear way forward. Find the file for your MuteMe or Mini, then follow the steps to update, recover or reset your device.
+
+Find your firmware ↓See the update steps ↗
+
+Looking for a software update? Get the MuteMe app.
+
+## Start with your device.
+
+Match your model before choosing a firmware file.
+
+Original / Batches 004–009
+
+### MuteMe
+
+Find the batch number on the bottom of your device.
+
+↗
+
+Mini / Batches 1 & 2
+
+### MuteMe Mini
+
+Choose the file that matches your USB-A or USB-C connector.
+
+↗
+
+An earlier MuteMe? Batches 001–003 use the legacy guides.
+
+Using MuteSync? Read the MuteSync firmware guidance.
+
+The update process
+
+## Three steps.
+One ready device.
+
+For MuteMe Original batch 004 and later, and Mini. Match your device to one of the files listed below before you begin.
+
+-
+01
+
+### Match your hardware.
+
+Check the batch number on the bottom of your MuteMe. For Mini batches 1 and 2, also check whether you have USB-A or USB-C. Choose the matching firmware below.
+
+-
+02
+
+### Enter update mode.
+
+In the MuteMe app, open Settings → Tools, click the firmware update button and accept the prompt to enter bootloader mode. Your device appears as MuteMeBoot.
+
+Or use the browser tool ↗
+
+-
+03
+
+### Save directly to the device.
+
+Right-click the matching firmware link and choose “Save Link As.” Save the file directly to the MuteMeBoot USB device. Avoid saving to your computer first to prevent corruption, especially on macOS.
+
+!
+MuteMeBoot is for firmware only. It is not a real USB drive. Do not save any other files to it. Entered update mode by accident? If you don't need to update, simply unplug and re-plug your device to continue using it.
+
+Before you choose a file
+
+## Two USB options.
+The same simple control.
+
+Recommended for most users
+
+### High speed
+
+Tested, reliable performance for most setups.
+
+For extended setups
+
+### Long range / Low speed
+
+For longer cable runs, extended hubs or daisy-chained setups.
+
+Firmware library / Original
+
+## MuteMe firmware.
+
+Match the batch number on the bottom of your device. Each card contains the two firmware options for that batch.
+
+MuteMe Original
+
+### Batch 004
+
+.hex firmware · Match your batch exactly
+
+High speedLong range
+
+MuteMe Original
+
+### Batch 005
+
+.hex firmware · Match your batch exactly
+
+High speedLong range
+
+MuteMe Original
+
+### Batch 006
+
+.hex firmware · Match your batch exactly
+
+High speedLong range
+
+MuteMe Original
+
+### Batch 007
+
+.hex firmware · Match your batch exactly
+
+High speedLong range
+
+MuteMe Original
+
+### Batch 008
+
+.hex firmware · Match your batch exactly
+
+High speedLong range
+
+MuteMe Original
+
+### Batch 009
+
+.hex firmware · Match your batch exactly
+
+High speedLong range
+
+Don't see your batch? Check the legacy guides or contact support before choosing a different file.
+
+Firmware library / Mini
+
+## Small device.
+Exact match.
+
+For MuteMe Mini batches 1 & 2. Match the physical USB connector on your device to the card below.
+
+MuteMe Mini
+
+### USB-A
+
+Batches 1 & 2 · .hex firmware
+
+High speedLong range
+
+MuteMe Mini
+
+### USB-C
+
+Batches 1 & 2 · .hex firmware
+
+High speedLong range
+
+An alternative to the app
+
+## Your browser.
+Your update tool.
+
+Put your MuteMe into bootloader mode without installing our software. Useful on another computer, or if you are having trouble with the standard process.
+
+Desktop Chrome or Edge only. This tool prepares the device for an update; you still need to save the correct firmware file to MuteMeBoot.
+
+Close the MuteMe app first. Running both at the same time may prevent one or both from connecting to your device.
+
+Device connectionUSB / WebHID
+
+Connect to DeviceTest LEDsEnter Bootloader
+
+Status: Not Connected
+
+Connect your device, optionally test the LEDs, then enter bootloader mode when you're ready to update.
+
+Back to the update steps ↑
+
+For the early originals
+
+## Batches 001–003.
+
+Use the legacy instructions for your operating system. These guides do not apply to batch 004 and later, MuteMe Mini or MuteSync.
+
+macOS update guide↗Windows update guide↗Early macOS device issues↗Early Windows device issues↗
+
+Here when you need us
+
+## Let's get you connected.
+
+The best way to reach us is through the Support tab in the MuteMe app. You can also use the chat bot on our website. Your feedback helps us improve these guides.
+
+MuteMe app → Support
+
+Browse setup & support ↗
+
+We update this page when new firmware becomes available.
+
+Last Updated: 4:40 PM - PDT - October 1, 2026
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

@@ -1,0 +1,346 @@
+MuteMe is a Hit! New Product Launch, Customization for All, and More! | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+← News
+
+The MuteMe journal
+
+# New Product Peek, Customization for All, Bug Fixes and More!
+
+Aug 27, 2021
+Posted by Handeep Kaur
+
+CustomizationIndividual CustomizationNew ProductStaplesSurvey
+
+Hello MuteMe champions,
+
+It’s been a little over a month since our last update. We’ve been busy:
+
+- Talking to customers from all over the world about making MuteMe better
+
+- Tracking down packages globally and shipping out orders
+
+- Identifying bugs and implementing software fixes (more on that below)
+
+Thanks to everyone around the globe for being a champion of our startup!
+
+Here’s what's new (for details on each topic, see below):
+
+- Inventory - We're back in stock!
+
+- Custom Engraving - Now offering text engraving on individual orders and continue to offer deals on bulk orders 
+
+- New Product - Introducing the MuteMe Mini. Get on the early email list!  
+
+- Business - MuteMe is growing world-wide and now sold at Staples!
+
+-
+New Software Update - Performance improvements w/ 2-week cadence
+
+-
+Survey - Review MuteMe and get on the MuteMe Mini early email list 
+
+- Where we Need Help - Looking for software engineers to join our startup
+
+- Shipping - A promise to resolve all remaining shipping issues (see below)
+
+Inventory
+
+- MuteMe is back in stock for the first time since we started this journey
+
+- We have a limited number of devices now in stock
+
+- Place your order at www.muteme.com/order
+
+Custom Engraving
+
+- Individual Orders: We are now offering custom text engravings for an additional $10
+
+- Order your custom MuteMe at www.muteme.com/order 
+
+- Bulk Orders: For companies who are looking to provide these for their team members and customers, please reach out to orders@muteme.com for a custom quote
+
+New Product Peek!
+
+- In line with our vision of enabling work from anywhere, we are getting ready to release a complimentary product to the MuteMe call the MuteMe Mini
+
+- The MuteMe Mini is an ultra small version of the MuteMe, uses a more advanced chip for better connectivity, is super small, and will be more robust. We are looking for feedback and support.
+
+- The MuteMe Mini has been on our CFO's (Tye) wish list since we launched our original button and he has been using a prototype version for about a month now. He absolutely loves it and we think you will too. Pictures coming soon!
+
+- If you’re interested in getting the best early backer deal and insider information on the MuteMe Mini, please sign-up (enter your email in the feedback survey).
+
+Business Update
+
+- MuteMe is a hit! We have now shipped 16,148 devices to backers, supporters, customers, wholesalers, retailers and enterprise partners.
+
+- We are now in all 1000+ Staples locations across the United States.
+
+- MuteMe is used in 63 countries across the globe. We would never have expected to reach such a broad audience of folks that believe work from anywhere is the future.
+
+- We have the broadest demographic of users ranging from teenage gamers to second career veterans; this highlights the need for tools that enable learning/play/work from anywhere.
+
+New Software Update v0.6.1 (released 8/16) Includes:
+
+- Performance improvements to reduce system resource usage.
+
+- Improved memory allocation on WindowsOS to reduce memory usage (additional debugging is in progress).
+
+- Optional mic polling control to improve sync. If you have mute/unmute issues, then 3rd party software may be interfering. Turn on microphone polling to help keep your devices in sync, but only if you experience issues.
+
+- Fixed welcome screen so users don't have to accept the terms and conditions repeatedly.
+
+- We are currently testing native M1 (Arm chip) macOS version software for those of you that have the latest Apple silicon powered computers (downloads.muteme.com)
+
+We are tracking 51 unique fixes and feature requests and working on a number of different fixes and features for upcoming releases, including (but not limited to):
+
+- Bug: Issues connecting/disconnecting other microphones (i.e AirPods, Logitech headsets, etc)
+
+- Bug: Random issues with mute/unmute failures or auto re-mute
+
+- Feature Request: Teams Level 2, 3 sync on macOS. This is proving to be difficult. MuteMe will mute the default microphone and work but it will not change the default icon (i.e, Level 1 sync works).  Microsoft has also added an annoying popup when the mic is muted and we have filed a request with them to change this. We have a few other ideas on workarounds and will update next month.
+
+- Feature Request: Sleep mode when not on a call
+
+This list isn’t everything, we have plenty of other requests which are in the pipeline and we will keep you updated in the future. We are moving to a two week release cycle for software updates to help bring improvements to you faster instead of bundling multiple things in a single release.
+
+Survey
+
+- How are we doing? We always look for your honest feedback about our product, notable issues, feature requests, how it's helped you (or hasn’t), and gage your interest in our next product. We are constantly trying to do better and offer value to your everyday life.
+
+- Please take the feedback survey here!
+
+Where we Need Help - Expanding Our Team
+
+- Creating a cross-platform mute button is not as easy as it sounds. If you’d like to join a fast growing tech startup and are a SW developer (or know someone that’s interested), please send us a message at info@muteme.com.
+
+- We are looking for someone that is passionate about work from anywhere, programming, and loves challenges.
+
+Shipping to Remaining Customers
+
+- We have a handful of international customers that have not yet received their MuteMe from the first shipment. We apologize for this long delay as the 3rd party shipping platform we chose had worked with many crowdfunding companies, and we believed that they would provide a seamless shipping experience. Both the delay and tracking was subpar and going forward we will have a better courier service.
+
+- We are continually contacting local couriers to track down some of the shipments, contacting customs, and working to ensure you get your shipment. In cases where tracking is limited, your MuteMe is in transition. In some cases, it may be stuck in customs or with a local courier.
+
+- If your package was with DHL, please use this DHL link and select your country to track and then grab the “Local ID”. That can be used to identify your package with the local courier if you contact them via phone. It will not work as a tracking ID on their website.
+
+- We are working hard to resolve these issues and promise we will resolve for all of our backers.
+
+If any of the problems that should have been resolved persist, or you want to say hello, please email us at support@muteme.com
+
+Thank you for helping to bring MuteMe to the market in record time. Stay tuned as we continue to make improvements to your device and help make virtual conferencing a better experience in our rapidly changing world.
+
+We will be sending out monthly updates as we make improvements.
+
+Talk to you soon!
+
+MuteMe Team (Parm, Handeep, Tye, Brittany, & Pavan)
+
+## Share this article
+
+Share
+
+Tweet
+
+Pin it
+
+LinkedIn
+
+## Keep reading.
+All articles ↗
+
+More recent
+
+WFH Chaos
+Sep 22, 2021
+
+Earlier
+ALL KICKSTARTER ORDERS HAVE BEEN FULFILLED!
+Jun 15, 2021
+
+Get the MuteMe app
+
+## Make your next meeting easier.
+
+Find the right installer for your computer, then get your MuteMe ready to go.
+
+Windows ↓
+macOS ↓
+Linux ↓
+
+Setup & support →
+
+From the MuteMe blog
+
+## Ideas for a better workday.
+
+Explore meeting tips, product stories, and new ways to make room for focus.
+
+Explore the blog →
+
+A little less distraction.
+A lot more presence.
+
+## Company
+
+- Home
+
+- About Us
+
+- Order
+
+- Bulk Order
+
+- FAQs
+
+- Download
+
+- Contact Us
+
+- Affiliate Program
+
+## My Account
+
+- My Account
+
+- Login
+
+- Signup
+
+- My Orders
+
+- My Cart
+
+## Legal Policies
+
+- Search
+
+- Privacy Policy
+
+- Refund Policy
+
+- Shipping Policy
+
+- Terms of Service
+
+- Do not sell my personal information
+
+## Need Help? Contact Us
+
+Customer Service Chat (Bottom Right)
+Email us at support@muteme.com
+For bulk orders, email us at orders@muteme.com
+
+© 2026 MuteMe. All rights reserved.
+
+- Facebook
+
+- Twitter
+
+- Instagram
+
+- Youtube
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+LanguageEnglishfrançaisDeutschEspañol
+
+Country / regionAfghanistan (AFN)Åland Islands (EUR)Albania (ALL)Algeria (DZD)Andorra (EUR)Angola (USD)Anguilla (XCD)Antigua & Barbuda (XCD)Argentina (USD)Armenia (AMD)Aruba (AWG)Ascension Island (SHP)Australia (AUD)Austria (EUR)Azerbaijan (AZN)Bahamas (BSD)Bahrain (USD)Bangladesh (BDT)Barbados (BBD)Belarus (USD)Belgium (EUR)Belize (BZD)Benin (XOF)Bermuda (USD)Bhutan (USD)Bolivia (BOB)Bosnia & Herzegovina (BAM)Botswana (BWP)Brazil (USD)British Indian Ocean Territory (USD)British Virgin Islands (USD)Brunei (BND)Bulgaria (EUR)Burkina Faso (XOF)Burundi (BIF)Cambodia (KHR)Cameroon (XAF)Canada (CAD)Cape Verde (CVE)Caribbean Netherlands (USD)Cayman Islands (KYD)Central African Republic (XAF)Chad (XAF)Chile (USD)China (CNY)Christmas Island (AUD)Cocos (Keeling) Islands (AUD)Colombia (USD)Comoros (KMF)Congo - Brazzaville (XAF)Congo - Kinshasa (CDF)Cook Islands (NZD)Costa Rica (CRC)Côte d’Ivoire (XOF)Croatia (EUR)Curaçao (ANG)Cyprus (EUR)Czechia (CZK)Denmark (DKK)Djibouti (DJF)Dominica (XCD)Dominican Republic (DOP)Ecuador (USD)Egypt (EGP)El Salvador (USD)Equatorial Guinea (XAF)Eritrea (USD)Estonia (EUR)Eswatini (USD)Ethiopia (ETB)Falkland Islands (FKP)Faroe Islands (DKK)Fiji (FJD)Finland (EUR)France (EUR)French Guiana (EUR)French Polynesia (XPF)French Southern Territories (EUR)Gabon (XAF)Gambia (GMD)Georgia (USD)Germany (EUR)Ghana (USD)Gibraltar (GBP)Greece (EUR)Greenland (DKK)Grenada (XCD)Guadeloupe (EUR)Guatemala (GTQ)Guernsey (GBP)Guinea (GNF)Guinea-Bissau (XOF)Guyana (GYD)Haiti (USD)Honduras (HNL)Hong Kong SAR (HKD)Hungary (HUF)Iceland (ISK)India (INR)Indonesia (IDR)Iraq (USD)Ireland (EUR)Isle of Man (GBP)Israel (ILS)Italy (EUR)Jamaica (JMD)Japan (JPY)Jersey (GBP)Jordan (USD)Kazakhstan (KZT)Kenya (KES)Kiribati (AUD)Kosovo (EUR)Kuwait (USD)Kyrgyzstan (KGS)Laos (LAK)Latvia (EUR)Lebanon (LBP)Lesotho (USD)Liberia (USD)Libya (USD)Liechtenstein (CHF)Lithuania (EUR)Luxembourg (EUR)Macao SAR (MOP)Madagascar (USD)Malawi (MWK)Malaysia (MYR)Maldives (MVR)Mali (XOF)Malta (EUR)Martinique (EUR)Mauritania (USD)Mauritius (MUR)Mayotte (EUR)Mexico (USD)Moldova (MDL)Monaco (EUR)Mongolia (MNT)Montenegro (EUR)Montserrat (XCD)Morocco (MAD)Mozambique (USD)Myanmar (Burma) (MMK)Namibia (USD)Nauru (AUD)Nepal (NPR)Netherlands (EUR)New Caledonia (XPF)New Zealand (NZD)Nicaragua (NIO)Niger (XOF)Nigeria (NGN)Niue (NZD)Norfolk Island (AUD)North Macedonia (MKD)Norway (USD)Oman (USD)Pakistan (PKR)Palestinian Territories (ILS)Panama (USD)Papua New Guinea (PGK)Paraguay (PYG)Peru (PEN)Philippines (PHP)Pitcairn Islands (NZD)Poland (PLN)Portugal (EUR)Qatar (QAR)Réunion (EUR)Romania (RON)Russia (USD)Rwanda (RWF)Samoa (WST)San Marino (EUR)São Tomé & Príncipe (STD)Saudi Arabia (SAR)Senegal (XOF)Serbia (RSD)Seychelles (USD)Sierra Leone (SLL)Singapore (SGD)Sint Maarten (ANG)Slovakia (EUR)Slovenia (EUR)Solomon Islands (SBD)Somalia (USD)South Africa (USD)South Georgia & South Sandwich Islands (GBP)South Korea (KRW)South Sudan (USD)Spain (EUR)Sri Lanka (LKR)St. Barthélemy (EUR)St. Helena (SHP)St. Kitts & Nevis (XCD)St. Lucia (XCD)St. Martin (EUR)St. Pierre & Miquelon (EUR)St. Vincent & Grenadines (XCD)Sudan (USD)Suriname (USD)Svalbard & Jan Mayen (USD)Sweden (SEK)Switzerland (CHF)Taiwan (TWD)Tajikistan (TJS)Tanzania (TZS)Thailand (THB)Timor-Leste (USD)Togo (XOF)Tokelau (NZD)Tonga (TOP)Trinidad & Tobago (TTD)Tristan da Cunha (GBP)Tunisia (USD)Türkiye (USD)Turkmenistan (USD)Turks & Caicos Islands (USD)Tuvalu (AUD)U.S. Outlying Islands (USD)Uganda (UGX)Ukraine (UAH)United Arab Emirates (AED)United Kingdom (GBP)United States (USD)Uruguay (UYU)Uzbekistan (UZS)Vanuatu (VUV)Vatican City (EUR)Venezuela (USD)Vietnam (VND)Wallis & Futuna (XPF)Western Sahara (MAD)Yemen (YER)Zambia (USD)Zimbabwe (USD)
+
+Update
+
+English
+
+-
+Spanish
+
+-
+German
+
+-
+French
+
+-
+English

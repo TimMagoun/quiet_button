@@ -1,0 +1,265 @@
+Web Based MuteMe Testing Tool | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe · Setup & support
+
+# Check your MuteMe, right here.
+
+Test the USB connection, LED colors and touch reports in a desktop browser. Keep the diagnostic log handy if you need help from our team.
+
+Open testing tool
+Get the MuteMe app
+
+Browser
+Desktop Chrome or Edge
+
+Device access
+Your permission required
+
+Firmware
+Separate recovery workflow
+
+Quit the MuteMe desktop app before connecting here. Only one controller should use the device during this test. Save meeting work first: entering bootloader mode or restarting the device disconnects it.
+
+Use the right tool.
+A quick connection check.
+The diagnostic console.
+Recover firmware deliberately.
+
+## Use the right tool.
+
+### MuteMe Original
+
+Regular device mode. Early hardware may need a different recovery route.
+
+### MuteMe Mini
+
+USB-A and USB-C models, in regular device mode.
+
+MuteSync is not supported by this HID tool. Use the MuteSync connection guide instead.
+
+The legacy device filter also contains identifiers labeled MuteMe Click and MuteMe Signal. Those entries are not a guarantee of compatibility with this tool. Ask support for the recovery method for your specific device.
+
+## A quick connection check.
+
+-
+
+### Connect the USB device
+
+Use a direct, working USB connection. Open this page in an up-to-date desktop Chrome or Edge browser. Click Connect to Device, select your MuteMe in the browser prompt and approve access. A managed computer can restrict device access.
+
+-
+
+### Test the light and touch input
+
+Choose an LED color and select Set Color. Touch the device and look for reports in the data stream. This legacy tool sets one color at a time; the expanded diagnostic tool also offers color cycling and log clearing.
+
+-
+
+### Disconnect before reopening the app
+
+Use Disconnect from Device when finished, or close the page and reconnect the USB device if necessary. Then reopen MuteMe. A color test confirms a device command, not meeting-app synchronization.
+
+## The diagnostic console.
+
+### Connect and test
+
+Connect to Device
+
+LED test color
+Red
+Green
+Blue
+Yellow
+Cyan
+Purple
+White
+No Color
+Set Color
+
+### Connection log
+
+Waiting for device connection…
+
+### Touch data stream
+
+Connect and touch the device to see input data.
+
+### Device recovery
+
+Use these actions only when following a recovery guide. Bootloader mode prepares the device for a separate firmware file transfer; this page does not install firmware. Restart is not supported by every device and can enter bootloader mode on some models.
+
+Enter Bootloader ModeRestart Device
+
+## Recover firmware deliberately.
+
+Enter Bootloader Mode does not select, download or install firmware. Follow the Device firmware guide to identify the exact model and batch, choose the matching firmware and complete the file transfer.
+
+If the device is already in update mode, it may no longer appear in this HID chooser. Follow the recovery instructions for its current state. Do not experiment with a firmware file intended for another model.
+
+Original diagnostic script revision: December 23, 2024, 11:23 AM PST. Device commands and filter identifiers are retained from that tool.
+
+We’re here to help
+
+## Still need a hand?
+
+The best way to contact us is through the Support tab in the MuteMe app. Include your device, operating system, app version and what you have already tried.
+
+MuteMe app → Support
+
+Contact support on the website
+Browse setup & support
+
+Reference links
+
+- Chrome WebHID browser requirements
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

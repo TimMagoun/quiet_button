@@ -1,0 +1,356 @@
+Completely Remove and Reinstall | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe support / Remove & reinstall
+
+# Completely remove.
+Cleanly reinstall.
+
+Start with a few checks before removing anything. If an app-data reset is still needed, use the Windows or macOS workflow below to remove the known app folders and reinstall. This is a troubleshooting step, not a guaranteed fix.
+
+Start with a quick check ↓Choose your computer ↓See what this reset does ↗
+
+Save useful logs and note your preferences before a reset. You can contact support first, especially if the app will not open or the computer is managed by your organization.
+
+Try this first
+
+## Check before you reset.
+
+A blank window, crash or sync problem can have causes outside saved preferences. These checks preserve your setup.
+
+-
+
+### Quit and reopen the app.
+
+Leave your meeting, choose Quit MuteMe from its tray or menu-bar menu, then open it again. If it still crashes or shows a blank window, note when that happens and the exact message. Current MuteMe already disables hardware acceleration; the old special-beta workaround is not required.
+
+-
+
+### Confirm the current build and setup.
+
+Compare your version and operating system with Downloads. For a single meeting-app problem, check its setup guide, selected microphone and any macOS permission request before removing app data.
+
+-
+
+### Save the evidence and your choices.
+
+If the app opens, use Support → Report an Issue and review the log-attachment option. If it does not, use the manual log locations. Save logs before deleting their folder, and note your microphone, colors, integration levels and custom actions so you can restore them deliberately.
+
+## Choose your computer.
+
+Both full workflows are below — jump straight to yours.
+
+Manual steps + optional commands
+
+### Windows
+
+Uninstall the app, clear only its identified data folders, then reinstall.
+
+↗
+
+Manual steps + optional command
+
+### macOS
+
+Drag the app to the Trash, clear the Library settings folder, then reinstall.
+
+↗
+
+Comfortable with the command line? Each workflow includes an optional script that removes the settings folders for you.
+
+Before you start
+
+## What this reset does.
+
+These steps clear the app data in the specific folders listed below. They do not reset device firmware, operating-system permissions or the settings inside your meeting apps.
+
+!
+Save logs and settings first. Uninstalling the app can leave local preferences behind. The reset below removes those preferences and operational logs from the named app-data folder, along with any Dictation model and setup data stored there. Copy anything needed for support or recovery before continuing, quit MuteMe completely and confirm each exact path. The optional commands assume the default installation and user-profile locations; do not use them for a custom or managed installation without checking with IT.
+
+Dictation in 0.29.6: a full app-data reset also removes the downloaded 148 MB Whisper model and saved setup. If you use local Whisper again, plan to download the model and complete its setup check again. An ordinary app update does not require this reset. Built-in macOS Dictation and Windows voice typing do not use MuteMe’s Whisper model; their operating-system permissions and settings are separate. See the Dictation setup guide.
+
+Workflow / Windows
+
+## Windows: remove and reinstall.
+
+Use this workflow only after the checks above. It removes the normal per-user installation and its identified app-data folder. Managed MSI installations or custom profile locations may need your IT team’s procedure.
+
+-
+
+### Quit the MuteMe application.
+
+Choose Quit MuteMe from the system-tray menu. Closing the window alone may only minimize it.
+
+-
+
+### Uninstall the app.
+
+Open the Start Menu [Windows key], type add or remove programs, and press Enter.
+
+-
+
+### Find MuteMe in the list.
+
+Search the installed-apps list for MuteMe. Windows labels vary between versions; identify the MuteMe installation before choosing Uninstall.
+
+-
+
+### Uninstall MuteMe-Client.
+
+Click the Uninstall button next to MuteMe-Client, then press Uninstall again to confirm.
+
+-
+
+### Clear only the identified MuteMe folders.
+
+After uninstalling, inspect these exact locations. Back up the app-data folder outside its current location if you need its logs or settings, then remove only the named folder. A folder name merely containing “muteme” is not enough to identify a safe deletion target.
+
+-
+Default per-user installation: %LOCALAPPDATA%\muteme_client
+
+-
+App data, preferences and logs: %APPDATA%\MuteMe-Client
+
+-
+
+### Reinstall the app.
+
+Download the current MuteMe app and install the appropriate build. Reconfigure your microphone and integrations, then repeat a private mute test to see whether the original issue is resolved.
+
+### Optional: remove the folders from the command prompt.
+
+These optional Command Prompt commands permanently remove the displayed folders and their contents. Uninstall first, save any needed logs and confirm that your paths match the defaults exactly. They do not adapt to relocated Windows profiles or custom installs. You can select and copy the command text manually if the Copy button is unavailable.
+
+Command PromptWindows · optional
+
+Remove the preferences folder
+Copy
+
+rmdir /s /q "C:\Users\%USERNAME%\AppData\Roaming\MuteMe-Client"
+
+Remove the default install folder
+Copy
+
+rmdir /s /q "C:\Users\%USERNAME%\AppData\Local\muteme_client"
+
+Workflow / macOS
+
+## macOS: remove and reinstall.
+
+After the checks above, remove the Mac app and its identified app-data folder, then reinstall the build matching your Mac. Record any required permissions and integration choices before starting.
+
+-
+
+### Quit the MuteMe Client application.
+
+Choose Quit MuteMe from the menu-bar menu. Closing its window alone may leave the app running.
+
+-
+
+### Uninstall the app.
+
+Navigate to your Applications folder and uninstall the application by dragging the icon to your Trash.
+
+-
+
+### Remove the settings folder.
+
+In Finder, choose Go → Go to Folder and enter ~/Library/Application Support/MuteMe-Client. This reaches your user Library even when the Library folder is hidden.
+
+-
+
+### Back up, then clear the app data.
+
+Copy this specific folder outside Application Support if you need its logs or settings, then remove the original MuteMe-Client folder. Do not remove unrelated files or folders from Library.
+
+-
+
+### Reinstall the app.
+
+Then reinstall the correct version of the software for your machine from the MuteMe Downloads page.
+
+### Optional: remove the preferences folder from Terminal.
+
+This optional Terminal command permanently removes the displayed MuteMe-Client app-data folder, including its logs and preferences. Save anything you need first and confirm the path. It assumes the default app-data location. Select and copy the command text manually if needed.
+
+TerminalmacOS · optional
+
+Remove the preferences folder
+Copy
+
+rm -r ~/Library/Application\ Support/MuteMe-Client
+
+After the reset
+
+## Reinstall, then check.
+
+Reinstall production MuteMe 0.29.6 from Downloads to use Dictation and the current app features. Choose the installer for your operating system and processor. Use the beta channel only when you specifically intend to test a beta build.
+
+Install the correct current build, select your microphone and restore only the preferences you need for a basic test. Check both the meeting app’s mute state and the actual audio. If the same problem returns, preserve the new logs and tell support that you already reset the named app-data folder; repeating the reset is not a guaranteed solution.
+
+Get the latest MuteMe app ↗
+If it still misbehaves, get help ↗
+
+Here when you need us
+
+## Still stuck? Let's fix it together.
+
+The best way to reach us is through the Support tab in the MuteMe app. You can also use the chat bot on our website. If you found this guide helpful — or confusing — please let us know: we are always trying to improve our content and make it easier to understand, and your feedback goes a long way.
+
+MuteMe app → Support
+
+Browse setup & support ↗
+
+Last updated: October 1, 2026 (previously updated June 3, 2023).
+
+Dictation reset guidance updated November 12, 2026 for 0.29.6.
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

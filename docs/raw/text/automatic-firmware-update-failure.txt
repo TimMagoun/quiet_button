@@ -1,0 +1,228 @@
+Automatic Firmware Update Failure | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe · Setup & support
+
+# When an automatic firmware update cannot finish
+
+Check the connection, download and permission to write to the device’s temporary USB drive before retrying.
+
+Get started
+Get the MuteMe app
+
+Hardware
+Original 004+ / Mini
+
+Needed
+Writable USB storage access
+
+Read the failure before retrying
+Use an approved path on a managed computer
+Respond to the specific macOS request
+Temporarily stop repeated firmware prompts
+Earlier message examples
+
+## Read the failure before retrying
+
+-
+
+### Check the connection
+
+Connect directly to the computer with a known working data cable where the device uses one. Avoid a hub during troubleshooting. Keep the connection steady throughout an update.
+
+-
+
+### Check the download
+
+An update needs access to the firmware download as well as the device. Note any network, download, device-detection or file-write error rather than treating every failure as a permission problem.
+
+-
+
+### Check removable-storage access
+
+The supported device appears temporarily as a USB storage volume during flashing. A policy that blocks writing to removable storage can stop the update even if ordinary mute control works.
+
+## Use an approved path on a managed computer
+
+Ask IT whether writing to the device’s temporary firmware volume is permitted. MuteMe checks some Windows policy locations and macOS configuration information, but those checks cannot detect every restriction.
+
+Do not disable System Integrity Protection, antivirus or managed-device policies to follow this guide. If your organization permits it, use an approved computer that can write to the device, or have IT supervise the update. Erasing firmware does not bypass a USB storage restriction.
+
+## Respond to the specific macOS request
+
+If macOS asks to allow MuteMe access to a removable volume during the update, review and allow that specific request if permitted on your computer. On a Mac that asks whether to connect a USB accessory, approving that connection is separate from allowing a firmware file to be written.
+
+If you see a temporary bootloader drive after failure, follow the recovery guide before taking another action.
+
+## Temporarily stop repeated firmware prompts
+
+The failure prompt may offer Disable Firmware Updates. You can also open Tools and turn off Firmware Updates; older guides call the area Diagnostic Tools. Re-enable it after the connection or policy issue is resolved. This preference is separate from app software updates.
+
+## Earlier message examples
+
+Historical message example; the exact wording can differ by app version.Historical message example; the exact wording can differ by app version.
+
+We’re here to help
+
+## Still need a hand?
+
+The best way to contact us is through the Support tab in the MuteMe app. Include your device, operating system, app version and what you have already tried.
+
+MuteMe app → Support
+
+Contact support on the website
+Browse setup & support
+
+Reference links
+
+- Apple: allow accessories to connect to your Mac
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

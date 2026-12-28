@@ -1,0 +1,217 @@
+Pulling MuteMe Logs | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe · Setup & support
+
+# Send the details that help us troubleshoot.
+
+Use the app’s Support form when it opens. If it does not, the local log files can help explain what happened.
+
+Get started
+Get the MuteMe app
+
+Preferred route
+MuteMe app → Support
+
+Manual alternative
+Copy the existing logs
+
+Send a report from MuteMe
+Find the files manually
+Share only the relevant material
+
+## Send a report from MuteMe
+
+-
+
+### Choose Report an Issue
+
+Open Support, choose Report an Issue and enter your email and a description. Include the app/OS versions, microphone or device model and the steps that reproduce the problem.
+
+-
+
+### Choose whether to include logs
+
+Review Include a log file of recent app operations. It is selected by default for issue reports. Leave it enabled if you want support to receive the app’s recent operational logs, or clear it before sending.
+
+## Find the files manually
+
+The current operational log is Muteme-Client_operations.log; the prior app session may be in Muteme-Client_operations_last.log. Copy existing files; do not rename or delete the app’s originals.
+
+-
+Windows: paste %APPDATA%\MuteMe-Client into File Explorer’s address bar.
+
+-
+macOS: in Finder, choose Go → Go to Folder and enter ~/Library/Application Support/MuteMe-Client.
+
+-
+Linux: look in ~/.MuteMe-Client.
+
+For a Windows installation failure, a separate SquirrelSetup.log may exist near the installer or app’s local installation folder. Its location can differ; tell support which installer you used rather than assuming it is an operational log.
+
+## Share only the relevant material
+
+Send logs through your support conversation rather than posting them publicly. They can contain system details, paths and diagnostic context. Describe what you were doing and when it happened so the team can match the report to the log.
+
+The performance-data opt-out and a support submission are separate choices. See performance-data preferences for their limits.
+
+We’re here to help
+
+## Still need a hand?
+
+The best way to contact us is through the Support tab in the MuteMe app. Include your device, operating system, app version and what you have already tried.
+
+MuteMe app → Support
+
+Contact support on the website
+Browse setup & support
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

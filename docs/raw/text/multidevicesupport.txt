@@ -1,0 +1,253 @@
+Multiple Device Support | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe · Setup & support
+
+# Give a shared meeting more mute controls.
+
+Connect multiple eligible MuteMe devices to one computer so people around the table can control the same meeting mute state.
+
+Get started
+Get the MuteMe app
+
+Documented setup
+Up to 8 devices
+
+Software baseline
+0.24.8 or later
+
+Three or more
+Distinct multi-device firmware
+
+Firmware-only volume: MuteMeBoot is a special updater interface, not general USB storage. Do not save documents or other files to it. Only install firmware confirmed for the connected model/batch.
+
+Choose the setup
+Prepare devices one at a time
+Plan the USB power
+Numbered firmware downloads
+Confirm the room behavior
+
+## Choose the setup
+
+Two devices: the existing setup guidance supports a Mini/Original pair or combination without special multi-device firmware. Connect them to the same computer and confirm both are detected.
+
+Three to eight devices: use a preconfigured multi-device pack or confirm the appropriate numbered firmware for each eligible device. These controls share the computer’s MuteMe state; they do not independently mute each participant’s separate microphone or computer.
+
+## Prepare devices one at a time
+
+-
+
+### Confirm hardware and file mapping
+
+Check the device model/batch and the numbered firmware files before changing firmware. Do not assume these files apply to MuteSync, Click or legacy batches. Ask support if the mapping is unclear.
+
+-
+
+### Enter the update mode
+
+Use a short, reliable data cable (the original guide recommends 3 feet or less) directly to the computer. In the current app open Tools → Manual Firmware Update*, or follow Manual Firmware Updates. The applicable bootloader appears as MuteMeBoot.
+
+-
+
+### Write only the matching firmware
+
+Follow the firmware page’s transfer instructions for your OS and write the assigned file to that device. Where instructed, use Save Link As to save directly to MuteMeBoot, particularly on macOS. Wait for the firmware process to complete before moving to the next device.
+
+-
+
+### Connect and verify the group
+
+Connect the configured devices to a suitably powered hub. Confirm every device appears and changes the same mute state in a private test meeting.
+
+## Plan the USB power
+
+The original guide budgets up to 500 mA per device: for eight devices, plan at least 4 A total available to the device ports. Check the hub’s total and per-port specifications; a power-supply label alone does not prove that capacity reaches every port.
+
+Use a powered hub, a stable power source, enough ports and suitable data cables. Check the complete setup under normal use before deploying it in a room.
+
+## Numbered firmware downloads
+
+Use a different numbered file for each eligible device; do not give every device the same identifier. These are the original conference-room firmware mappings.
+
+- Download Device 1 Firmware
+
+- Download Device 2 Firmware
+
+- Download Device 3 Firmware
+
+- Download Device 4 Firmware
+
+- Download Device 5 Firmware
+
+- Download Device 6 Firmware
+
+- Download Device 7 Firmware
+
+- Download Device 8 Firmware
+
+This is specialized multi-device firmware, not a replacement for the ordinary single-device files. If your model or batch is uncertain, confirm the correct firmware with support before proceeding.
+
+## Confirm the room behavior
+
+Test from each control in turn and verify both the meeting app’s state and the actual audio. If devices are missing or share an unexpected identifier, record the numbered files, device models, hub and app version for support. Do not repeatedly overwrite firmware without confirming the mapping.
+
+We’re here to help
+
+## Still need a hand?
+
+The best way to contact us is through the Support tab in the MuteMe app. Include your device, operating system, app version and what you have already tried.
+
+MuteMe app → Support
+
+Contact support on the website
+Browse setup & support
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

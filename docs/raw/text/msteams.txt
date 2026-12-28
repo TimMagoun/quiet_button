@@ -1,0 +1,200 @@
+Microsoft Teams Configuration | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe · Setup & support
+
+# Using Microsoft Teams? Start here.
+
+Teams Classic is retired. For current Teams meetings, use the updated MuteMe setup guide for Microsoft Teams on Windows and macOS.
+
+Open current Teams setup
+Get the MuteMe app
+
+This older guide
+Teams Classic — retired
+
+Current setup
+Microsoft Teams desktop
+
+The old recommendation to stay on MuteMe 0.19.1 applied to Teams Classic. It is not a recommendation for today’s Teams app.
+
+Use the current integration
+Have an older setup bookmarked?
+
+## Use the current integration
+
+Microsoft ended availability of Teams Classic on July 1, 2025. MuteMe 0.27.2 and later use a newer native integration for the current Teams desktop app.
+
+Our current Teams guide covers app sync settings, macOS permission prompts, an in-meeting check and troubleshooting. You can get the current MuteMe app from the Downloads page.
+
+## Have an older setup bookmarked?
+
+This URL stays available so older bookmarks and help links still lead somewhere useful. The former Teams Classic settings, old macOS purple-banner workaround and version-pinning instructions are historical guidance and should not be used to configure current Teams.
+
+If your organization manages app updates, contact your IT team before changing its installation. For a permissions issue, see the macOS permissions guide.
+
+We're here to help
+
+## Still need a hand?
+
+The best way to contact us is through the Support tab in the MuteMe app. Include your operating system, MuteMe app version, meeting app and what you have already tried.
+
+MuteMe app → Support
+
+Contact support on the website
+
+Browse setup & support
+
+Official reference links
+
+- Microsoft: end of availability for classic Teams
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

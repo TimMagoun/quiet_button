@@ -1,0 +1,369 @@
+Privacy Policy | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+Information
+
+# Privacy policy
+
+# Privacy Policy
+
+Last Updated: February 19, 2026
+
+MuteMe LLC (“MuteMe,” “we,” “us,” or “our”) operates the muteme.com website, related pages, desktop applications for Windows, macOS, and Linux, and associated software download/update services (collectively, the “Services”). This Privacy Policy explains what information we collect, how we use it, how we share it, and your rights.
+
+## 1) Quick Summary
+
+- We collect information you provide (orders/support), website usage data (cookies/analytics), and app diagnostic data (including crash reports).
+
+- We use this information to fulfill orders, provide support, operate and secure the Services, and improve performance.
+
+- We do not sell personal information for money. Some advertising/analytics activities may be considered “sharing” under California law.
+
+- California residents can opt out of “sale” or “sharing” here: https://muteme.com/pages/ccpa-opt-out
+
+## 2) Information We Collect
+
+### A. Information You Provide
+
+- Identifiers and contact details (name, email address, phone number)
+
+- Shipping and billing address
+
+- Order details (items purchased, order number, returns/exchanges)
+
+- Customer support communications and attachments you choose to provide
+
+- Enterprise payment details needed to complete payment (e.g., invoice references for check/wire), when applicable
+
+### B. E-Commerce and Payment Processing
+
+Orders placed on muteme.com are processed through Shopify. Payment methods may include Shopify Payments and supported third-party methods such as PayPal, Apple Pay, and Amazon Pay. Some enterprise customers may pay via PayPal, check, or wire transfer.
+
+Payments are processed by third-party payment providers. We do not store full payment card numbers on our own systems.
+
+### C. Website Data (Automatically Collected)
+
+- IP address
+
+- Browser type, device characteristics, operating system
+
+- Pages visited, clicks, and interactions
+
+- Referring/exit pages and timestamps
+
+- Approximate location derived from IP address
+
+- Cookies and similar technologies
+
+### D. Cookies, Analytics, and Advertising Technologies
+
+We use Shopify’s built-in cookie tools and may use cookies/pixels/SDKs from providers such as Google Analytics (GA4), Meta Pixel, and Klaviyo. These technologies help us understand site traffic, improve performance, measure marketing effectiveness, and deliver advertising.
+
+### E. Desktop App & Diagnostic Data
+
+When you use our desktop applications, we collect diagnostic and technical data to operate, secure, and improve the software. This may include:
+
+- IP address
+
+- Operating system username
+
+- Local file paths related to the application
+
+- Hardware identifiers
+
+- Device model/type
+
+- Application version, operating system version
+
+- Application logs and timestamps
+
+Crash reports are sent automatically to help maintain stability and security. Full memory dumps are not collected. You may be able to opt out of certain diagnostics in settings; however, some crash reporting may still occur for stability and security purposes.
+
+We do not collect microphone audio, meeting content, or recordings from conferencing platforms.
+
+### F. Downloads and Updates
+
+We deliver software downloads and updates using AWS and our own servers. We may log IP address, timestamps, and download activity for security, fraud prevention, and performance monitoring.
+
+### G. Customer Support Systems
+
+We use customer support tools (currently including Reamaze) to manage customer communications. Support communications may be retained long-term for warranty support, service continuity, fraud prevention, and recordkeeping. Our tools and vendors may change over time.
+
+## 3) How We Use Your Information
+
+- Fulfill orders, payments, shipping, returns, and exchanges
+
+- Provide customer support and troubleshooting
+
+- Operate, maintain, and improve our Services
+
+- Monitor security, prevent fraud, and enforce policies
+
+- Send transactional messages (order confirmations, service notices)
+
+- Send marketing communications (you can opt out)
+
+- Comply with legal, tax, and accounting obligations
+
+## 4) How We Share Information
+
+We may disclose personal information to service providers and partners that help us operate the Services, including:
+
+- Shopify (e-commerce platform)
+
+- Payment processors (e.g., Shopify Payments, PayPal)
+
+- Shipping carriers and fulfillment partners
+
+- Cloud hosting and delivery providers (including AWS)
+
+- Customer support platforms (e.g., Reamaze)
+
+- Analytics and advertising providers (e.g., Google Analytics/GA4, Meta Pixel, Klaviyo)
+
+We do not sell personal information for monetary compensation. However, certain analytics and advertising activities may be considered “sharing” under California law.
+
+## 5) California Privacy Rights (CPRA)
+
+California residents may have the right to request access, deletion, and correction of personal information, and to opt out of the “sale” or “sharing” of personal information (as those terms are defined under California law). You can exercise rights and opt out here:
+
+https://muteme.com/pages/ccpa-opt-out
+
+We will not discriminate against you for exercising your rights.
+
+### Sensitive Personal Information
+
+To the extent information we collect is considered “sensitive personal information” under California law, we use it only as reasonably necessary to provide the Services, ensure security, maintain functionality, and comply with legal obligations.
+
+## 6) Your Choices
+
+- Marketing emails: you can unsubscribe using the link in our emails.
+
+- Cookies: manage cookies through your browser settings and Shopify’s cookie tools where available.
+
+- Ad choices: you may also use industry opt-out tools such as the Digital Advertising Alliance opt-out.
+
+## 7) Data Retention
+
+We retain personal information for as long as needed to provide the Services and for legitimate business purposes such as recordkeeping, warranties, fraud prevention, and compliance with legal, tax, and accounting obligations. Support communications may be retained long-term. Diagnostic logs are retained as needed for operational and security purposes.
+
+## 8) Security
+
+We use reasonable technical and organizational safeguards designed to protect personal information. Access to personal information is restricted to authorized personnel with a business need, and key systems are protected with controls such as two-factor authentication. No system can be guaranteed 100% secure.
+
+## 9) Do Not Track
+
+Some browsers transmit “Do Not Track” signals. There is no uniform industry standard for responding to these signals, and we may not respond to them in all cases.
+
+## 10) International Users
+
+Our Services are operated from the United States. If you access the Services from outside the U.S., your information may be transferred to and processed in the United States.
+
+## 11) Children’s Privacy
+
+Our Services are intended for adults and workplace use. We do not knowingly collect personal information from children under 18.
+
+## 12) Updates to This Policy
+
+We may update this Privacy Policy from time to time. Updates will be reflected by the “Last Updated” date above.
+
+## 13) Contact Us
+
+MuteMe LLC
+
+PO Box 5470
+
+4641 Post St
+
+El Dorado Hills, CA 95762-9998
+
+United States
+
+Email: support@muteme.com
+
+Get the MuteMe app
+
+## Make your next meeting easier.
+
+Find the right installer for your computer, then get your MuteMe ready to go.
+
+Windows ↓
+macOS ↓
+Linux ↓
+
+Setup & support →
+
+From the MuteMe blog
+
+## Ideas for a better workday.
+
+Explore meeting tips, product stories, and new ways to make room for focus.
+
+Explore the blog →
+
+A little less distraction.
+A lot more presence.
+
+## Company
+
+- Home
+
+- About Us
+
+- Order
+
+- Bulk Order
+
+- FAQs
+
+- Download
+
+- Contact Us
+
+- Affiliate Program
+
+## My Account
+
+- My Account
+
+- Login
+
+- Signup
+
+- My Orders
+
+- My Cart
+
+## Legal Policies
+
+- Search
+
+- Privacy Policy
+
+- Refund Policy
+
+- Shipping Policy
+
+- Terms of Service
+
+- Do not sell my personal information
+
+## Need Help? Contact Us
+
+Customer Service Chat (Bottom Right)
+Email us at support@muteme.com
+For bulk orders, email us at orders@muteme.com
+
+© 2026 MuteMe. All rights reserved.
+
+- Facebook
+
+- Twitter
+
+- Instagram
+
+- Youtube
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+LanguageEnglishfrançaisDeutschEspañol
+
+Country / regionAfghanistan (AFN)Åland Islands (EUR)Albania (ALL)Algeria (DZD)Andorra (EUR)Angola (USD)Anguilla (XCD)Antigua & Barbuda (XCD)Argentina (USD)Armenia (AMD)Aruba (AWG)Ascension Island (SHP)Australia (AUD)Austria (EUR)Azerbaijan (AZN)Bahamas (BSD)Bahrain (USD)Bangladesh (BDT)Barbados (BBD)Belarus (USD)Belgium (EUR)Belize (BZD)Benin (XOF)Bermuda (USD)Bhutan (USD)Bolivia (BOB)Bosnia & Herzegovina (BAM)Botswana (BWP)Brazil (USD)British Indian Ocean Territory (USD)British Virgin Islands (USD)Brunei (BND)Bulgaria (EUR)Burkina Faso (XOF)Burundi (BIF)Cambodia (KHR)Cameroon (XAF)Canada (CAD)Cape Verde (CVE)Caribbean Netherlands (USD)Cayman Islands (KYD)Central African Republic (XAF)Chad (XAF)Chile (USD)China (CNY)Christmas Island (AUD)Cocos (Keeling) Islands (AUD)Colombia (USD)Comoros (KMF)Congo - Brazzaville (XAF)Congo - Kinshasa (CDF)Cook Islands (NZD)Costa Rica (CRC)Côte d’Ivoire (XOF)Croatia (EUR)Curaçao (ANG)Cyprus (EUR)Czechia (CZK)Denmark (DKK)Djibouti (DJF)Dominica (XCD)Dominican Republic (DOP)Ecuador (USD)Egypt (EGP)El Salvador (USD)Equatorial Guinea (XAF)Eritrea (USD)Estonia (EUR)Eswatini (USD)Ethiopia (ETB)Falkland Islands (FKP)Faroe Islands (DKK)Fiji (FJD)Finland (EUR)France (EUR)French Guiana (EUR)French Polynesia (XPF)French Southern Territories (EUR)Gabon (XAF)Gambia (GMD)Georgia (USD)Germany (EUR)Ghana (USD)Gibraltar (GBP)Greece (EUR)Greenland (DKK)Grenada (XCD)Guadeloupe (EUR)Guatemala (GTQ)Guernsey (GBP)Guinea (GNF)Guinea-Bissau (XOF)Guyana (GYD)Haiti (USD)Honduras (HNL)Hong Kong SAR (HKD)Hungary (HUF)Iceland (ISK)India (INR)Indonesia (IDR)Iraq (USD)Ireland (EUR)Isle of Man (GBP)Israel (ILS)Italy (EUR)Jamaica (JMD)Japan (JPY)Jersey (GBP)Jordan (USD)Kazakhstan (KZT)Kenya (KES)Kiribati (AUD)Kosovo (EUR)Kuwait (USD)Kyrgyzstan (KGS)Laos (LAK)Latvia (EUR)Lebanon (LBP)Lesotho (USD)Liberia (USD)Libya (USD)Liechtenstein (CHF)Lithuania (EUR)Luxembourg (EUR)Macao SAR (MOP)Madagascar (USD)Malawi (MWK)Malaysia (MYR)Maldives (MVR)Mali (XOF)Malta (EUR)Martinique (EUR)Mauritania (USD)Mauritius (MUR)Mayotte (EUR)Mexico (USD)Moldova (MDL)Monaco (EUR)Mongolia (MNT)Montenegro (EUR)Montserrat (XCD)Morocco (MAD)Mozambique (USD)Myanmar (Burma) (MMK)Namibia (USD)Nauru (AUD)Nepal (NPR)Netherlands (EUR)New Caledonia (XPF)New Zealand (NZD)Nicaragua (NIO)Niger (XOF)Nigeria (NGN)Niue (NZD)Norfolk Island (AUD)North Macedonia (MKD)Norway (USD)Oman (USD)Pakistan (PKR)Palestinian Territories (ILS)Panama (USD)Papua New Guinea (PGK)Paraguay (PYG)Peru (PEN)Philippines (PHP)Pitcairn Islands (NZD)Poland (PLN)Portugal (EUR)Qatar (QAR)Réunion (EUR)Romania (RON)Russia (USD)Rwanda (RWF)Samoa (WST)San Marino (EUR)São Tomé & Príncipe (STD)Saudi Arabia (SAR)Senegal (XOF)Serbia (RSD)Seychelles (USD)Sierra Leone (SLL)Singapore (SGD)Sint Maarten (ANG)Slovakia (EUR)Slovenia (EUR)Solomon Islands (SBD)Somalia (USD)South Africa (USD)South Georgia & South Sandwich Islands (GBP)South Korea (KRW)South Sudan (USD)Spain (EUR)Sri Lanka (LKR)St. Barthélemy (EUR)St. Helena (SHP)St. Kitts & Nevis (XCD)St. Lucia (XCD)St. Martin (EUR)St. Pierre & Miquelon (EUR)St. Vincent & Grenadines (XCD)Sudan (USD)Suriname (USD)Svalbard & Jan Mayen (USD)Sweden (SEK)Switzerland (CHF)Taiwan (TWD)Tajikistan (TJS)Tanzania (TZS)Thailand (THB)Timor-Leste (USD)Togo (XOF)Tokelau (NZD)Tonga (TOP)Trinidad & Tobago (TTD)Tristan da Cunha (GBP)Tunisia (USD)Türkiye (USD)Turkmenistan (USD)Turks & Caicos Islands (USD)Tuvalu (AUD)U.S. Outlying Islands (USD)Uganda (UGX)Ukraine (UAH)United Arab Emirates (AED)United Kingdom (GBP)United States (USD)Uruguay (UYU)Uzbekistan (UZS)Vanuatu (VUV)Vatican City (EUR)Venezuela (USD)Vietnam (VND)Wallis & Futuna (XPF)Western Sahara (MAD)Yemen (YER)Zambia (USD)Zimbabwe (USD)
+
+Update
+
+English
+
+-
+Spanish
+
+-
+German
+
+-
+French
+
+-
+English

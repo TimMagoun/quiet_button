@@ -1,0 +1,242 @@
+Manual Firmware Updates | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe · Setup & support
+
+# Manual firmware recovery, when Support directs it
+
+Prepare the correct firmware and a computer that can write to the device before choosing a bootloader mode.
+
+Get started
+Get the MuteMe app
+
+Hardware
+Original 004+ / Mini
+
+Use
+Support-directed recovery
+
+Tool
+Regular bootloader on firmware page
+
+Erase mode leaves the device without its normal firmware until a correct replacement is installed. If you are unsure which device or file you have, stop before erasing and use the app’s Support tab.
+
+Prepare before entering the bootloader
+Understand the two modes
+Enter the mode through MuteMe
+Use the browser tool for regular bootloader entry
+
+## Prepare before entering the bootloader
+
+- Confirm your exact model, batch and Mini connector type. Download the matching file and read its firmware instructions first.
+
+- For a cabled Original, use a high-quality data cable 3 feet or shorter and connect directly to the computer. Plug a Mini directly into a matching USB port.
+
+- Confirm that this computer is allowed to write to removable USB storage. Do not erase first and discover that writing is blocked afterward.
+
+- MuteSync firmware is not supported. Original batches 001–003 use the legacy process.
+
+## Understand the two modes
+
+Bootloader and erase behavior
+
+| Mode
+| What happens
+| How it exits
+
+| Regular Bootloader
+| The device temporarily appears as a USB drive waiting for matching firmware.
+| Install the correct firmware, or unplug and reconnect to restart the existing firmware.
+
+| Erase Current Firmware
+| Existing firmware is erased; ordinary device operation stops.
+| You must install correct firmware. Unplugging and reconnecting alone does not restore it.
+
+Choose erase only when Support explicitly directs it. It is not a shortcut around a permission problem. The option is available only for supported batch 004+/Mini devices with firmware that exposes it; factory firmware may offer only the regular mode.
+
+## Enter the mode through MuteMe
+
+-
+
+### Open the manual action
+
+In MuteMe, open Tools → Device Tools → Manual Firmware Update*. Older app versions may call the area Settings → Diagnostic Tools.
+
+-
+
+### Read the confirmation
+
+Follow the confirmation and choose only the mode Support instructed. The app may offer Regular Bootloader and Erase Current Firmware, depending on the device.
+
+-
+
+### Finish with the correct file
+
+Once the temporary drive appears, complete the matching instructions on the firmware page. Keep the device connected until those instructions say it is safe to restart.
+
+## Use the browser tool for regular bootloader entry
+
+The bootloader tool on the firmware page provides Connect to Device, Test LEDs and Enter Bootloader without installing the app. Use desktop Chrome or Edge, close MuteMe first so the browser can open the device, and select the matching MuteMe in the browser’s device chooser.
+
+That tool enters the regular bootloader; it does not expose the app’s erase option. Read the batch-specific instructions on the same page before using it.
+
+We’re here to help
+
+## Still need a hand?
+
+The best way to contact us is through the Support tab in the MuteMe app. Include your device, operating system, app version and what you have already tried.
+
+MuteMe app → Support
+
+Contact support on the website
+Browse setup & support
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

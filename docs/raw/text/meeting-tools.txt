@@ -1,0 +1,263 @@
+Free Meeting Tools: Mic Test, Webcam Test & Checklist | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+All tools
+
+Microphone test
+
+Webcam test
+
+Meeting check
+
+Mute shortcuts
+
+MuteMe / Meeting tools
+
+# A better meeting starts here.
+
+Test your microphone. Check your camera. Find your mute shortcut. Free tools for the moments before you join.
+
+Check my setup ↗Explore the tools
+
+Your setup. Your control.
+
+### One less “can you hear me?”
+
+Get a live view of your audio and video before the conversation starts. No account, installation, or MuteMe device needed.
+
+Microphone and camera access begins only when you start a test. These tools process media in your browser and do not upload your audio, photos, or video.
+
+## Small checks.
+More confidence.
+
+Go straight to the thing you need, or work through a complete pre-meeting check.
+
+01 / Sound
+
+### Microphone test & recorder
+
+See your input level and waveform, compare microphones, record a voice sample, listen back, and download your audio.
+
+Test my microphone ↗
+
+02 / Picture + sound
+
+### Camera & microphone test
+
+Test your camera alone or add your microphone. Check framing and sound together, capture a photo, or record a video with audio.
+
+Test camera & microphone ↗
+
+03 / Before you join
+
+### Meeting readiness check
+
+Check your microphone signal, camera preview, speaker output, lighting, background, and meeting settings in one place.
+
+Run my meeting check ↗
+
+04 / Stay in control
+
+### The meeting mute shortcut guide
+
+Find mute, unmute, and push-to-talk controls across popular meeting and voice apps.
+
+Find my mute shortcut ↗
+
+## Configure MuteMe for your meeting app.
+
+Finish your browser checks, then follow your app’s setup guide. Each guide explains supported clients, microphone selection, permissions, and the available mute-sync behavior.
+
+Configure ZoomConfigure Microsoft TeamsConfigure Google MeetConfigure DiscordConfigure WebexConfigure Slack huddles
+Integration features vary by app, operating system, and client. Check the relevant guide before assuming the meeting app’s mute button will stay in sync.
+
+## A quick pre-call routine.
+
+Browser tests help you find hardware and permission problems. Finish by checking the same devices in your meeting app.
+
+Start with sound
+
+### Say a full sentence.
+
+Use your normal speaking voice and distance. A recording helps reveal distortion, keyboard noise, or the wrong microphone.
+
+Check the picture
+
+### Look at the whole frame.
+
+Place the camera near eye level, clear the background, and try light in front of you. A bright window behind you can make your face harder to see.
+
+Make the handoff
+
+### Stop, then join.
+
+Stop browser device access, select the same microphone and camera in your meeting app, and confirm its mute indicator before you speak.
+
+## Before you start.
+
+Do I need a MuteMe button to use these tools?
+No. The tools are free to use with a built-in microphone, USB microphone, headset, or webcam that your browser can access.
+Where do recordings go?
+Recordings stay in the current page session until you download or delete them. They are not uploaded by the tool. Download anything you want to keep before refreshing or leaving. This website may still load its normal analytics and storefront services; local media processing does not mean the whole site is offline.
+Will this test my meeting app’s connection?
+It tests the devices and media access available to this browser. It does not join a meeting, check another app’s mute state, or measure the quality of your meeting provider’s connection. Complete the app’s own pre-join test too. For MuteMe integration setup, see the configuration guide for Zoom, Microsoft Teams, or Google Meet.
+Why does my browser ask for permission?
+Websites need your permission to access a microphone or camera. Open the tool over HTTPS in a full browser tab and allow only the device you want to test. You can stop access in the tool or use your browser’s site-permission controls.
+
+Keep the conversation easy
+
+## Good tools. Calmer calls.
+
+Need help with your MuteMe setup? Our support library covers installation, meeting apps, and device settings.
+
+Setup & support ↗
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

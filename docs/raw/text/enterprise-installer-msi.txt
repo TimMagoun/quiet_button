@@ -1,0 +1,277 @@
+Enterprise Installer MSI | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe software
+
+# Enterprise installer (MSI)
+
+Deploy MuteMe across your Windows computers, with system-wide installation and control for your IT team.
+
+- Downloads
+
+- Release notes
+
+- Alternate downloads
+
+- Enterprise MSI
+
+- App terms
+
+- App EULA
+
+Windows deployment
+
+## MuteMe Enterprise MSI
+
+Version 0.29.6
+
+The MuteMe app, with multi-user installation for managed computers. Deploy through Group Policy, SCCM, Intune or your organization’s software deployment tools.
+
+Download MSI installer
+
+Before you install
+
+## Built for IT-managed Windows computers.
+
+- Administrative privileges are required.
+
+- Installs to Program Files and makes MuteMe available to all users on the computer.
+
+- Versions and updates can be managed through your organization’s software tools.
+
+Windows 10 or Windows 11
+
+Installing for yourself? The standard EXE installer is recommended for individual and home use.
+
+Choose the right installer
+
+## One person, or the whole workplace?
+
+EXE · individual use
+
+### Your own computer.
+
+The standard installer installs to the local user profile. It is designed for an individual user and does not provide the MSI package’s multi-user installation.
+Go to standard downloads ↗
+
+MSI · managed deployment
+
+### Shared computers. Central control.
+
+Install system-wide for multiple users. IT can approve updates, manage software versions and deploy across shared workstations from its own systems.
+View deployment commands ↓
+
+Enterprise capabilities
+
+## The controls your IT team needs.
+
+The MSI package includes the standard app features with added multi-user installation.
+
+-
+
+### Multi-user support
+
+Install once and make MuteMe available to every user on the computer.
+
+-
+
+### Group Policy deployment
+
+Deploy across your organization using Active Directory and GPO.
+
+-
+
+### Silent installation
+
+Automate installation without user interaction.
+
+-
+
+### Centralized updates
+
+Manage software versions and updates from your IT systems.
+
+-
+
+### Command-line options
+
+Set installation parameters through your deployment commands.
+
+-
+
+### System-wide installation
+
+Install to Program Files, rather than individual user profiles.
+
+Deployment instructions
+
+## Install or uninstall silently.
+
+Run the appropriate command with administrative privileges from the folder containing your MSI package. The /quiet flag suppresses installer interaction; /norestart prevents the installer from restarting the computer.
+
+### Silent installation
+msiexec /i "MuteMe-Client-0.29.6.msi" /quiet /norestart
+
+### Silent uninstall
+msiexec /x "MuteMe-Client-0.29.6.msi" /quiet /norestart
+
+After installation, MuteMe is available to all users and can be managed with your organization’s usual software management tools.
+
+Need a hand?
+
+## Help is close by.
+
+For app or device issues, we recommend the Support tab in the MuteMe app. You can also use the site’s chat bot to ask for help or let us know whether this guide resolved your issue.
+Device setup guide ↗
+
+App Terms of ServiceApp EULA
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

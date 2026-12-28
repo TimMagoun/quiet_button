@@ -1,0 +1,729 @@
+FAQs | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe support
+
+# How can we help?
+
+Find answers, get set up, and get back to your conversation.
+
+Search MuteMeSearch
+Browse support articles ↓Common questions ↓Downloads & setup ↗Contact our team ↗
+
+The MuteMe knowledge library
+
+## Find your answer.
+
+Connection help, meeting app guides, device settings, and everything in between.
+
+News & product updates ↗
+
+Find a support article
+
+### Getting started
+
+- Downloads↗
+
+- MuteMe Support - USB Connection Tips↗
+
+- MuteMe Mini Support - Connection Tips↗
+
+- Mutesync Connection Issues↗
+
+- Welcome Mutesync Customers↗
+
+- Setup Guide for MuteMe on Linux Systems↗
+
+- Intel or Apple Silicon? Identify Your Mac↗
+
+- Enterprise Installer MSI↗
+
+- Alternate Download Site↗
+
+### Meeting apps
+
+- Zoom Configuration↗
+
+- Microsoft Teams setup↗
+
+- Microsoft Teams Classic (retired)↗
+
+- Google Meet Configuration↗
+
+- WebEx Configuration↗
+
+- Slack Configuration↗
+
+- Discord Configuration↗
+
+- Facetime Configuration↗
+
+- GoToMeeting Configuration↗
+
+- OBS Studio Configuration↗
+
+- Amazon Chime (no longer supported)↗
+
+- Skype (no longer supported)↗
+
+- Tool-Matrix↗
+
+### App settings & everyday use
+
+- MuteMe+ features↗
+
+- Dictation setup↗
+
+- Microphone Detection Strategy↗
+
+- Microphone In Use Detection↗
+
+- Device Preferences↗
+
+- Multiple Device Support↗
+
+- Software Update Preferences↗
+
+- Enable Secondary Click macOS↗
+
+- Limitations of OS Level Mute↗
+
+- Resources↗
+
+### Device & firmware
+
+- Device Tools↗
+
+- Device Firmware Updates↗
+
+- Automatic Firmware Update↗
+
+- Firmware Update MacOS↗
+
+- Firmware Update Windows↗
+
+- MacOS Users Firmware Update↗
+
+- Windows Users Firmware Update↗
+
+- Manual Firmware Updates↗
+
+- Hardware Technical Specifications↗
+
+- MuteMe HID Key↗
+
+- Legacy Devices↗
+
+### Troubleshooting
+
+- Automatic Firmware Update Failure↗
+
+- mutesync Firmware Failure↗
+
+- Cannot Use Installer on Windows↗
+
+- Completely Remove and Reinstall↗
+
+- Annoying Sound from Headset When Muted↗
+
+- High Processor Usage↗
+
+- Microphone Automatic Re-Mute↗
+
+- Pulling MuteMe Logs↗
+
+- Mute Cycle Caused by EMI↗
+
+### Computer & microphone setup
+
+- Apple Silicon & MuteMe↗
+
+- MacOS Accessibility Config↗
+
+- Full Disk Access macOS↗
+
+- MacOS Monterey Sound Bug↗
+
+- Windows Drivers↗
+
+- Microsoft Surface Audio Bug↗
+
+- Known Issue - Logitech Camera w/ Microphone↗
+
+- WebEx Always Using Microphone↗
+
+- Changing Language On Zoom↗
+
+- Language Settings Causing Syncing Issues↗
+
+### Software updates & information
+
+- Release Notes↗
+
+- MuteMe Chrome Extension Updated↗
+
+- MuteMe Beta Testing & Downloads↗
+
+- How to Install an Older Version of MuteMe Software↗
+
+- Software Technical Specifications↗
+
+- How to Opt Out of Performance Data in the MuteMe App↗
+
+### Explore MuteMe & get help
+
+- Discover MuteMe↗
+
+- Why Use?↗
+
+- MuteMe VS MuteSync↗
+
+- Customization Options↗
+
+- Bulk Order Calculator↗
+
+- MuteMe and Mutesync Packaging Options↗
+
+- Contact Us↗
+
+- Need Help or Have a Question?↗
+
+No matching article titles. Try another word, use the search above to search full articles, or contact our team.
+
+## Frequently Asked Questions
+
+Quickly find out if we’ve already addressed your question.
+
+How does MuteMe Work?+
+
+MuteMe uses our proprietary technology which encompasses the illuminated device and companion app on your computer to mute/unmute your default microphone AND sync with popular conferencing software such as Zoom, Teams, WebEx, Google Meet, GoToMeeting and many many more. MuteMe is a safer and more compatible way to ensure that you are muted.
+
+What conference applications does MuteMe work with?+
+
+MuteMe works with supported meeting apps including Zoom, Microsoft Teams, Webex, Google Meet, Slack and Discord. Available sync levels depend on your operating system, app version and meeting app.
+
+Check the compatibility matrix and follow your app’s setup guide. macOS Slack Full Sync is included in 0.29.6. Upgrade older builds to use the current integration.
+
+Can I use MuteMe for dictation?+
+
+Yes, in 0.29.6. Use a MuteMe+ action to turn speech into text outside meetings. Your MuteMe button controls dictation; audio comes from your computer’s microphone or headset.
+
+Local Whisper requires microphone permission, an initial model download of about 148 MB and a setup speed check. It can transcribe offline after setup. Built-in Windows and macOS dictation have their own recognition and privacy settings. Start with the Dictation setup guide and Downloads.
+
+Will it work with USB, Bluetooth, and wired microphones (my headset)?+
+
+Yes, MuteMe works with all types of microphones as long as they connect to your computer. This includes USB mics, wired headsets, and Bluetooth devices like AirPods. We recommend downloading the MuteMe app and giving it a try with your setup before purchasing the hardware. You can download the app at muteme.com/pages/downloads.
+
+Does MuteMe support Push-to-Talk?+
+
+Yes, MuteMe supports Push-to-talk. In addition, users have the options to:
+
+1) set the color of when they not in a conference call (ie, MuteMe detects when a conference application is launched). Use Case: others in your household will know when you are engaged in a meeting.
+
+2) set the color for mute
+
+3) set the color for unmute
+
+4) select Toggle, push-to-talk mode, or push-to-mute mode.
+
+There are 8 color options (including LED off)
+
+What do I need to install to make MuteMe work?+
+
+MuteMe requires a downloadable MuteMe software application which allows you to pick and choose your preferences (like colors, etc). You typically do not need administrative permission to use the MuteMe Application and Device, although each company policy can vary. If you can install local applications, like Zoom, you should have no problem downloading MuteMe's software. Our device is a HID device so no drivers are installed.
+
+Configuring Zoom to work with MuteMe+
+
+In Zoom, if MuteMe only controls the mute/unmute status while the whole button bar at the bottom in zoom is showing, then your microphone/settings may need adjusting.
+
+First please make sure that in our application in the "App Sync Settings" section that the Zoom sync level is set to either level 2 or 3.
+
+Language Settings: Zoom works best in English (multi-language support coming soon). Right click on Zoom icon in icon tray < switch languages < English.
+
+Zoom Default Microphone: Ensure the correct default microphone is selected.
+
+Zoom Settings for Windows/Linux:
+- go to Settings < General < select 'Always show meeting controls'
+- go to Keyboard Shortcuts < select 'Restore Default' on bottom right
+- go to Keyboard Shortcuts < select box to Enable Global Shortcut for 'Change Focus to Zoom Meeting Controls'
+- go to Keyboard Shortcuts < select box to Enable Global Shortcut for 'Mute/Unmute My Audio'
+
+Zoom Settings for macOS:
+- go to Settings < General < select 'Always show meeting controls'
+- go to Keyboard Shortcuts < select 'Restore Default' on bottom right
+- go to Keyboard Shortcuts < select box to Enable Global Shortcut for 'Mute/Unmute My Audio'
+
+- go to Keyboard Shortcuts < select box to Enable Global Shortcut for 'Always Show Meeting Controls'
+
+macOS Security & Privacy Settings:
+
+- go to Security & Privacy < Accessibility < Be sure MuteMe is selected
+
+- go to Security & Privacy < Automation < MuteMe-Client < make sure everything under MuteMe-Client is checked
+
+Configuring Teams to work with MuteMe+
+
+Current MuteMe builds support native Microsoft Teams synchronization on Windows and macOS. The older third-party API setup is a separate legacy option; its account requirements do not apply to every Teams integration.
+
+Follow the Microsoft Teams setup guide for your operating system, sync level and permissions. 0.29.6 includes additional macOS Teams meeting-detection and sync fixes.
+
+Proper MuteMe Setup+
+
+Use the installer for your supported operating system: Windows 10/11 64-bit, macOS 12 or newer, or a compatible Linux x64 system. See Downloads and Linux setup for current requirements.
+
+- Connect MuteMe with a USB data cable and try a direct computer connection when troubleshooting.
+
+- Select the microphone you use for calls and choose the appropriate app sync level.
+
+- Follow your meeting app’s setup guide for language, permissions and supported controls.
+
+- Check your app version in Support. Install the current 0.29.6 production release from Downloads for the latest features and fixes.
+
+- Test mute and unmute in a private call before relying on a new setup.
+
+What are sync levels?+
+
+In order to better communicate how MuteMe will work with the various video conferencing applications that you use, we came up with Sync Levels.
+
+Sync Levels explain how we work with video conference applications like Zoom or Teams. Each level represents a different amount of Sync.
+
+Level 1: Microphone Sync
+Our tech allows the system's default microphone to stay in sync with MuteMe. At this level, the mute/unmute button in the conferencing app won't change when your MuteMe status changes. Use this setting when you want to mute but don't want others to know you are muted.
+
+Level 2: Mute/Unmute Button Sync
+The system’s default microphone and the mute/unmute button in the conferencing app stays in sync with MuteMe.  At this level, MuteMe won't be able to see when you change your mute status from the conferencing app. Use this setting when you only want to use MuteMe to control your mute status but don't want others to be able to unmute you.
+
+Level 3: Full Sync
+The system’s default microphone and the mute/unmute button in the conferencing app are fully in sync with MuteMe.  At this level, MuteMe will detect when you change your mute status from the conferencing app. Use this setting when you still want to use the mute/unmute button in the conferencing app alongside MuteMe.
+
+MuteMe Keeps muting/unmuting by itself+
+
+Looks like your computer may have conflicting applications sending microphone commands at the same time. We recommend:
+
+1) close applications you are no longer using (ex: you may have both Zoom and Teams active)
+
+2) turn off microphone polling. Do this by going to microphone settings, selecting the microphone, and unchecking "Periodically check if this microphone was muted/unmuted"
+
+3) There could be a issue with EMI or electromagnetic interference, click here to learn more and update your firmware.
+
+MuteMe Overview+
+
+MuteMe is USB peripheral device used for those that engage in virtual meetings:
+
+- MuteMe uses our patent-pending technology and is the first illuminated button to both control your microphone AND sync with the conference application tool of your choice.
+
+- MuteMe lets you and others around you know when you are in a meeting and when you are muted/unmuted. This is ideal when working from home or when you get numerous interruptions.
+
+- MuteMe allows you to customize your color selection for each status. We are keeping folks preferences and visual impairments in mind. Today, there are 8 color options (including LED off).
+
+- MuteMe has numerous other features like sleep mode, brightness control, push-to-talk, push-to-mute, etc which make it the #1 tool ensuring you sound professional and are responsive when you want to be in virtual meetings.
+
+What are the unique features of MuteMe?+
+
+MuteMe has:
+- Capacitive Touch
+- Multi-color status selection (8 color options) to mute/unmute
+- Multi-mode selection: toggle, push-to-talk, or push-to-mute
+
+- Sleep mode
+
+- Brightness control (2 settings)
+
+- Pulse control (2 settings)
+
+- Multi-platform sync - syncs across multiple conferencing apps
+- Multi-OS compatibility - macOS, Windows 10, and Linux
+
+- USB-C connector. (USB-C/A cable and USB-A to USB-C adapter included in purchase).
+
+- Illuminated lighting 360° around the device to inform mute/unmute status to the user and those physically around you.
+
+What operating systems does MuteMe work with?+
+
+Current installers are available for Windows 10/11 64-bit, macOS 12 or newer with separate Intel and Apple Silicon downloads, and compatible Linux x64 systems using DEB or RPM packages. Linux support depends on your distribution, audio setup and meeting app; it is not limited to Ubuntu or system-microphone control in every integration.
+
+See Downloads, the Linux setup guide and the compatibility matrix. There is no ChromeOS desktop app. Optional local Whisper Dictation in 0.29.6 has additional requirements.
+
+Can MuteMe be used by those that are color blind or have visual impairments?+
+
+Yes. Users have 8 different color options including white, red, green, yellow, blue, purple, cyan and LED off to indicate mute/unmute status.
+
+MuteMe can indicate mute/unmute status change through sound. It beeps one time when going to mute, and twice when going to unmute.
+
+How does MuteMe connect to my computer?+
+
+MuteMe and Mütesync devices connect to your computer via USB. MuteMe has a USB-C port and comes with a USB-A to USB-C adapter, while MuteMe Mini is available in either USB-A or USB-C versions. MuteMe is a USB HID device that does not require drivers but does require the MuteMe software. Mütesync connects via USB-C and requires both drivers and the MuteMe software. For setup instructions, visit: muteme.com/pages/mutesyncdevicesetup. To download the software, go to: muteme.com/pages/downloads.
+
+Do you ship internationally?+
+
+Yes, we ship internationally! Standard international shipping rates will apply at checkout.
+
+Please note: We are not responsible for any additional taxes, duties, VAT, or tariffs that may be imposed by your country. All MuteMe products are made in China and ship from the United States. Any import-related charges are the responsibility of the recipient.
+
+Can I place a bulk order?+
+
+Absolutely! For orders of 10 units or more, please use our Bulk Order Calculator to configure your order and submit your request.
+
+If you're interested in custom engraving, please have your logo or artwork ready (vector format preferred). Once we receive your submission, we’ll follow up to review the artwork and answer any questions you may have. After that, we’ll generate a digital invoice and move your order into production once payment is complete.
+
+We typically respond within 24 hours.
+
+What if I have a bulk order I want engraved?+
+
+We love working with schools, corporations, and small businesses! MuteMe makes a great gift for students, clients, and employees—especially in welcome kits or thank-you packages.
+
+If you're interested in engraving your logo or custom text, please visit our Bulk Order Calculator to get started. For orders of 10 units or more, we offer custom engraving and volume discounts.
+
+Once you submit the form, we’ll follow up to confirm artwork and answer any questions. After that, we’ll send over a mock-up and digital invoice to finalize your order.
+
+Do you sell wholesale?+
+
+While we don’t offer traditional wholesale accounts at this time, we do support bulk orders for resale or distribution.
+
+If you're looking to purchase non-engraved units in bulk (10 or more), please use our Bulk Order Calculator to get instant pricing and submit your request.
+
+If you’re interested in a longer-term partnership or want to discuss wholesale opportunities in more detail, please email us at orders@muteme.com to set up a call.
+
+Is MuteMe compatible with mobile phones or iPads?+
+
+MuteMe is not currently compatible with iPhones, iPads, or Android devices. It is designed to work with Windows and macOS computers. While we offer limited support for Linux, our primary focus is ensuring a seamless experience on PC and Mac systems.
+
+Can you use two devices at the same time?+
+
+Yes, with MuteMe software version 0.24.8 or higher, you can use up to 8 devices at the same time. You can mix and match MuteMe Minis and Regulars in one setup. If you're using just two devices, no firmware update is needed. For more than two, firmware-upgraded devices or a preconfigured pack is required. Learn more and get setup instructions at muteme.com/pages/multidevicesupport.
+
+See All Questions ↗
+
+##
+Didn’t find what you are looking for?
+Please reach out to us via
+
+Customer Service Chat (Bottom Right)
+Email us at support@muteme.com
+For bulk orders, email us at orders@muteme.com
+
+Made for the way you meet
+
+## Find your meeting app.
+
+Your operating system and meeting app determine how MuteMe stays in sync. Find your app below, then follow its setup guide.
+
+01System microphone
+
+02Control from MuteMe
+
+03Two-way app sync
+Understand sync levels ↗
+
+### Zoom
+
+WindowsLevel 3
+
+macOSLevel 3
+
+LinuxLevel 1
+
+ChromeNot integrated
+
+Zoom setup ↗
+
+### Microsoft Teams
+
+WindowsLevel 3
+
+macOSLevel 3
+
+LinuxLevel 1
+
+ChromeNot integrated
+
+Microsoft Teams setup ↗
+
+### Google Meet
+
+WindowsLevel 3*
+
+macOSLevel 3*
+
+LinuxLevel 3*
+
+ChromeExtension + desktop app
+
+Google Meet setup ↗
+
+### Webex
+
+WindowsLevel 3
+
+macOSLevel 3
+
+LinuxLevel 1
+
+ChromeNot integrated
+
+Webex setup ↗
+
+### Discord
+
+WindowsLevel 3
+
+macOSLevel 3
+
+LinuxLevel 1
+
+ChromeNot integrated
+
+Discord setup ↗
+
+### Slack
+
+WindowsLevel 3
+
+macOSLevel 3 (0.29.6+)
+
+LinuxLevel 1
+
+ChromeNot integrated
+
+Slack setup ↗
+
+### GoToMeeting
+
+WindowsLevel 3
+
+macOSLevel 3
+
+LinuxLevel 1
+
+ChromeNot integrated
+
+GoToMeeting setup ↗
+
+### FaceTime
+
+WindowsN/A
+
+macOSLevel 3
+
+LinuxN/A
+
+ChromeN/A
+
+FaceTime setup ↗
+
+### RingCentral
+
+WindowsLevel 1
+
+macOSLevel 1
+
+LinuxLevel 1
+
+ChromeNot integrated
+
+Microphone control & limits ↗
+
+### OBS Studio
+
+WindowsLevel 3 (API)
+
+macOSLevel 3 (API)
+
+LinuxLevel 3 (API)
+
+ChromeNot integrated
+
+OBS Studio setup ↗
+
+Current production release: 0.29.6. These levels apply to the current Windows, macOS and Linux releases. Upgrade older builds for the latest integrations.
+
+Your setup matters. Level 2 and Level 3 may require configuration in your meeting app. Google Meet entries marked * use the MuteMe browser extension with the desktop app. Level 1 controls a supported system microphone; it does not promise that the meeting app’s mute icon changes.
+
+Linux support varies by app and audio setup. Review the listed levels and the Linux setup guide. Need a hand? Use MuteMe app → Support or contact our team.
+
+Get the MuteMe app
+
+## Make your next meeting easier.
+
+Find the right installer for your computer, then get your MuteMe ready to go.
+
+Windows ↓
+macOS ↓
+Linux ↓
+
+Setup & support →
+
+From the MuteMe blog
+
+## Ideas for a better workday.
+
+Explore meeting tips, product stories, and new ways to make room for focus.
+
+Explore the blog →
+
+A little less distraction.
+A lot more presence.
+
+## Company
+
+- Home
+
+- About Us
+
+- Order
+
+- Bulk Order
+
+- FAQs
+
+- Download
+
+- Contact Us
+
+- Affiliate Program
+
+## My Account
+
+- My Account
+
+- Login
+
+- Signup
+
+- My Orders
+
+- My Cart
+
+## Legal Policies
+
+- Search
+
+- Privacy Policy
+
+- Refund Policy
+
+- Shipping Policy
+
+- Terms of Service
+
+- Do not sell my personal information
+
+## Need Help? Contact Us
+
+Customer Service Chat (Bottom Right)
+Email us at support@muteme.com
+For bulk orders, email us at orders@muteme.com
+
+© 2026 MuteMe. All rights reserved.
+
+- Facebook
+
+- Twitter
+
+- Instagram
+
+- Youtube
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+LanguageEnglishfrançaisDeutschEspañol
+
+Country / regionAfghanistan (AFN)Åland Islands (EUR)Albania (ALL)Algeria (DZD)Andorra (EUR)Angola (USD)Anguilla (XCD)Antigua & Barbuda (XCD)Argentina (USD)Armenia (AMD)Aruba (AWG)Ascension Island (SHP)Australia (AUD)Austria (EUR)Azerbaijan (AZN)Bahamas (BSD)Bahrain (USD)Bangladesh (BDT)Barbados (BBD)Belarus (USD)Belgium (EUR)Belize (BZD)Benin (XOF)Bermuda (USD)Bhutan (USD)Bolivia (BOB)Bosnia & Herzegovina (BAM)Botswana (BWP)Brazil (USD)British Indian Ocean Territory (USD)British Virgin Islands (USD)Brunei (BND)Bulgaria (EUR)Burkina Faso (XOF)Burundi (BIF)Cambodia (KHR)Cameroon (XAF)Canada (CAD)Cape Verde (CVE)Caribbean Netherlands (USD)Cayman Islands (KYD)Central African Republic (XAF)Chad (XAF)Chile (USD)China (CNY)Christmas Island (AUD)Cocos (Keeling) Islands (AUD)Colombia (USD)Comoros (KMF)Congo - Brazzaville (XAF)Congo - Kinshasa (CDF)Cook Islands (NZD)Costa Rica (CRC)Côte d’Ivoire (XOF)Croatia (EUR)Curaçao (ANG)Cyprus (EUR)Czechia (CZK)Denmark (DKK)Djibouti (DJF)Dominica (XCD)Dominican Republic (DOP)Ecuador (USD)Egypt (EGP)El Salvador (USD)Equatorial Guinea (XAF)Eritrea (USD)Estonia (EUR)Eswatini (USD)Ethiopia (ETB)Falkland Islands (FKP)Faroe Islands (DKK)Fiji (FJD)Finland (EUR)France (EUR)French Guiana (EUR)French Polynesia (XPF)French Southern Territories (EUR)Gabon (XAF)Gambia (GMD)Georgia (USD)Germany (EUR)Ghana (USD)Gibraltar (GBP)Greece (EUR)Greenland (DKK)Grenada (XCD)Guadeloupe (EUR)Guatemala (GTQ)Guernsey (GBP)Guinea (GNF)Guinea-Bissau (XOF)Guyana (GYD)Haiti (USD)Honduras (HNL)Hong Kong SAR (HKD)Hungary (HUF)Iceland (ISK)India (INR)Indonesia (IDR)Iraq (USD)Ireland (EUR)Isle of Man (GBP)Israel (ILS)Italy (EUR)Jamaica (JMD)Japan (JPY)Jersey (GBP)Jordan (USD)Kazakhstan (KZT)Kenya (KES)Kiribati (AUD)Kosovo (EUR)Kuwait (USD)Kyrgyzstan (KGS)Laos (LAK)Latvia (EUR)Lebanon (LBP)Lesotho (USD)Liberia (USD)Libya (USD)Liechtenstein (CHF)Lithuania (EUR)Luxembourg (EUR)Macao SAR (MOP)Madagascar (USD)Malawi (MWK)Malaysia (MYR)Maldives (MVR)Mali (XOF)Malta (EUR)Martinique (EUR)Mauritania (USD)Mauritius (MUR)Mayotte (EUR)Mexico (USD)Moldova (MDL)Monaco (EUR)Mongolia (MNT)Montenegro (EUR)Montserrat (XCD)Morocco (MAD)Mozambique (USD)Myanmar (Burma) (MMK)Namibia (USD)Nauru (AUD)Nepal (NPR)Netherlands (EUR)New Caledonia (XPF)New Zealand (NZD)Nicaragua (NIO)Niger (XOF)Nigeria (NGN)Niue (NZD)Norfolk Island (AUD)North Macedonia (MKD)Norway (USD)Oman (USD)Pakistan (PKR)Palestinian Territories (ILS)Panama (USD)Papua New Guinea (PGK)Paraguay (PYG)Peru (PEN)Philippines (PHP)Pitcairn Islands (NZD)Poland (PLN)Portugal (EUR)Qatar (QAR)Réunion (EUR)Romania (RON)Russia (USD)Rwanda (RWF)Samoa (WST)San Marino (EUR)São Tomé & Príncipe (STD)Saudi Arabia (SAR)Senegal (XOF)Serbia (RSD)Seychelles (USD)Sierra Leone (SLL)Singapore (SGD)Sint Maarten (ANG)Slovakia (EUR)Slovenia (EUR)Solomon Islands (SBD)Somalia (USD)South Africa (USD)South Georgia & South Sandwich Islands (GBP)South Korea (KRW)South Sudan (USD)Spain (EUR)Sri Lanka (LKR)St. Barthélemy (EUR)St. Helena (SHP)St. Kitts & Nevis (XCD)St. Lucia (XCD)St. Martin (EUR)St. Pierre & Miquelon (EUR)St. Vincent & Grenadines (XCD)Sudan (USD)Suriname (USD)Svalbard & Jan Mayen (USD)Sweden (SEK)Switzerland (CHF)Taiwan (TWD)Tajikistan (TJS)Tanzania (TZS)Thailand (THB)Timor-Leste (USD)Togo (XOF)Tokelau (NZD)Tonga (TOP)Trinidad & Tobago (TTD)Tristan da Cunha (GBP)Tunisia (USD)Türkiye (USD)Turkmenistan (USD)Turks & Caicos Islands (USD)Tuvalu (AUD)U.S. Outlying Islands (USD)Uganda (UGX)Ukraine (UAH)United Arab Emirates (AED)United Kingdom (GBP)United States (USD)Uruguay (UYU)Uzbekistan (UZS)Vanuatu (VUV)Vatican City (EUR)Venezuela (USD)Vietnam (VND)Wallis & Futuna (XPF)Western Sahara (MAD)Yemen (YER)Zambia (USD)Zimbabwe (USD)
+
+Update
+
+English
+
+-
+Spanish
+
+-
+German
+
+-
+French
+
+-
+English

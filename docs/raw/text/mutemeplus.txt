@@ -1,0 +1,220 @@
+MuteMe Plus | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe · Setup & support
+
+# More control, included with your device.
+
+MuteMe+ is a collection of app features for MuteMe device owners. Connect a supported device to unlock them—there is no additional subscription.
+
+Explore the features
+Get the app
+
+Make the app fit your workflow.
+Connect once. Keep your options open.
+Good to know.
+
+## Make the app fit your workflow.
+
+Dictation · 0.29.6
+Turn speech into text with your MuteMe button outside meetings. Use local Whisper on supported Macs and Windows/Linux x64 computers, or launch built-in dictation on Mac or Windows. Whisper works offline after its model download; built-in engines follow your operating system’s recognition and privacy settings. Explore Dictation and setup.
+Multi-device support
+Connect up to eight MuteMe devices for shared desks, rooms or multiple controls.
+Mute/unmute status bar
+Keep a visible on-screen status indicator when the hardware is out of view.
+Not-in-meeting actions
+Use the button for supported actions outside meetings, such as opening a page, muting speakers, taking a screenshot or opening the emoji keyboard.
+Keyboard shortcuts
+Use a global hotkey to simulate a MuteMe button press.
+
+Available actions depend on your app version, operating system and configuration. The core mute/unmute software remains free.
+
+Trying Dictation? Install MuteMe 0.29.6, then open MuteMe+ → Not in Meeting Actions → Dictation. Local recording needs microphone access; automatic paste depends on your platform and permissions. The guide explains supported computers and clipboard fallback.
+
+## Connect once. Keep your options open.
+
+-
+All device families: Original MuteMe, Mini and MuteSync include MuteMe+ access.
+
+-
+30-day grace period: features remain available for up to 30 days after disconnecting. Reconnect the device to renew access.
+
+-
+No recurring fee: access is included with the hardware.
+
+-
+Multiple computers: connect the device to the computer where you want to use the owner features.
+
+## Good to know.
+
+Does an older device qualify?
+Yes. The published owner policy includes devices regardless of purchase date. Use an app version that includes MuteMe+.
+Must the device stay connected?
+No. The grace period lasts up to 30 days after disconnection; reconnect to keep access active.
+Can the feature collection change?
+Yes. Features may move into the free app as new owner features are added. The list identifies features available in the app and states feature-specific version and platform requirements. It does not promise every future feature.
+
+Shop MuteMe devices or send a feature suggestion.
+
+Feature overview updated November 12, 2026; Dictation availability is for 0.29.6.
+
+We’re here to help
+
+## Still need a hand?
+
+The best way to contact us is through the Support tab in the MuteMe app. Include your device, operating system, app version and what you have already tried.
+
+MuteMe app → Support
+
+Contact support on the website
+Browse setup & support
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

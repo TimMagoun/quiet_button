@@ -1,0 +1,242 @@
+Slack Configuration | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+MuteMe · Setup & support
+
+# Set up MuteMe for Slack huddles.
+
+MuteMe 0.29.6 adds native Slack huddle sync on macOS and restores Windows huddle controls. Choose Full Sync for app-button control, or use Level 1 microphone control with older MuteMe releases on macOS.
+
+Start setup
+Get the MuteMe app
+
+Windows desktop
+Level 3 — Full Sync
+
+macOS desktop
+0.29.6: Level 3 — Full Sync
+
+The macOS Full Sync instructions below are for MuteMe 0.29.6. Check your version in MuteMe’s Support tab and use the Downloads page to install the production release. If you are staying on an older stable release, follow the macOS Level 1 instructions below. At Level 1, Slack’s mute button remains separate from your microphone’s mute state.
+
+Choose the same microphone
+Windows: enable Full Sync
+macOS: Full Sync or Level 1
+Check a huddle before relying on it
+
+## Choose the same microphone
+
+-
+
+### Check Slack’s audio preferences
+
+In Slack, open your profile picture menu, then Preferences → Audio & video → Microphone. Choose the microphone you intend to use. If you choose the system default, make sure your computer’s default input matches.
+
+-
+
+### Check MuteMe’s microphone settings
+
+Find that input under Connected Microphones in MuteMe and enable Control this microphone with MuteMe. On macOS, use the same system-default microphone in Slack for Level 1 control.
+
+## Windows: enable Full Sync
+
+-
+
+### Open App Sync Settings
+
+In MuteMe, open App Sync Settings. If Slack is missing from the enabled integrations, choose Modify next to Enabled App Integrations and enable it.
+
+-
+
+### Choose Full Sync
+
+Select Slack and set Sync Level to Level 3 — Full Sync. This mode is intended to keep MuteMe and the meeting app’s mute button in sync in both directions. Level 2 sends changes from MuteMe but does not track changes made with the app’s own mute button.
+
+## macOS: Full Sync or Level 1
+
+### MuteMe 0.29.6: enable Full Sync
+
+Use the Slack desktop app. In MuteMe’s App Sync Settings, enable Slack through Enabled App Integrations → Modify if needed, then select Level 3 — Full Sync. This adds two-way microphone mute synchronization and camera-state synchronization for supported huddles.
+
+When MuteMe shows macOS Permissions Needed, choose Grant Permissions. Follow the Accessibility step and any Automation — System Events prompt shown for Slack App Sync. Allow MuteMe to restart when requested. Slack separately needs access to your microphone and, if you use video, your camera.
+
+### Older stable releases or Level 1 microphone control
+
+If you are using an older MuteMe release on macOS without native Slack huddle sync, enable Slack in App Sync Settings and choose Level 1 — Microphone Sync. Level 1 remains an option when you only want to control the operating-system microphone.
+
+Slack’s in-app mute button remains separate at this level. If Slack itself is muted, unmute it in Slack before using MuteMe to control your microphone.
+
+For a declined or missing permission, follow MuteMe’s prompt or see the macOS permissions guide. Grant the access requested for the features you enable.
+
+## Check a huddle before relying on it
+
+Use a private huddle to confirm that muting with MuteMe stops your audio and unmuting restores it. With 0.29.6 at Level 3 on Windows or macOS, also check that changing Slack’s mute button updates MuteMe. If you use camera controls, confirm that Slack’s camera button and MuteMe’s camera indicator agree. At Level 1, judge the result by the audio rather than expecting Slack’s button to change.
+
+The native huddle controls in 0.29.6 require Slack’s English interface. These instructions cover Slack desktop huddles, not Slack in a browser. If detection fails, restore the huddle window, recheck your sync level and permissions, and repeat the private test.
+
+Some microphone drivers or virtual inputs do not support operating-system mute control. If audio continues while MuteMe indicates muted, stop and check the selected input and its support.
+
+We're here to help
+
+## Still need a hand?
+
+The best way to contact us is through the Support tab in the MuteMe app. Include your operating system, MuteMe app version, meeting app and what you have already tried.
+
+MuteMe app → Support
+
+Contact support on the website
+
+Browse setup & support
+
+Official reference links
+
+- Slack: adjust your huddles preferences
+
+##
+
+##
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-

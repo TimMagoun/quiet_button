@@ -1,0 +1,296 @@
+April MuteMe Update | MuteMe
+
+Home
+
+Order
+
+Order →
+MuteMe OriginalMuteMe MiniMuteMe ClickMuteMe EngravedMutesyncAccessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+0
+
+Home
+
+Order
+- Order
+
+- MuteMe Original
+
+- MuteMe Mini
+
+- MuteMe Click
+
+- MuteMe Engraved
+
+- Mutesync
+
+- Accessories
+
+Bulk Order
+
+Discover MuteMe
+
+Support
+
+Downloads
+
+About Us
+
+Contact Us
+
+My account
+
+Facebook
+Twitter
+Instagram
+YouTube
+
+Search MuteMeSearch
+
+Skip to content
+
+← News
+
+The MuteMe journal
+
+# April MuteMe Update
+
+Apr 01, 2021
+Posted by Handeep Kaur
+
+Beta TestingFinal PackagingGetting Ready
+
+Hi backers,
+
+As we pull into the final stretch of getting MuteMe to your homes, schools and offices, we want to provide an important update on our progress and distribution status.  As of now, here is where we stand with MuteMe:
+
+--> WHAT WE NEED FROM YOU (Kickstarter only) <-- 
+
+- Survey will be sent out today (April 1st,  2021) - This is VERY important that you provide us your shipping information so you can receive your MuteMe (Kickstarter doesn't collect it automatically, so it is up to all of us to get this information via survey).  This is the only survey Kickstarter allows us to send.
+
+- Please fill out the entire survey. We are asking some additional questions that will help us prioritize/expedite requests.
+
+- For early backers with backer ID #396 and prior,  free engraving was a perk offered as a thank you for being one of the first to believe in MuteMe (perk was valid up to the first 25K raised). You will need to submit your text of choice for engraving in the survey. If none is submitted, you'll receive a regular branded MuteMe. *See bottom of update for engraving requirements
+
+Manufacturing & Delivery 
+
+- Due to a global chip (IC) shortage, we are experiencing a delay in our schedule.  Right as we were getting ready to procure 8,000 ICs, we learned the global supply of 40,000+ had dwindled down to only 4,000. We were on target to distribute as originally planned but we were unable to predict this massive shortage. 
+
+- Fortunately, a few days ago we were able secure the chips we needed and high-volume manufacturing is set to begin in 2 weeks.
+
+- Additionally, the delay has given our development team a chance to incorporate more requests (like upgrading to a USB-C connector which we had already been testing). This coupled with an optimized PCB design and optimized housing ensures you'll be getting the best product possible.  
+
+- Our team continues to receive manufacturing samples. Here is a quick video of injection molding and picture of samples we just received yesterday.  These samples are going out to our second wave of beta testers this week. 
+
+- Our strategic partnership for quality assurance remains in place and we plan to have a second inspection completed by the end of the month.
+
+- We have acquired space for quality assurance and packaging locally and gathering help to fulfill orders. Our team has decided we will personally inspect every device shipping out in our first batch.
+
+We expect to begin shipping to our early backers by early May and expect to fulfill all preorders by the end of May.
+
+OS and Platform Support 
+
+- OS Compatibility – MuteMe supports Windows, macOS, and Linux operating systems.
+
+- Platform Compatibility - We are continually working on adding more platforms that are your tool of choice. Stay tuned for future updates as we expand platform compatibility.  
+
+Connectivity 
+
+- The delay has not stopped us from working around the clock. We re-evaluated your feedback and have changed the device connector from micro USB to now support USB-C! This was one of the top requests by numerous and very passionate backers (thank you). We had hundreds of conversations within the team of how to pull this off without adding delay. With the global chip storage, we can confidently say we will be shipping devices with USB-C. 
+
+-  Note: a USB-A/C adapter will be included in each MuteMe package for your convenience and ensure maximum compatibility.  
+
+Beta Software Testing 
+
+- We are done with alpha-testing and now deep into beta-testing our devices and debugging.
+
+- Our packaging has been finalized:
+
+Custom Engraving 
+
+- Bulk Orders - For those interested in bulk orders, we offer custom engraving for quantities of 25 or more! Please reach out to orders@muteme.com for more info!
+
+*Engraving Requirements
+
+- You can have up to 22 characters (including spaces) which will be on one line
+
+- If no engraving is requested, you will receive the normal branded MuteMe with our logo
+
+There are some restrictions on how we can personalize your products. We can’t:
+
+- Use special characters (eg % and *) or emojis
+
+- Add offensive or inappropriate text
+
+- Apply text which may violate the integrity and reputation of MuteMe or any of its subsidiaries
+
+- Apply text which may violate trademarks that are not owned by you
+
+# As seen on:
+
+MuteMe - The first illuminated button that stays in sync with your video conferencing tool of choice!
+
+Thanks!
+
+MuteMe Team
+
+## Share this article
+
+Share
+
+Tweet
+
+Pin it
+
+LinkedIn
+
+## Keep reading.
+All articles ↗
+
+More recent
+
+Shipping Month is Finally Here!
+Apr 30, 2021
+
+Earlier
+How to work from home like an expert
+Mar 22, 2021
+
+Get the MuteMe app
+
+## Make your next meeting easier.
+
+Find the right installer for your computer, then get your MuteMe ready to go.
+
+Windows ↓
+macOS ↓
+Linux ↓
+
+Setup & support →
+
+From the MuteMe blog
+
+## Ideas for a better workday.
+
+Explore meeting tips, product stories, and new ways to make room for focus.
+
+Explore the blog →
+
+A little less distraction.
+A lot more presence.
+
+## Company
+
+- Home
+
+- About Us
+
+- Order
+
+- Bulk Order
+
+- FAQs
+
+- Download
+
+- Contact Us
+
+- Affiliate Program
+
+## My Account
+
+- My Account
+
+- Login
+
+- Signup
+
+- My Orders
+
+- My Cart
+
+## Legal Policies
+
+- Search
+
+- Privacy Policy
+
+- Refund Policy
+
+- Shipping Policy
+
+- Terms of Service
+
+- Do not sell my personal information
+
+## Need Help? Contact Us
+
+Customer Service Chat (Bottom Right)
+Email us at support@muteme.com
+For bulk orders, email us at orders@muteme.com
+
+© 2026 MuteMe. All rights reserved.
+
+- Facebook
+
+- Twitter
+
+- Instagram
+
+- Youtube
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+LanguageEnglishfrançaisDeutschEspañol
+
+Country / regionAfghanistan (AFN)Åland Islands (EUR)Albania (ALL)Algeria (DZD)Andorra (EUR)Angola (USD)Anguilla (XCD)Antigua & Barbuda (XCD)Argentina (USD)Armenia (AMD)Aruba (AWG)Ascension Island (SHP)Australia (AUD)Austria (EUR)Azerbaijan (AZN)Bahamas (BSD)Bahrain (USD)Bangladesh (BDT)Barbados (BBD)Belarus (USD)Belgium (EUR)Belize (BZD)Benin (XOF)Bermuda (USD)Bhutan (USD)Bolivia (BOB)Bosnia & Herzegovina (BAM)Botswana (BWP)Brazil (USD)British Indian Ocean Territory (USD)British Virgin Islands (USD)Brunei (BND)Bulgaria (EUR)Burkina Faso (XOF)Burundi (BIF)Cambodia (KHR)Cameroon (XAF)Canada (CAD)Cape Verde (CVE)Caribbean Netherlands (USD)Cayman Islands (KYD)Central African Republic (XAF)Chad (XAF)Chile (USD)China (CNY)Christmas Island (AUD)Cocos (Keeling) Islands (AUD)Colombia (USD)Comoros (KMF)Congo - Brazzaville (XAF)Congo - Kinshasa (CDF)Cook Islands (NZD)Costa Rica (CRC)Côte d’Ivoire (XOF)Croatia (EUR)Curaçao (ANG)Cyprus (EUR)Czechia (CZK)Denmark (DKK)Djibouti (DJF)Dominica (XCD)Dominican Republic (DOP)Ecuador (USD)Egypt (EGP)El Salvador (USD)Equatorial Guinea (XAF)Eritrea (USD)Estonia (EUR)Eswatini (USD)Ethiopia (ETB)Falkland Islands (FKP)Faroe Islands (DKK)Fiji (FJD)Finland (EUR)France (EUR)French Guiana (EUR)French Polynesia (XPF)French Southern Territories (EUR)Gabon (XAF)Gambia (GMD)Georgia (USD)Germany (EUR)Ghana (USD)Gibraltar (GBP)Greece (EUR)Greenland (DKK)Grenada (XCD)Guadeloupe (EUR)Guatemala (GTQ)Guernsey (GBP)Guinea (GNF)Guinea-Bissau (XOF)Guyana (GYD)Haiti (USD)Honduras (HNL)Hong Kong SAR (HKD)Hungary (HUF)Iceland (ISK)India (INR)Indonesia (IDR)Iraq (USD)Ireland (EUR)Isle of Man (GBP)Israel (ILS)Italy (EUR)Jamaica (JMD)Japan (JPY)Jersey (GBP)Jordan (USD)Kazakhstan (KZT)Kenya (KES)Kiribati (AUD)Kosovo (EUR)Kuwait (USD)Kyrgyzstan (KGS)Laos (LAK)Latvia (EUR)Lebanon (LBP)Lesotho (USD)Liberia (USD)Libya (USD)Liechtenstein (CHF)Lithuania (EUR)Luxembourg (EUR)Macao SAR (MOP)Madagascar (USD)Malawi (MWK)Malaysia (MYR)Maldives (MVR)Mali (XOF)Malta (EUR)Martinique (EUR)Mauritania (USD)Mauritius (MUR)Mayotte (EUR)Mexico (USD)Moldova (MDL)Monaco (EUR)Mongolia (MNT)Montenegro (EUR)Montserrat (XCD)Morocco (MAD)Mozambique (USD)Myanmar (Burma) (MMK)Namibia (USD)Nauru (AUD)Nepal (NPR)Netherlands (EUR)New Caledonia (XPF)New Zealand (NZD)Nicaragua (NIO)Niger (XOF)Nigeria (NGN)Niue (NZD)Norfolk Island (AUD)North Macedonia (MKD)Norway (USD)Oman (USD)Pakistan (PKR)Palestinian Territories (ILS)Panama (USD)Papua New Guinea (PGK)Paraguay (PYG)Peru (PEN)Philippines (PHP)Pitcairn Islands (NZD)Poland (PLN)Portugal (EUR)Qatar (QAR)Réunion (EUR)Romania (RON)Russia (USD)Rwanda (RWF)Samoa (WST)San Marino (EUR)São Tomé & Príncipe (STD)Saudi Arabia (SAR)Senegal (XOF)Serbia (RSD)Seychelles (USD)Sierra Leone (SLL)Singapore (SGD)Sint Maarten (ANG)Slovakia (EUR)Slovenia (EUR)Solomon Islands (SBD)Somalia (USD)South Africa (USD)South Georgia & South Sandwich Islands (GBP)South Korea (KRW)South Sudan (USD)Spain (EUR)Sri Lanka (LKR)St. Barthélemy (EUR)St. Helena (SHP)St. Kitts & Nevis (XCD)St. Lucia (XCD)St. Martin (EUR)St. Pierre & Miquelon (EUR)St. Vincent & Grenadines (XCD)Sudan (USD)Suriname (USD)Svalbard & Jan Mayen (USD)Sweden (SEK)Switzerland (CHF)Taiwan (TWD)Tajikistan (TJS)Tanzania (TZS)Thailand (THB)Timor-Leste (USD)Togo (XOF)Tokelau (NZD)Tonga (TOP)Trinidad & Tobago (TTD)Tristan da Cunha (GBP)Tunisia (USD)Türkiye (USD)Turkmenistan (USD)Turks & Caicos Islands (USD)Tuvalu (AUD)U.S. Outlying Islands (USD)Uganda (UGX)Ukraine (UAH)United Arab Emirates (AED)United Kingdom (GBP)United States (USD)Uruguay (UYU)Uzbekistan (UZS)Vanuatu (VUV)Vatican City (EUR)Venezuela (USD)Vietnam (VND)Wallis & Futuna (XPF)Western Sahara (MAD)Yemen (YER)Zambia (USD)Zimbabwe (USD)
+
+Update
+
+English
+
+-
+Spanish
+
+-
+German
+
+-
+French
+
+-
+English
