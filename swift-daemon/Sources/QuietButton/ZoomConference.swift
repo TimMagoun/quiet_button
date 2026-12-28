@@ -14,8 +14,8 @@ final class ZoomConference: AXConferenceEngine {
     private var windowElement: AXUIElement?
     private var tabGroupElement: AXUIElement?
 
-    init(muteShortcut: KeyShortcut = .zoomMuteDefault, isEnabled: @escaping () -> Bool = { true }) {
-        super.init(id: "zoom", bundleIDs: Self.bundleIDs, muteShortcut: muteShortcut, isEnabled: isEnabled)
+    init(muteShortcut: KeyShortcut = .zoomMuteDefault) {
+        super.init(id: "zoom", bundleIDs: Self.bundleIDs, muteShortcut: muteShortcut)
     }
 
     override func measureSignal() -> SignalReading {

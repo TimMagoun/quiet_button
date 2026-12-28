@@ -1,6 +1,6 @@
 import Foundation
 
-/// In-memory + JSONL debug log backing the popover Debug tab.
+/// In-memory + JSONL debug log backing the Settings window's Debug tab.
 final class DebugLog: ObservableObject, @unchecked Sendable {
     struct Entry: Identifiable, Equatable {
         let id = UUID()

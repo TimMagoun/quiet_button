@@ -17,15 +17,14 @@ enum SignalReading {
 /// revalidation, adaptive polling, and the direction-aware fail-closed
 /// command gate. An adapter supplies only `measureSignal()` (its window
 /// resolution + parse) and `actuateMute(currentMuted:)` (its delivery);
-/// element caching strategy stays adapter-owned. Enabled apps report
-/// `.outsideMeeting` instead of polling.
+/// element caching strategy stays adapter-owned. An app that isn't
+/// running reports `.outsideMeeting` without polling its tree.
 @MainActor
 class AXConferenceEngine: ConferenceApp {
     let id: String
     var onObservation: ((MeetingObservation) -> Void)?
 
     var muteShortcut: KeyShortcut
-    var isEnabled: () -> Bool
 
     private let bundleIDs: [String]
 
@@ -39,13 +38,11 @@ class AXConferenceEngine: ConferenceApp {
     init(
         id: String,
         bundleIDs: [String],
-        muteShortcut: KeyShortcut,
-        isEnabled: @escaping () -> Bool = { true }
+        muteShortcut: KeyShortcut
     ) {
         self.id = id
         self.bundleIDs = bundleIDs
         self.muteShortcut = muteShortcut
-        self.isEnabled = isEnabled
     }
 
     /// Fresh measurement of this adapter's meeting signal. Pure read —
@@ -66,7 +63,7 @@ class AXConferenceEngine: ConferenceApp {
                 switch obs {
                 case .inMeeting, .unverified: delay = 250_000_000
                 case .outsideMeeting:
-                    delay = self.appPID != 0 ? 2_000_000_000 : 10_000_000_000
+                    delay = self.isAppRunning ? 2_000_000_000 : 10_000_000_000
                 }
                 try? await Task.sleep(nanoseconds: delay)
             }
@@ -74,8 +71,12 @@ class AXConferenceEngine: ConferenceApp {
     }
 
     /// Pure read: no confirmation side effect (see `confirmIfMatching`).
+    /// An app that isn't running has no meeting — skip its AX tree.
     func measure() -> MeetingObservation {
-        guard isEnabled() else { return .outsideMeeting }
+        guard isAppRunning else {
+            clearIdentity()
+            return .outsideMeeting
+        }
         switch measureSignal() {
         case .noMeetingWindow: return .outsideMeeting
         case .parsed(let muted): return .inMeeting(muted: muted)
@@ -95,7 +96,6 @@ class AXConferenceEngine: ConferenceApp {
 
     @discardableResult
     func commandMute(live: Bool) -> Bool {
-        guard isEnabled() else { return false }
         guard let current = measureMuted() else { return false }
         let wantMuted = !live
         guard current != wantMuted else { return false }
@@ -156,6 +156,10 @@ class AXConferenceEngine: ConferenceApp {
     }
 
     // MARK: - Identity (revalidated on every use; pid reuse must not pass)
+
+    /// Cheap running-app check (`NSRunningApplication` lookup, no AX
+    /// messaging): false when no app for this adapter's bundle IDs is open.
+    var isAppRunning: Bool { findAppPID() != nil }
 
     /// Resolve (once, then revalidate) the app element for this adapter's
     /// bundle IDs. Returns nil when the app is not running or the cached

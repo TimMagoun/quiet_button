@@ -8,11 +8,9 @@ public enum InteractionMode: String, Codable, CaseIterable, Sendable {
 /// Per-conference-app configuration.
 public struct ConferenceConfig: Codable, Equatable, Sendable {
     public var muteShortcut: KeyShortcut
-    public var enabled: Bool
 
-    public init(muteShortcut: KeyShortcut, enabled: Bool = true) {
+    public init(muteShortcut: KeyShortcut) {
         self.muteShortcut = muteShortcut
-        self.enabled = enabled
     }
 
     public static func zoomDefault() -> ConferenceConfig {
@@ -96,7 +94,7 @@ public struct DaemonConfig: Codable, Equatable, Sendable {
             let fallback = ConferenceConfig.factoryDefault(for: appID, legacyMirror: muteShortcut)
             if let entry = decodedConferences[appID] {
                 if !entry.muteShortcut.isValid {
-                    decodedConferences[appID] = ConferenceConfig(muteShortcut: fallback.muteShortcut, enabled: entry.enabled)
+                    decodedConferences[appID] = ConferenceConfig(muteShortcut: fallback.muteShortcut)
                 }
             } else {
                 decodedConferences[appID] = fallback
@@ -137,10 +135,6 @@ public struct DaemonConfig: Codable, Equatable, Sendable {
 
     public func shortcut(for appID: String) -> KeyShortcut {
         conferenceConfig(for: appID).muteShortcut
-    }
-
-    public func isConferenceEnabled(_ appID: String) -> Bool {
-        conferences[appID]?.enabled ?? true
     }
 
     /// Record a shortcut for an app; keeps the legacy `muteShortcut` mirror

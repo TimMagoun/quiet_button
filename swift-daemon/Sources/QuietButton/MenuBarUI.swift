@@ -64,10 +64,11 @@ private extension InteractionMode {
     }
 }
 
-/// Owns the menu-bar status item and its popover. The status icon mirrors
-/// the pad button: tinted with the active LED preset's color in a meeting,
-/// amber with a "!" on divergence, plain template icon outside a meeting.
-enum PopoverTab: String, CaseIterable {
+/// Owns the menu-bar status item, its `NSMenu`, and the Settings window.
+/// The status icon mirrors the pad button: tinted with the active LED
+/// preset's color in a meeting, amber with a "!" on divergence, plain
+/// template icon outside a meeting.
+enum SettingsTab: String, CaseIterable {
     case settings = "Settings"
     case debug = "Debug"
 }
@@ -229,8 +230,10 @@ private final class ShortcutRecorderNSButton: NSButton {
 }
 
 @MainActor
-final class MenuBarController: ObservableObject {
-    @Published var config: DaemonConfig
+final class MenuBarController: NSObject, ObservableObject, NSMenuDelegate {
+    @Published var config: DaemonConfig {
+        didSet { persistConfigAfterUserEdit() }
+    }
     @Published private(set) var isAccessibilityTrusted: Bool
     /// Live daemon status text.
     @Published var daemonStatus: String = "Starting…"
@@ -238,22 +241,22 @@ final class MenuBarController: ObservableObject {
     @Published private(set) var displayState: DisplayState?
     /// True while the shortcut recorder is armed.
     @Published var isRecordingShortcut = false
-    /// Selected popover tab.
-    @Published var selectedTab: PopoverTab = .settings
+    @Published var selectedTab: SettingsTab = .settings
 
     private let store = ConfigStore()
     private var statusItem: NSStatusItem?
-    private var popover: NSPopover?
+    private var settingsWindow: NSWindow?
     private var appearanceObserver: NSObjectProtocol?
     private var synchronizingLaunchItem = false
 
-    init() {
+    override init() {
         let loaded = store.load()
         config = loaded.config
         if let warning = loaded.warning {
             dbg("%@", warning)
         }
         isAccessibilityTrusted = AccessibilityTrust.isTrusted()
+        super.init()
     }
 
     func install() {
@@ -261,10 +264,10 @@ final class MenuBarController: ObservableObject {
         item.autosaveName = "QuietButtonStatusItem"
         if let button = item.button {
             button.toolTip = "QuietButton"
-            button.target = self
-            button.action = #selector(togglePopover(_:))
-            button.sendAction(on: [.leftMouseDown])
         }
+        let menu = NSMenu()
+        menu.delegate = self
+        item.menu = menu
         statusItem = item
         refreshStatusIcon()
         // Repaint the baked icon on appearance change. Observe the
@@ -277,13 +280,6 @@ final class MenuBarController: ObservableObject {
                 Task { @MainActor [weak self] in self?.refreshStatusIcon() }
             }
         }
-
-        let popover = NSPopover()
-        popover.contentSize = NSSize(width: 340, height: 620)
-        popover.behavior = .transient
-        popover.animates = true
-        popover.contentViewController = NSHostingController(rootView: MenuBarPopoverView(controller: self))
-        self.popover = popover
 
         if !isAccessibilityTrusted {
             AccessibilityTrust.requestPrompt()
@@ -303,7 +299,7 @@ final class MenuBarController: ObservableObject {
     /// Set by AppDelegate after the coordinator exists.
     var onConfigChanged: ((DaemonConfig) -> Void)?
 
-    func persistConfigAfterUserEdit() {
+    private func persistConfigAfterUserEdit() {
         do {
             try store.save(config)
         } catch {
@@ -368,7 +364,7 @@ final class MenuBarController: ObservableObject {
         if conflict {
             button.image = base
             button.imagePosition = .imageOnly
-            button.toolTip = "QuietButton — multiple meetings active; pad paused (see popover)"
+            button.toolTip = "QuietButton — multiple meetings active; pad paused (see Settings)"
             return
         }
         if inMeeting, let state {
@@ -382,7 +378,7 @@ final class MenuBarController: ObservableObject {
                 : tinted
             button.imagePosition = .imageOnly
             button.toolTip = state.diverged
-                ? "QuietButton — state mismatch: the last toggle didn't land (see popover details)"
+                ? "QuietButton — state mismatch: the last toggle didn't land (see Settings)"
                 : "QuietButton"
             return
         }
@@ -392,15 +388,220 @@ final class MenuBarController: ObservableObject {
         button.toolTip = "QuietButton"
     }
 
-    @objc private func togglePopover(_ sender: AnyObject?) {
-        guard let popover, let button = statusItem?.button else { return }
+    // MARK: - Menu
+
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        populate(menu)
+    }
+
+    private func populate(_ menu: NSMenu) {
         refreshTrust()
-        if popover.isShown {
-            popover.performClose(sender)
-        } else {
-            NSApp.activate(ignoringOtherApps: true)
-            popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+        menu.removeAllItems()
+
+        func disabled(_ title: String) -> NSMenuItem {
+            let item = NSMenuItem(title: title, action: nil, keyEquivalent: "")
+            item.isEnabled = false
+            return item
         }
+
+        menu.addItem(disabled(statusSummary))
+
+        let state = displayState
+        let hasDiverged = state?.diverged == true
+            && state?.conferenceConflict != true && state?.unverified != true
+        if !isAccessibilityTrusted || hasDiverged {
+            menu.addItem(.separator())
+            if hasDiverged {
+                menu.addItem(disabled("State mismatch — tap again"))
+            }
+            if !isAccessibilityTrusted {
+                let grant = NSMenuItem(
+                    title: "Grant Accessibility…", action: #selector(requestAccessibilityFromMenu(_:)),
+                    keyEquivalent: "")
+                grant.target = self
+                menu.addItem(grant)
+            }
+        }
+
+        menu.addItem(.separator())
+        menu.addItem(interactionItem())
+
+        menu.addItem(disabled("LED Behavior"))
+        for slot in BehaviorSlot.allCases {
+            menu.addItem(behaviorItem(slot: slot, preset: preset(for: slot)))
+        }
+
+        menu.addItem(launchAtLoginItem())
+
+        menu.addItem(.separator())
+        let settings = NSMenuItem(
+            title: "Settings…", action: #selector(openSettings(_:)), keyEquivalent: ",")
+        settings.keyEquivalentModifierMask = .command
+        settings.target = self
+        menu.addItem(settings)
+
+        menu.addItem(.separator())
+        let quit = NSMenuItem(title: "Quit", action: #selector(quitFromMenu(_:)), keyEquivalent: "q")
+        quit.keyEquivalentModifierMask = .command
+        quit.target = self
+        menu.addItem(quit)
+    }
+
+    private var statusSummary: String {
+        isAccessibilityTrusted ? daemonStatus : "Accessibility needed for meeting state"
+    }
+
+    private func interactionItem() -> NSMenuItem {
+        let item = NSMenuItem(
+            title: "Interaction: \(config.interactionMode.displayName)",
+            action: nil, keyEquivalent: "")
+        let sub = NSMenu()
+        for mode in InteractionMode.allCases {
+            let entry = NSMenuItem(
+                title: mode.displayName, action: #selector(selectInteractionMode(_:)), keyEquivalent: "")
+            entry.target = self
+            entry.representedObject = mode.rawValue
+            entry.state = mode == config.interactionMode ? .on : .off
+            sub.addItem(entry)
+        }
+        item.submenu = sub
+        return item
+    }
+
+    /// Flat behavior submenu: 8 colors, separator, 4 effects — one level.
+    private func behaviorItem(slot: BehaviorSlot, preset: LEDPreset) -> NSMenuItem {
+        let item = NSMenuItem(
+            title: "\(slot.menuTitle): \(preset.color.displayName) · \(preset.effect.displayName)",
+            action: nil, keyEquivalent: "")
+        let sub = NSMenu()
+        for color in LEDColor.allCases {
+            let entry = NSMenuItem(
+                title: color.displayName, action: #selector(selectBehaviorColor(_:)), keyEquivalent: "")
+            entry.target = self
+            entry.representedObject = "\(slot.rawValue)|\(color.rawValue)"
+            entry.state = color == preset.color ? .on : .off
+            sub.addItem(entry)
+        }
+        sub.addItem(.separator())
+        for effect in LEDEffect.allCases {
+            let entry = NSMenuItem(
+                title: effect.displayName, action: #selector(selectBehaviorEffect(_:)), keyEquivalent: "")
+            entry.target = self
+            entry.representedObject = "\(slot.rawValue)|\(effect.rawValue)"
+            entry.state = effect == preset.effect ? .on : .off
+            sub.addItem(entry)
+        }
+        item.submenu = sub
+        return item
+    }
+
+    private enum BehaviorSlot: Int, CaseIterable {
+        case outside, muted, unmuted
+
+        var menuTitle: String {
+            switch self {
+            case .outside: return "Outside meeting"
+            case .muted: return "In meeting · muted"
+            case .unmuted: return "In meeting · unmuted"
+            }
+        }
+    }
+
+    private func launchAtLoginItem() -> NSMenuItem {
+        let item = NSMenuItem(
+            title: "Launch at Login: \(config.launchAtLogin ? "On" : "Off")",
+            action: nil, keyEquivalent: "")
+        let sub = NSMenu()
+        for enabled in [true, false] {
+            let entry = NSMenuItem(
+                title: enabled ? "On" : "Off", action: #selector(selectLaunchAtLogin(_:)), keyEquivalent: "")
+            entry.target = self
+            entry.representedObject = enabled
+            entry.state = enabled == config.launchAtLogin ? .on : .off
+            sub.addItem(entry)
+        }
+        item.submenu = sub
+        return item
+    }
+
+    @objc private func requestAccessibilityFromMenu(_ sender: NSMenuItem?) {
+        requestAccessibility()
+    }
+
+    @objc private func selectInteractionMode(_ sender: NSMenuItem) {
+        guard let raw = sender.representedObject as? String,
+              let mode = InteractionMode(rawValue: raw) else { return }
+        config.interactionMode = mode
+    }
+
+    @objc private func selectBehaviorColor(_ sender: NSMenuItem) {
+        applyBehaviorSelection(sender, isColor: true)
+    }
+
+    @objc private func selectBehaviorEffect(_ sender: NSMenuItem) {
+        applyBehaviorSelection(sender, isColor: false)
+    }
+
+    private func applyBehaviorSelection(_ sender: NSMenuItem, isColor: Bool) {
+        guard let packed = sender.representedObject as? String else { return }
+        let parts = packed.split(separator: "|", omittingEmptySubsequences: false)
+        guard parts.count == 2, let slotRaw = Int(parts[0]), let slot = BehaviorSlot(rawValue: slotRaw)
+        else { return }
+        var preset = preset(for: slot)
+        if isColor {
+            guard let value = UInt8(parts[1]), let color = LEDColor(rawValue: value) else { return }
+            preset.color = color
+        } else {
+            guard let value = UInt8(parts[1]), let effect = LEDEffect(rawValue: value) else { return }
+            preset.effect = effect
+        }
+        setPreset(preset, for: slot)
+    }
+
+    private func preset(for slot: BehaviorSlot) -> LEDPreset {
+        switch slot {
+        case .outside: return config.outside
+        case .muted: return config.inMeetingMuted
+        case .unmuted: return config.inMeetingUnmuted
+        }
+    }
+
+    private func setPreset(_ preset: LEDPreset, for slot: BehaviorSlot) {
+        switch slot {
+        case .outside: config.outside = preset
+        case .muted: config.inMeetingMuted = preset
+        case .unmuted: config.inMeetingUnmuted = preset
+        }
+    }
+
+    @objc private func selectLaunchAtLogin(_ sender: NSMenuItem) {
+        guard let enabled = sender.representedObject as? Bool else { return }
+        setLaunchAtLogin(enabled)
+    }
+
+    @objc private func openSettings(_ sender: NSMenuItem?) {
+        NSApp.activate(ignoringOtherApps: true)
+        let window: NSWindow
+        if let existing = settingsWindow {
+            window = existing
+        } else {
+            let created = NSWindow(
+                contentRect: NSRect(x: 0, y: 0, width: 520, height: 480),
+                styleMask: [.titled, .closable, .resizable],
+                backing: .buffered, defer: false)
+            created.title = "QuietButton Settings"
+            created.contentViewController = NSHostingController(
+                rootView: SettingsWindowView(controller: self))
+            created.isReleasedWhenClosed = false
+            created.center()
+            settingsWindow = created
+            window = created
+        }
+        window.makeKeyAndOrderFront(nil)
+    }
+
+    @objc private func quitFromMenu(_ sender: NSMenuItem?) {
+        quit()
     }
 
     private func synchronizeLaunchItem() {
@@ -422,26 +623,12 @@ final class MenuBarController: ObservableObject {
     }
 }
 
-private struct MenuBarPopoverView: View {
+private struct SettingsWindowView: View {
     @ObservedObject var controller: MenuBarController
 
     var body: some View {
+        ScrollView {
         VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 10) {
-                Image(systemName: controller.isAccessibilityTrusted ? "mic.fill" : "mic.slash.fill")
-                    .font(.title3)
-                    .foregroundStyle(controller.isAccessibilityTrusted ? Color.green : Color.red)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("QuietButton")
-                        .font(.headline)
-                    Text(statusSummary)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer()
-            }
-
             if controller.displayState?.unverified == true {
                 Label("Meeting state unreadable — pad paused. Mute state could not be read; check the conference app or the debug log.",
                       systemImage: "exclamationmark.triangle.fill")
@@ -475,7 +662,7 @@ private struct MenuBarPopoverView: View {
             }
 
             Picker("Tab", selection: $controller.selectedTab) {
-                ForEach(PopoverTab.allCases, id: \.self) { item in
+                ForEach(SettingsTab.allCases, id: \.self) { item in
                     Text(item.rawValue).tag(item)
                 }
             }
@@ -487,33 +674,11 @@ private struct MenuBarPopoverView: View {
             } else {
                 SettingsTabView(controller: controller)
             }
-
-            Divider()
-
-            HStack {
-                Text(controller.daemonStatus)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                Spacer()
-                Button("Quit") {
-                    controller.quit()
-                }
-                .keyboardShortcut("q")
-            }
         }
         .padding(16)
-        .frame(width: 340)
+        .frame(minWidth: 520)
+        }
         .onAppear { controller.refreshTrust() }
-        .onChange(of: controller.config) { _, _ in
-            controller.persistConfigAfterUserEdit()
-        }
-    }
-
-    private var statusSummary: String {
-        if controller.isAccessibilityTrusted {
-            return controller.daemonStatus
-        }
-        return "Accessibility needed for meeting state"
     }
 }
 
@@ -534,10 +699,6 @@ private struct SettingsTabView: View {
             }
             .pickerStyle(.segmented)
 
-            presetEditor(title: "Outside meeting", preset: $controller.config.outside)
-            presetEditor(title: "In meeting · muted", preset: $controller.config.inMeetingMuted)
-            presetEditor(title: "In meeting · unmuted", preset: $controller.config.inMeetingUnmuted)
-
             Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 8, verticalSpacing: 4) {
                 GridRow {
                     Text("Zoom mute shortcut")
@@ -554,17 +715,6 @@ private struct SettingsTabView: View {
             }
             .font(.caption)
 
-            Toggle("Enable Webex detection", isOn: Binding(
-                get: { controller.config.isConferenceEnabled("webex") },
-                set: { enabled in
-                    var entry = controller.config.conferences["webex"]
-                        ?? ConferenceConfig.factoryDefault(for: "webex")
-                    entry.enabled = enabled
-                    controller.config.conferences["webex"] = entry
-                }
-            ))
-            .font(.caption)
-
             Toggle("Launch at login", isOn: Binding(
                 get: { controller.config.launchAtLogin },
                 set: { controller.setLaunchAtLogin($0) }
@@ -572,30 +722,6 @@ private struct SettingsTabView: View {
         }
     }
 
-    @ViewBuilder
-    private func presetEditor(title: String, preset: Binding<LEDPreset>) -> some View {
-        Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 8, verticalSpacing: 4) {
-            GridRow {
-                Text(title)
-                    .frame(width: 132, alignment: .leading)
-                Picker("Color", selection: preset.color) {
-                    ForEach(LEDColor.allCases, id: \.self) { color in
-                        Text(color.displayName).tag(color)
-                    }
-                }
-                .labelsHidden()
-                .frame(width: 86)
-                Picker("Effect", selection: preset.effect) {
-                    ForEach(LEDEffect.allCases, id: \.self) { effect in
-                        Text(effect.displayName).tag(effect)
-                    }
-                }
-                .labelsHidden()
-                .frame(width: 96)
-            }
-        }
-        .font(.caption)
-    }
 }
 
 private struct DebugLogView: View {
@@ -651,7 +777,7 @@ private struct DebugLogView: View {
                     }
                     .padding(8)
                 }
-                .frame(height: 250)
+                .frame(minHeight: 250)
                 .background(Color(nsColor: .textBackgroundColor))
                 .clipShape(RoundedRectangle(cornerRadius: 8))
                 .overlay(

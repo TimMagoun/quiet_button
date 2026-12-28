@@ -111,7 +111,6 @@ import Testing
         """
         let cfg = try JSONDecoder().decode(DaemonConfig.self, from: Data(legacy.utf8))
         #expect(cfg.shortcut(for: "webex") == .webexMuteDefault)
-        #expect(cfg.isConferenceEnabled("webex"))
 
         // Recorded Webex shortcut round-trips independently of Zoom's.
         var custom = DaemonConfig.defaults

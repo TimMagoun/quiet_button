@@ -6,7 +6,7 @@ mute shortcut to the active app's pid (never blind-toggling), and mirrors
 state on the button's LED. Outside a meeting, pad taps are a complete
 no-op.
 If two or more conference apps report in-meeting at once, the pad is
-paused and the popover shows an error until one remains. A meeting
+paused and the menu shows an error until one remains. A meeting
 window whose mute state cannot be parsed likewise pauses the pad
 (last-known state kept) instead of reading as outside-meeting.
 
@@ -31,8 +31,8 @@ open ~/Applications/QuietButton.app   # grant Accessibility when prompted
 
 Configuration persists as versioned JSON in
 `~/Library/Application Support/QuietButton/config.json`. The debug log
-is at `~/Library/Logs/QuietButton/daemon.jsonl` (also in the popover's
-Debug tab).
+is at `~/Library/Logs/QuietButton/daemon.jsonl` (also in the Settings
+window's Debug tab).
 
 ## Layout
 

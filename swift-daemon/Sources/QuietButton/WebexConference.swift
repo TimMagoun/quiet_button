@@ -24,8 +24,8 @@ final class WebexConference: AXConferenceEngine {
     static let meetingWindowIdentifiers: Set<String> = ["PopOutWindow", "FloatingMediaWindow"]
     static let audioButtonIdentifier = "callControl_audio"
 
-    init(muteShortcut: KeyShortcut = .webexMuteDefault, isEnabled: @escaping () -> Bool = { true }) {
-        super.init(id: "webex", bundleIDs: [Self.bundleID], muteShortcut: muteShortcut, isEnabled: isEnabled)
+    init(muteShortcut: KeyShortcut = .webexMuteDefault) {
+        super.init(id: "webex", bundleIDs: [Self.bundleID], muteShortcut: muteShortcut)
     }
 
     override func measureSignal() -> SignalReading {

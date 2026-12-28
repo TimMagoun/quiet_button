@@ -58,16 +58,8 @@ final class DaemonCoordinator {
     init(config: DaemonConfig) {
         activeConferenceID = "zoom"
         machine = MuteStateMachine(config: config)
-        let zoomEnabled = config.isConferenceEnabled("zoom")
-        let webexEnabled = config.isConferenceEnabled("webex")
-        zoom = ZoomConference(
-            muteShortcut: config.shortcut(for: "zoom"),
-            isEnabled: { zoomEnabled }
-        )
-        webex = WebexConference(
-            muteShortcut: config.shortcut(for: "webex"),
-            isEnabled: { webexEnabled }
-        )
+        zoom = ZoomConference(muteShortcut: config.shortcut(for: "zoom"))
+        webex = WebexConference(muteShortcut: config.shortcut(for: "webex"))
         conferences = ConferenceRegistry(apps: [zoom, webex])
         device = MuteMeDevice(config: config)
 
@@ -115,8 +107,6 @@ final class DaemonCoordinator {
         for app in conferencesApps() {
             if let engine = app as? AXConferenceEngine {
                 engine.muteShortcut = config.shortcut(for: app.id)
-                let appID = app.id
-                engine.isEnabled = { [config] in config.isConferenceEnabled(appID) }
             }
         }
         let effects = await machine.configUpdated(config)
