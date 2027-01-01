@@ -17,6 +17,7 @@ Everything here lives under `docs/` in the project root (`/Users/timmagoun/Proje
 | `07-release-notes.md` | Condensed version-by-version history (hardware-relevant highlights called out) |
 | `08-vendor-questions-and-gaps.md` | What is *not* public (modern MCU part number, current FCC ID/certificates, extension schema, etc.) and questions to ask the vendor |
 | `09-capture-audit.md` | Completeness audit: sitemap/link checks, capture counts, hashes, and scope limits |
+| `10-hardware-integration-guide.md` | Signals a new hardware button device must offer/accept to work with the official app and/or the QuietButton daemon (descriptors, input/output reports, Click/MuteSync variants, lifecycle, conformance checklist) |
 | `raw/pages/` | Raw HTML snapshots of the complete English `/pages/*` set (107 pages, incl. the WebHID diagnostic tool page and conformity records) |
 | `raw/products/` / `raw/blogs/` | Product, collection, and blog-article HTML snapshots (implementation-relevant posts retained) |
 | `raw/text/` | Plain-text extractions of all captured pages (source for most of the above docs) |
